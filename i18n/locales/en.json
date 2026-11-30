@@ -1020,7 +1020,8 @@
     "photos_remove_text": "It will be removed from the “{page}” page of the site.",
     "photos_remove_viewer_text": "It will be removed from the viewer of the “{page}” page.",
     "photos_remove_keep": "The photo is not deleted. It stays in the photo library, and you can put it back.",
-    "photos_remove_confirm": "Remove from the page"
+    "photos_remove_confirm": "Remove from the page",
+    "cache_notice": "Your changes appear on the site within about 10 minutes."
   },
   "client": {
     "page_title": "My project",
@@ -1599,7 +1600,7 @@
               "Choose the page's tab: Home, Portfolio, Weddings, Business & events or Floral workshop.",
               "Click a slot.",
               "Choose a photo from the library. The label “✓ Already on the site” marks a photo already in use.",
-              "The photo shows on the website right away. The “View the page” button lets you check."
+              "The photo shows on the website within about 10 minutes. The “View the page” button lets you check."
             ]
           },
           {

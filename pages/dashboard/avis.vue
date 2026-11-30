@@ -7,7 +7,10 @@
           class="flex flex-col gap-4 mb-6 sm:flex-row sm:items-center
             sm:justify-between"
         >
-          <p class="text-dark/60">{{ t("dashboard.testimonials_hint") }}</p>
+          <div>
+            <p class="text-dark/60">{{ t("dashboard.testimonials_hint") }}</p>
+            <p class="text-sm text-gray-500 mt-1">{{ t("dashboard.cache_notice") }}</p>
+          </div>
           <Button
             variant="primary"
             icon="Plus"

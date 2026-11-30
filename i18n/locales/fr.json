@@ -1020,7 +1020,8 @@
     "photos_remove_text": "Elle sera retirée de la page « {page} » du site.",
     "photos_remove_viewer_text": "Elle sera retirée de la visionneuse de la page « {page} ».",
     "photos_remove_keep": "La photo n'est pas supprimée. Elle reste dans la photothèque, et vous pourrez la remettre.",
-    "photos_remove_confirm": "Retirer de la page"
+    "photos_remove_confirm": "Retirer de la page",
+    "cache_notice": "Vos changements apparaissent sur le site en 10 minutes environ."
   },
   "client": {
     "page_title": "Mon projet",
@@ -1599,7 +1600,7 @@
               "Choisissez l'onglet de la page : Accueil, Créations, Mariages, Entreprises & événements ou Atelier floral.",
               "Cliquez sur une case.",
               "Choisissez une photo de la photothèque. La mention « ✓ Déjà sur le site » signale une photo déjà utilisée.",
-              "La photo s'affiche tout de suite sur le site. Le bouton « Voir la page » permet de vérifier."
+              "La photo s'affiche sur le site en 10 minutes environ. Le bouton « Voir la page » permet de vérifier."
             ]
           },
           {

@@ -22,6 +22,8 @@
             {{ error }}
           </p>
 
+          <p class="text-sm text-gray-500 mb-4">{{ t("dashboard.cache_notice") }}</p>
+
           <!-- Onglets -->
           <nav class="flex flex-wrap gap-2 mb-8">
             <button
