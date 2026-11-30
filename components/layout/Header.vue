@@ -207,7 +207,7 @@
                 variant="link"
                 :to="localePath(userSpaceRoute)"
                 :class="MENU_OUTLINE_BUTTON"
-                class="w-full"
+                class="w-full !tracking-[0.12em]"
                 @click="closeMobileMenu"
               >
                 {{ t("nav.login") }}
@@ -267,16 +267,16 @@
             :class="mobileMenuVisible ? 'opacity-100' : 'opacity-0'"
             :style="{ transitionDelay: `${240 + mobileNavLinks.length * 70}ms` }"
           >
-            <!-- Le studio + FAQ : boutons à contour fin, côte à côte
-                 (FAQ plus large : son libellé est plus long) -->
-            <div class="grid grid-cols-[2fr_3fr] gap-3">
+            <!-- Le studio + FAQ : boutons à contour fin, côte à côte, ou l'un
+                 sous l'autre quand la place manque (petit écran, zoom) -->
+            <div class="flex flex-wrap gap-3">
               <Button
                 v-for="link in infoNavLinks"
                 :key="link.key"
                 variant="link"
                 :to="localePath(link.to)"
                 :class="MENU_OUTLINE_BUTTON"
-                class="!tracking-[0.08em] [&_svg]:hidden"
+                class="grow !tracking-[0.08em] [&_svg]:hidden"
                 @click="closeMobileMenu"
               >
                 {{ t(link.key) }}
@@ -329,7 +329,7 @@ import { useI18n } from "vue-i18n";
 // Boutons secondaires du menu mobile (Mon espace, Le studio, FAQ) :
 // pilule à contour fin + flèche, pour qu'on voie que ce sont des boutons
 const MENU_OUTLINE_BUTTON =
-  "h-11 justify-center !px-3 !pb-0 rounded-full border !border-dark/30 !text-[12px] !tracking-[0.12em] whitespace-nowrap hover:!border-dark active:bg-dark/5";
+  "min-h-11 justify-center !px-3 !py-2 rounded-full border !border-dark/30 !text-[12px] text-center hover:!border-dark active:bg-dark/5";
 const MENU_TEXT_LINK =
   "!border-transparent !pb-1 whitespace-nowrap !tracking-[0.15em] [&_svg]:hidden";
 
