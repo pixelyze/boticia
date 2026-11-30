@@ -25,4 +25,11 @@ useHead({
   link: computed(() => i18nHead.value.link),
   meta: computed(() => i18nHead.value.meta),
 });
+
+// Texte alternatif de l'image de partage (og:image, voir nuxt.config.ts)
+const { t } = useI18n();
+useSeoMeta({
+  ogImageAlt: () => t("seo.og_image_alt"),
+  twitterImageAlt: () => t("seo.og_image_alt"),
+});
 </script>

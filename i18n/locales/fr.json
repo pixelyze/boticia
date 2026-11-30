@@ -1194,7 +1194,8 @@
     "about_description": "Découvrez Laëtitia Schaeffer, fondatrice de Boticia : compositions sur mesure, fleurs de saison en circuit court et accompagnement bienveillant.",
     "devis_description": "Demandez un devis personnalisé pour votre décoration florale de mariage avec Boticia. Bouquets, arches, centres de table et scénographie complète.",
     "legal_description": "Mentions légales de Boticia, studio de design floral de Laëtitia Schaeffer à Lambesc : éditeur, hébergement, données personnelles et cookies.",
-    "login_description": "Accédez à votre espace client Boticia pour suivre votre projet floral de mariage."
+    "login_description": "Accédez à votre espace client Boticia pour suivre votre projet floral de mariage.",
+    "og_image_alt": "Boticia, studio de design floral, Provence et Paris"
   },
   "errors": {
     "generic": "Une erreur est survenue",

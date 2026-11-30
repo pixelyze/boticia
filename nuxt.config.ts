@@ -47,8 +47,12 @@ export default defineNuxtConfig({
         },
         {
           property: "og:image",
-          content: `${process.env.NUXT_PUBLIC_SITE_URL || "https://boticia.fr"}/og-image.png`,
+          content: `${process.env.NUXT_PUBLIC_SITE_URL || "https://boticia.fr"}/og-boticia-studio.png`,
         },
+        // Texte alternatif de l'image : traduit, voir app.vue
+        { property: "og:image:type", content: "image/png" },
+        { property: "og:image:width", content: "1200" },
+        { property: "og:image:height", content: "630" },
         { name: "twitter:card", content: "summary_large_image" },
         {
           name: "twitter:title",
@@ -60,7 +64,7 @@ export default defineNuxtConfig({
         },
         {
           name: "twitter:image",
-          content: `${process.env.NUXT_PUBLIC_SITE_URL || "https://boticia.fr"}/og-image.png`,
+          content: `${process.env.NUXT_PUBLIC_SITE_URL || "https://boticia.fr"}/og-boticia-studio.png`,
         },
         // Theme colors
         { name: "theme-color", content: "#000000" },

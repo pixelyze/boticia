@@ -1194,7 +1194,8 @@
     "about_description": "Meet Laëtitia Schaeffer, founder of Boticia: bespoke compositions, locally grown seasonal flowers and caring guidance.",
     "devis_description": "Request a personalised quote for your wedding floral decoration with Boticia. Bouquets, arches, centrepieces and complete scenography.",
     "legal_description": "Legal notice for Boticia, Laëtitia Schaeffer's floral design studio in Lambesc: publisher, hosting, personal data and cookies.",
-    "login_description": "Access your Boticia client space to follow your wedding floral project."
+    "login_description": "Access your Boticia client space to follow your wedding floral project.",
+    "og_image_alt": "Boticia, floral design studio, Provence and Paris"
   },
   "errors": {
     "generic": "An error occurred",
