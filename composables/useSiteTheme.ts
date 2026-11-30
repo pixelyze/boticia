@@ -16,9 +16,6 @@ export const THEME_COLORS: ThemeColor[] = [
 
 const DEFAULT_COLOR = THEME_COLORS[0];
 
-const siteTheme = ref<ThemeColor>(DEFAULT_COLOR);
-let fetched = false;
-
 function hexToRgb(hex: string): string {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -33,55 +30,45 @@ function hexToLightRgb(hex: string): string {
   return `${r} ${g} ${b}`;
 }
 
-export const useSiteTheme = () => {
-  const cookie = useCookie("boticia_theme", {
-    default: () => DEFAULT_COLOR.key,
-    maxAge: 60 * 60 * 24 * 30,
-  });
+const findColor = (key?: string | null) =>
+  THEME_COLORS.find((c) => c.key === key);
 
-  const found = THEME_COLORS.find((c) => c.key === cookie.value);
-  if (found && found.key !== siteTheme.value.key) {
-    siteTheme.value = found;
-  }
+/**
+ * Couleur du site, choisie dans le tableau de bord. Lue par le serveur, sans
+ * cookie : la page est la même pour tous et peut être mise en cache.
+ */
+export const useSiteTheme = () => {
+  // Choix en cours dans le tableau de bord, visible tout de suite
+  const chosen = useState<string | null>("site-theme-chosen", () => null);
+
+  const { data } = useFetch<{ data?: { value?: { key?: string } } }>(
+    "/api/cms/config",
+    { key: "site-theme", params: { key: "site_theme" } },
+  );
+
+  const theme = computed(
+    () =>
+      findColor(chosen.value) ??
+      findColor(data.value?.data?.value?.key) ??
+      DEFAULT_COLOR,
+  );
 
   // Inject CSS variable via useHead — works on both SSR and client
   useHead({
     htmlAttrs: {
       style: computed(
         () =>
-          `--color-cream: ${hexToRgb(siteTheme.value.hex)}; --color-cream-light: ${hexToLightRgb(siteTheme.value.hex)};`
+          `--color-cream: ${hexToRgb(theme.value.hex)}; --color-cream-light: ${hexToLightRgb(theme.value.hex)};`
       ),
     },
   });
 
-  if (!fetched && import.meta.client) {
-    fetched = true;
-    $fetch<{ data: { value: { key: string } } }>("/api/cms/config", {
-      params: { key: "site_theme" },
-    })
-      .then((res) => {
-        if (res?.data?.value?.key) {
-          const found = THEME_COLORS.find(
-            (c) => c.key === res.data.value.key
-          );
-          if (found) {
-            siteTheme.value = found;
-            cookie.value = found.key;
-          }
-        }
-      })
-      .catch(() => {
-        // Keep default
-      });
-  }
-
   const setTheme = (color: ThemeColor) => {
-    siteTheme.value = color;
-    cookie.value = color.key;
+    chosen.value = color.key;
   };
 
   return {
-    theme: siteTheme,
+    theme,
     colors: THEME_COLORS,
     setTheme,
   };

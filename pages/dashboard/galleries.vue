@@ -21,6 +21,7 @@
 
         <!-- Galleries list -->
         <div v-else class="space-y-6">
+          <p class="text-sm text-gray-500">{{ t("dashboard.cache_notice") }}</p>
           <div
             v-for="gallery in galleries"
             :key="gallery.id"

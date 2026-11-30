@@ -832,7 +832,8 @@
     "moodboard_draft_title": "ムードボードを準備",
     "moodboard_draft_files": "ムードボードの画像",
     "moodboard_draft_add": "画像またはPDFを追加",
-    "moodboard_draft_note_placeholder": "例：最初のご提案です。ご感想をお聞かせください…"
+    "moodboard_draft_note_placeholder": "例：最初のご提案です。ご感想をお聞かせください…",
+    "cache_notice": "変更は、約10分でサイトに反映されます。"
   },
   "client": {
     "page_title": "マイプロジェクト",
@@ -1108,12 +1109,6 @@
     "submit": "送信",
     "success": "フィードバックありがとうございます！",
     "error": "送信エラー"
-  },
-  "chat": {
-    "title": "Brutal Studio サポート",
-    "subtitle": "質問、バグ報告、改善提案をお送りください",
-    "placeholder": "メッセージを入力...",
-    "empty": "メッセージはまだありません。お気軽にどうぞ！"
   },
   "portfolio": {
     "tagline": "ポートフォリオ",

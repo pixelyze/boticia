@@ -832,7 +832,8 @@
     "moodboard_draft_title": "Prepare the moodboard",
     "moodboard_draft_files": "The moodboard images",
     "moodboard_draft_add": "Add images or a PDF",
-    "moodboard_draft_note_placeholder": "For example: here is a first direction, tell me what you think…"
+    "moodboard_draft_note_placeholder": "For example: here is a first direction, tell me what you think…",
+    "cache_notice": "Your changes appear on the site within about 10 minutes."
   },
   "client": {
     "page_title": "My project",
@@ -1108,12 +1109,6 @@
     "submit": "Send",
     "success": "Thank you for your feedback!",
     "error": "Error sending feedback"
-  },
-  "chat": {
-    "title": "Brutal Studio Support",
-    "subtitle": "Ask questions, report bugs or suggest improvements",
-    "placeholder": "Your message...",
-    "empty": "No messages yet. Write to us!"
   },
   "portfolio": {
     "tagline": "Portfolio",

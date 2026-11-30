@@ -832,7 +832,8 @@
     "moodboard_draft_title": "Préparer le moodboard",
     "moodboard_draft_files": "Les images du moodboard",
     "moodboard_draft_add": "Ajouter des images ou un PDF",
-    "moodboard_draft_note_placeholder": "Par exemple : voici une première piste, dites-moi ce que vous en pensez…"
+    "moodboard_draft_note_placeholder": "Par exemple : voici une première piste, dites-moi ce que vous en pensez…",
+    "cache_notice": "Vos changements apparaissent sur le site en 10 minutes environ."
   },
   "client": {
     "page_title": "Mon projet",
@@ -1108,12 +1109,6 @@
     "submit": "Envoyer",
     "success": "Merci pour votre retour !",
     "error": "Erreur lors de l'envoi"
-  },
-  "chat": {
-    "title": "Support Brutal Studio",
-    "subtitle": "Posez vos questions, signalez un bug ou suggérez une amélioration",
-    "placeholder": "Votre message...",
-    "empty": "Aucun message. Écrivez-nous !"
   },
   "portfolio": {
     "tagline": "Portfolio",

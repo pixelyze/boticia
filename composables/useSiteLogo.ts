@@ -1,8 +1,5 @@
 const DEFAULT_LOGO = "/logo-boticia.png";
 
-const siteLogo = ref(DEFAULT_LOGO);
-let fetched = false;
-
 /**
  * Validate that a logo URL is usable (starts with / or https?://).
  * Rejects corrupted values like "&/logo-boticia.png".
@@ -26,46 +23,29 @@ function sanitizeLogoUrl(url: string): string {
   return url;
 }
 
+/**
+ * Logo du site, choisi dans le tableau de bord. Lu par le serveur, sans
+ * cookie : la page est la même pour tous et peut être mise en cache.
+ */
 export const useSiteLogo = () => {
-  const cookie = useCookie("boticia_logo", {
-    default: () => DEFAULT_LOGO,
-    maxAge: 60 * 60 * 24 * 30,
-  });
+  // Choix en cours dans le tableau de bord, visible tout de suite
+  const chosen = useState<string | null>("site-logo-chosen", () => null);
 
-  // Reset corrupted cookie values silently
-  if (cookie.value && !isValidLogoUrl(cookie.value)) {
-    cookie.value = DEFAULT_LOGO;
-  }
+  const { data } = useFetch<{ data?: { value?: { url?: string } } }>(
+    "/api/cms/config",
+    { key: "site-logo", params: { key: "site_logo" } },
+  );
 
-  if (cookie.value && cookie.value !== siteLogo.value) {
-    siteLogo.value = sanitizeLogoUrl(cookie.value);
-  }
-
-  if (!fetched && import.meta.client) {
-    fetched = true;
-    $fetch<{ data: { value: { url: string } } }>("/api/cms/config", {
-      params: { key: "site_logo" },
-    })
-      .then((res) => {
-        if (res?.data?.value?.url) {
-          const url = sanitizeLogoUrl(res.data.value.url);
-          siteLogo.value = url;
-          cookie.value = url;
-        }
-      })
-      .catch(() => {
-        // Keep default
-      });
-  }
+  const logo = computed(() =>
+    sanitizeLogoUrl(chosen.value ?? data.value?.data?.value?.url ?? ""),
+  );
 
   const setLogo = (url: string) => {
-    const safe = sanitizeLogoUrl(url);
-    siteLogo.value = safe;
-    cookie.value = safe;
+    chosen.value = sanitizeLogoUrl(url);
   };
 
   return {
-    logo: siteLogo,
+    logo,
     setLogo,
   };
 };

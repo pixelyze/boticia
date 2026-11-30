@@ -7,6 +7,7 @@
         <div class="mb-10">
           <h1 class="text-2xl md:text-3xl font-bold">Personnalisation</h1>
           <p class="text-dark/40 mt-1">Logo, couleur du thème et photos du site.</p>
+          <p class="text-sm text-gray-500 mt-1">{{ $t("dashboard.cache_notice") }}</p>
         </div>
 
         <div class="space-y-10">
