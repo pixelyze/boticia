@@ -177,7 +177,7 @@
               v-for="(link, i) in mobileNavLinks"
               :key="link.key"
               :to="localePath(link.to)"
-              class="flex items-center gap-4 py-3 border-b border-dark/10 transition-all duration-500 ease-out"
+              class="flex py-3 border-b border-dark/10 transition-all duration-500 ease-out"
               :class="mobileMenuVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
               :style="{ transitionDelay: `${80 + i * 70}ms` }"
               :aria-current="isActivePath(link.to) ? 'page' : undefined"
@@ -189,12 +189,6 @@
               >
                 {{ t(link.key) }}
               </span>
-              <IconLucid
-                name="ArrowUpRight"
-                size="sm"
-                class="ml-auto text-gray-400"
-                :strokeWidth="1.5"
-              />
             </NuxtLink>
 
             <!-- Mon Espace : pleine largeur, icône user -->
