@@ -163,6 +163,20 @@ useHead({
   ],
   script: [
     {
+      // Nom du site, pour Google (affiché au-dessus du lien dans les résultats)
+      type: 'application/ld+json',
+      innerHTML: JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'WebSite',
+        '@id': `${siteUrl}/#website`,
+        url: `${siteUrl}/`,
+        name: 'Boticia',
+        alternateName: ['Boticia Provence', 'boticia.fr'],
+        inLanguage: ['fr-FR', 'en-US', 'ja-JP'],
+        publisher: { '@id': `${siteUrl}/#florist` },
+      }),
+    },
+    {
       type: 'application/ld+json',
       innerHTML: JSON.stringify({
         '@context': 'https://schema.org',
