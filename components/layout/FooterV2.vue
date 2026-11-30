@@ -88,6 +88,7 @@ const pages = [
   { to: "mariages", label: "nav.weddings" },
   { to: "evenements", label: "nav.events" },
   { to: "ateliers", label: "nav.workshops" },
+  { to: "creations", label: "footer.creations_link" },
   { to: "/studio", label: "nav.studio" },
   { to: "/faq", label: "footer.faq_link" },
   { to: "devis", label: "nav.quote" },
