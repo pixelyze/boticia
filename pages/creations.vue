@@ -46,7 +46,7 @@
                 <img
                   :src="photo(openingIndex).public_url"
                   :alt="
-                    photo(openingIndex).caption || $t('creations.photo_alt')
+                    photo(openingIndex).alt || $t('creations.photo_alt')
                   "
                   class="w-full h-full object-cover transition-transform
                          duration-[1200ms] ease-out group-hover:scale-[1.02]"
@@ -148,7 +148,7 @@
                     <img
                       :src="item.img.public_url"
                       :alt="
-                        item.img.caption ||
+                        item.img.alt ||
                         `${$t(`creations.chapter_${chapter.key}_title`)}, Boticia`
                       "
                       loading="lazy"
@@ -245,7 +245,9 @@ const galleryImages = computed(() =>
   [
     ...(pagePhotos.value.opening ?? []),
     ...CHAPTER_KEYS.flatMap((key) => pagePhotos.value[key] ?? []),
-  ].filter(Boolean),
+  ]
+    .filter(Boolean)
+    .map((img) => ({ ...img, alt: img.alt || img.caption })),
 );
 
 const photo = (i) => galleryImages.value[i] || null;
@@ -260,10 +262,10 @@ const chapters = computed(() =>
     key,
     photos: (pagePhotos.value[key] ?? [])
       .filter(Boolean)
-      .map((img) => ({
-        img,
-        index: galleryImages.value.findIndex((g) => g.id === img.id),
-      })),
+      .map((img) => {
+        const index = galleryImages.value.findIndex((g) => g.id === img.id);
+        return { img: galleryImages.value[index], index };
+      }),
   })),
 );
 
@@ -286,7 +288,7 @@ const openLightbox = (index) => {
   lightboxOpen.value = true;
 };
 
-// La langue choisit la légende (anglaise pour "en" et "ja")
+// La langue choisit l'alternative et la légende
 const { data: photosData } = await useFetch("/api/photos/creations", {
   query: { locale },
 });

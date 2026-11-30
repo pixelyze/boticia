@@ -8,6 +8,7 @@
 
 import { getSupabase } from "./supabase";
 import type { GalleryImage, PhotoType } from "./galleries-types";
+import { localizeAlt, type AltLocale } from "~/utils/photo-alt";
 
 // Pages du site et leurs zones. size = nombre de cases ; null = sans limite.
 export const PLACEMENT_PAGES = {
@@ -41,6 +42,8 @@ export interface PublicPhoto {
   // Légende dans la langue demandée (l'anglais sert aussi au japonais,
   // le français sert si l'anglais est vide)
   caption: string | null;
+  // Alternative dans la langue demandée, sans repli vers une autre langue
+  alt: string | null;
 }
 
 export function isPlacementPage(page: unknown): page is PlacementPage {
@@ -57,12 +60,12 @@ export function zoneSize(page: PlacementPage, zone: string): number | null | und
  */
 export async function getPagePhotos(
   page: PlacementPage,
-  locale = "fr"
+  locale: AltLocale = "fr"
 ): Promise<Record<string, (PublicPhoto | null)[]>> {
   const { data, error } = await getSupabase()
     .from("photo_placements")
     .select(
-      "zone, position, image:gallery_images(id, public_url, caption, caption_en)"
+      "zone, position, image:gallery_images(id, public_url, caption, caption_en, alt_fr, alt_en, alt_ja)"
     )
     .eq("page", page)
     .order("position", { ascending: true });
@@ -78,9 +81,13 @@ export async function getPagePhotos(
   }
   for (const row of (data || []) as any[]) {
     if (!row.image || !(row.zone in result)) continue;
-    const { caption_en: captionEn, ...photo } = row.image;
-    if (locale !== "fr" && captionEn) photo.caption = captionEn;
-    row.image = photo;
+    const { id, public_url, caption, caption_en: captionEn } = row.image;
+    row.image = {
+      id,
+      public_url,
+      caption: (locale !== "fr" && captionEn) || caption,
+      alt: localizeAlt(row.image, locale),
+    };
     const list = result[row.zone];
     const size = zoneSize(page, row.zone);
     if (size) {

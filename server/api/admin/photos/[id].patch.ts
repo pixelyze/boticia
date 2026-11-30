@@ -1,6 +1,6 @@
 /**
  * PATCH /api/admin/photos/:id
- * Admin — Modifie la légende, le type ou la collection d'une photo
+ * Admin — Modifie l'alternative, la légende, le type ou la collection d'une photo
  */
 
 import { requireAdmin } from "~/server/utils/serverAuth";
@@ -9,6 +9,7 @@ import {
   cleanCollection,
   isPhotoType,
 } from "~/server/utils/photo-placements";
+import { ALT_LOCALES, ALT_MAX } from "~/utils/photo-alt";
 
 const CAPTION_MAX = 200;
 
@@ -38,6 +39,16 @@ export default defineEventHandler(async (event) => {
       throw createError({ statusCode: 400, message: "Caption too long" });
     }
     update.caption_en = captionEn || null;
+  }
+
+  for (const locale of ALT_LOCALES) {
+    const key = `alt_${locale}`;
+    if (!(key in body)) continue;
+    const alt = typeof body[key] === "string" ? body[key].trim() : "";
+    if (alt.length > ALT_MAX) {
+      throw createError({ statusCode: 400, message: "Alternative too long" });
+    }
+    update[key] = alt || null;
   }
 
   if ("photo_type" in body) {

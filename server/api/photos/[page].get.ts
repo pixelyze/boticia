@@ -17,7 +17,8 @@ export default defineEventHandler(async (event) => {
     throw createError({ statusCode: 404, message: "Unknown page" });
   }
 
-  // Langue de la page : la légende anglaise sert à "en" et "ja"
+  // Langue de la page : celle de l'alternative. La légende anglaise sert à
+  // "en" et "ja"
   const { locale } = getQuery(event);
   const lang = locale === "en" || locale === "ja" ? locale : "fr";
 

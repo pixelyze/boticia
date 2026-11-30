@@ -71,7 +71,7 @@
           >
             <img
               :src="photo.public_url"
-              :alt="photo.caption || $t('workshops.gallery_alt')"
+              :alt="photo.alt || photo.caption || $t('workshops.gallery_alt')"
               loading="lazy"
               class="absolute inset-0 w-full h-full object-cover"
             />

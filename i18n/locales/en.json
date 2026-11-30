@@ -320,7 +320,12 @@
   "stories": {
     "prev_photo": "Previous photo",
     "next_photo": "Next photo",
-    "gallery_empty": "No images in this gallery"
+    "gallery_empty": "No images in this gallery",
+    "open_photo": "Enlarge photo {n} of {total}",
+    "more_photos": "{alt}, +{n}: see the other photos",
+    "more_photos_no_alt": "+{n}: see the other photos",
+    "view_photo": "View photo {n} of {total}: {alt}",
+    "view_photo_no_alt": "View photo {n} of {total}"
   },
   "login_page": {
     "eyebrow": "Boticia space",
@@ -618,23 +623,18 @@
     "photos_delete_confirm": "Delete permanently",
     "photos_cancel": "Cancel",
     "photos_save": "Save",
-    "photos_caption_add": "+ Add a caption",
     "photos_caption_edit": "Edit",
-    "photos_caption_title": "Photo caption",
+    "photos_caption_title": "Photo alternative and caption",
     "photos_caption_label": "Caption in French",
-    "photos_caption_help": "Describe what the photo shows, in one sentence: the type of creation, the flowers, and the venue if you know it. It is good for SEO: Google reads the caption to understand the photo and show it in Google Images.",
-    "photos_caption_ex1": "Example: “Bridal bouquet, peonies and garden roses”",
-    "photos_caption_ex2": "Example: “Ceremony floral arch, Château de la Gaude”",
-    "photos_caption_ex3": "Example: “White and green centrepieces, wedding dinner”",
+    "photos_caption_help": "This text shows on the photo, in the viewer. You can write the place here.",
     "photos_page_home_text": "The photo grid on the home page. Click a slot to choose its photo.",
     "photos_page_wedding_text": "The photo grid on the Weddings page. Click a slot to choose its photo.",
     "photos_page_events_text": "The photo grid on the Business page. Click a slot to choose its photo.",
     "photos_page_creations_text": "The wedding portfolio page: a large opening photo, then 4 chapters of 2 photos.",
     "photos_page_workshops_text": "The 3 photos on the Workshops page, side by side.",
     "photos_view_page": "View the page",
-    "photos_missing_one": "{n} photo without a caption on this page",
-    "photos_missing_many": "{n} photos without a caption on this page",
-    "photos_all_captioned": "All photos on this page have a caption",
+    "photos_missing_one": "{n} photo without a complete alternative on this page",
+    "photos_missing_many": "{n} photos without a complete alternative on this page",
     "photos_viewer_title": "Also in the viewer",
     "photos_viewer_count_one": "{n} photo",
     "photos_viewer_count_many": "{n} photos",
@@ -999,11 +999,28 @@
     "photos_upload_confirm_many": "Add {n} photos",
     "photos_upload_change_later": "You can change the type and the collection on each photo later.",
     "photos_examples_link": "See examples",
-    "photos_ai_prompt": "You are an image SEO expert for Boticia, a floral design studio in Provence and Paris (weddings, corporate events, floral workshops).\n\nLook at the attached photo and write its caption for the website, in French and in English. It will be used as alt text.\n\nRules:\n- 1 sentence per language, about 125 characters (200 at most).\n- Order: the creation, then the flowers or colors, then the place.\n- Only describe what you see. Do not write \"Photo de\" or \"Image de\".\n- Name a flower only if you are sure. Otherwise, describe the colors.\n- Do not make up a place. Place to use, if given: [place]\n- Do not write anyone's name.\n- No quotation marks, no emoji.\n\nExamples of good captions, to follow for the style. The places mentioned are only examples: write a place only if it is given above.\n\n{'|'} Photo type {'|'} Caption in French {'|'} Caption in English {'|'}\n{'|'}---{'|'}---{'|'}---{'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier, Luberon {'|'} Rustic bridal bouquet, pink peonies and olive leaves, Luberon {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée bohème, fleurs séchées et graminées dorées, Alpilles {'|'} Boho bridal bouquet, dried flowers and golden grasses, Alpilles {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée cascade, roses blanches et lierre, Aix-en-Provence {'|'} Cascading bridal bouquet, white roses and ivy, Aix-en-Provence {'|'}\n{'|'} Bridal bouquet {'|'} Petit bouquet de mariée rond, renoncules pêche et eucalyptus {'|'} Small round bridal bouquet, peach ranunculus and eucalyptus {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée blanc et vert, hortensias et roses de jardin, Paris {'|'} White and green bridal bouquet, hydrangeas and garden roses, Paris {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée sauvage, cosmos, scabieuses et herbes folles {'|'} Wild bridal bouquet, cosmos, scabiosa and meadow grasses {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée aux tons terracotta, dahlias et chardons, Var {'|'} Terracotta bridal bouquet, dahlias and thistles, Var {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de demoiselle d'honneur, roses poudrées et lavande, Provence {'|'} Bridesmaid bouquet, dusty pink roses and lavender, Provence {'|'}\n{'|'} Floral accessory {'|'} Boutonnière du marié, rose blanche et brin de romarin {'|'} Groom's buttonhole, white rose and a sprig of rosemary {'|'}\n{'|'} Floral accessory {'|'} Couronne de fleurs fraîches pour la mariée, roses et gypsophile {'|'} Fresh flower crown for the bride, roses and baby's breath {'|'}\n{'|'} Floral accessory {'|'} Peigne floral en fleurs séchées dans un chignon de mariée {'|'} Dried flower hair comb in a bridal bun {'|'}\n{'|'} Floral accessory {'|'} Bracelet de fleurs pour demoiselle d'honneur, roses miniatures {'|'} Bridesmaid flower bracelet, spray roses {'|'}\n{'|'} Floral accessory {'|'} Fleurs fraîches sur un gâteau de mariage blanc, Marseille {'|'} Fresh flowers on a white wedding cake, Marseille {'|'}\n{'|'} Floral accessory {'|'} Panier de pétales pour l'entrée de la mariée {'|'} Petal basket for the bride's entrance {'|'}\n{'|'} Ceremony {'|'} Arche florale de cérémonie laïque, roses blanches et feuillages, Luberon {'|'} Floral arch for a civil ceremony, white roses and greenery, Luberon {'|'}\n{'|'} Ceremony {'|'} Demi-arche fleurie aux tons pastel, cérémonie en plein air, Alpilles {'|'} Pastel half arch, outdoor ceremony, Alpilles {'|'}\n{'|'} Ceremony {'|'} Allée de cérémonie bordée de bouquets champêtres, Aix-en-Provence {'|'} Ceremony aisle lined with rustic bouquets, Aix-en-Provence {'|'}\n{'|'} Ceremony {'|'} Autel fleuri sous les oliviers, compositions blanches et vertes, Provence {'|'} Flowered altar under olive trees, white and green arrangements, Provence {'|'}\n{'|'} Ceremony {'|'} Arche de fleurs séchées pour une cérémonie bohème, Var {'|'} Dried flower arch for a boho ceremony, Var {'|'}\n{'|'} Ceremony {'|'} Compositions florales au pied des chaises, allée de cérémonie {'|'} Floral arrangements at the foot of the chairs, ceremony aisle {'|'}\n{'|'} Ceremony {'|'} Gerbes de fleurs blanches dans le chœur, cérémonie religieuse, Avignon {'|'} White flower sprays in the choir, church ceremony, Avignon {'|'}\n{'|'} Ceremony {'|'} Cercle floral suspendu, roses et feuillage, cérémonie au jardin {'|'} Hanging floral hoop, roses and greenery, garden ceremony {'|'}\n{'|'} Ceremony {'|'} Lanternes et fleurs le long de l'allée, cérémonie au coucher du soleil, Marseille {'|'} Lanterns and flowers along the aisle, sunset ceremony, Marseille {'|'}\n{'|'} Reception {'|'} Centre de table blanc et vert, dîner de mariage en extérieur, Luberon {'|'} White and green centrepiece, outdoor wedding dinner, Luberon {'|'}\n{'|'} Reception {'|'} Chemin de table floral sur une longue table, mas provençal, Alpilles {'|'} Floral table runner on a long table, Provençal farmhouse, Alpilles {'|'}\n{'|'} Reception {'|'} Bouquets bas et bougies sur la table d'honneur, Aix-en-Provence {'|'} Low bouquets and candles on the head table, Aix-en-Provence {'|'}\n{'|'} Reception {'|'} Centres de table rose poudré, roses et pois de senteur {'|'} Dusty pink centrepieces, roses and sweet peas {'|'}\n{'|'} Reception {'|'} Guirlande de feuillage et de fleurs sur la table des mariés {'|'} Garland of greenery and flowers on the couple's table {'|'}\n{'|'} Reception {'|'} Installation florale suspendue au-dessus de la table de réception, Paris {'|'} Hanging floral installation above the reception table, Paris {'|'}\n{'|'} Reception {'|'} Petits soliflores alignés sur une table de mariage {'|'} Small bud vases lined up on a wedding table {'|'}\n{'|'} Reception {'|'} Décor floral du bar à cocktail, fleurs de saison, Marseille {'|'} Floral decor for the cocktail bar, seasonal flowers, Marseille {'|'}\n{'|'} Reception {'|'} Panneau de bienvenue fleuri à l'entrée de la réception, Var {'|'} Flowered welcome sign at the reception entrance, Var {'|'}\n{'|'} Reception {'|'} Plan de table décoré de fleurs séchées, Avignon {'|'} Seating chart decorated with dried flowers, Avignon {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans un domaine, Aix-en-Provence {'|'} Wedding floral decoration at an estate, Aix-en-Provence {'|'}\n{'|'} Wedding {'|'} Mariage champêtre fleuri au cœur du Luberon {'|'} Rustic flower-filled wedding in the heart of the Luberon {'|'}\n{'|'} Wedding {'|'} Scénographie florale d'un mariage en plein air, Alpilles {'|'} Floral scenography for an outdoor wedding, Alpilles {'|'}\n{'|'} Wedding {'|'} Détails floraux d'un mariage en bord de mer, Marseille {'|'} Floral details of a seaside wedding, Marseille {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans une bastide, Bouches-du-Rhône {'|'} Wedding floral decoration in a bastide, Bouches-du-Rhône {'|'}\n{'|'} Business and event {'|'} Scénographie florale aux tons blancs pour un gala d'entreprise, Marseille {'|'} White floral scenography for a corporate gala, Marseille {'|'}\n{'|'} Business and event {'|'} Composition florale d'accueil dans le hall d'un hôtel, Aix-en-Provence {'|'} Welcome floral arrangement in a hotel lobby, Aix-en-Provence {'|'}\n{'|'} Business and event {'|'} Décor de scène fleuri pour une soirée d'entreprise, Paris {'|'} Flowered stage decor for a corporate evening, Paris {'|'}\n{'|'} Business and event {'|'} Corner floral pour le lancement d'un produit {'|'} Floral corner for a product launch {'|'}\n{'|'} Business and event {'|'} Centres de table fleuris pour un dîner d'entreprise, Avignon {'|'} Flowered centrepieces for a corporate dinner, Avignon {'|'}\n{'|'} Business and event {'|'} Installation florale suspendue pour un événement privé {'|'} Hanging floral installation for a private event {'|'}\n{'|'} Business and event {'|'} Vitrine de boutique fleurie, fleurs de saison, Aix-en-Provence {'|'} Flowered shop window, seasonal flowers, Aix-en-Provence {'|'}\n{'|'} Floral subscription {'|'} Bouquet de saison renouvelé chaque semaine à la réception d'un hôtel {'|'} Seasonal bouquet refreshed every week at a hotel reception {'|'}\n{'|'} Floral subscription {'|'} Composition florale sur le comptoir d'un restaurant, Marseille {'|'} Floral arrangement on a restaurant counter, Marseille {'|'}\n{'|'} Floral workshop {'|'} Atelier floral au studio Boticia, à Lambesc {'|'} Floral workshop at the Boticia studio, in Lambesc {'|'}\n{'|'} Floral workshop {'|'} Participantes composant un bouquet de saison pendant un atelier, Lambesc {'|'} Participants making a seasonal bouquet during a workshop, Lambesc {'|'}\n{'|'} Floral workshop {'|'} Couronne de fleurs séchées réalisée pendant un atelier floral {'|'} Dried flower wreath made during a floral workshop {'|'}\n\nReply with the 2 captions only, nothing else, like this:\nFR: Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier\nEN: Rustic bridal bouquet, pink peonies and olive leaves",
+    "photos_ai_prompt": "You are an image SEO expert for Boticia, a floral design studio in Provence and Paris (weddings, corporate events, floral workshops).\n\nLook at the attached photo and write its alternative (alt text) for the website, in French, in English and in Japanese.\n\nRules:\n- 1 sentence per language: 80 to 120 characters in French and English, 30 to 60 in Japanese.\n- Start with the exact name of the creation: bridal bouquet, floral arch, flower-lined aisle, table centrepiece, ceremony decoration, reception decoration, floral accessory. If you are not sure, write “Floral arrangement”.\n- Then the flowers and the colors.\n- Only describe what you see. Do not write \"Photo de\" or \"Image de\".\n- Name a flower only if you are sure. Otherwise, describe the colors.\n- Do not write any place.\n- Do not describe the people, and do not write anyone's name.\n- No quotation marks, no emoji.\n\nExamples, to follow for the style. Some mention a place: do not do the same.\n\n{'|'} Photo type {'|'} Alternative in French {'|'} Alternative in English {'|'}\n{'|'}---{'|'}---{'|'}---{'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier, Luberon {'|'} Rustic bridal bouquet, pink peonies and olive leaves, Luberon {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée bohème, fleurs séchées et graminées dorées, Alpilles {'|'} Boho bridal bouquet, dried flowers and golden grasses, Alpilles {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée cascade, roses blanches et lierre, Aix-en-Provence {'|'} Cascading bridal bouquet, white roses and ivy, Aix-en-Provence {'|'}\n{'|'} Bridal bouquet {'|'} Petit bouquet de mariée rond, renoncules pêche et eucalyptus {'|'} Small round bridal bouquet, peach ranunculus and eucalyptus {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée blanc et vert, hortensias et roses de jardin, Paris {'|'} White and green bridal bouquet, hydrangeas and garden roses, Paris {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée sauvage, cosmos, scabieuses et herbes folles {'|'} Wild bridal bouquet, cosmos, scabiosa and meadow grasses {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée aux tons terracotta, dahlias et chardons, Var {'|'} Terracotta bridal bouquet, dahlias and thistles, Var {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de demoiselle d'honneur, roses poudrées et lavande, Provence {'|'} Bridesmaid bouquet, dusty pink roses and lavender, Provence {'|'}\n{'|'} Floral accessory {'|'} Boutonnière du marié, rose blanche et brin de romarin {'|'} Groom's buttonhole, white rose and a sprig of rosemary {'|'}\n{'|'} Floral accessory {'|'} Couronne de fleurs fraîches pour la mariée, roses et gypsophile {'|'} Fresh flower crown for the bride, roses and baby's breath {'|'}\n{'|'} Floral accessory {'|'} Peigne floral en fleurs séchées dans un chignon de mariée {'|'} Dried flower hair comb in a bridal bun {'|'}\n{'|'} Floral accessory {'|'} Bracelet de fleurs pour demoiselle d'honneur, roses miniatures {'|'} Bridesmaid flower bracelet, spray roses {'|'}\n{'|'} Floral accessory {'|'} Fleurs fraîches sur un gâteau de mariage blanc, Marseille {'|'} Fresh flowers on a white wedding cake, Marseille {'|'}\n{'|'} Floral accessory {'|'} Panier de pétales pour l'entrée de la mariée {'|'} Petal basket for the bride's entrance {'|'}\n{'|'} Ceremony {'|'} Arche florale de cérémonie laïque, roses blanches et feuillages, Luberon {'|'} Floral arch for a civil ceremony, white roses and greenery, Luberon {'|'}\n{'|'} Ceremony {'|'} Demi-arche fleurie aux tons pastel, cérémonie en plein air, Alpilles {'|'} Pastel half arch, outdoor ceremony, Alpilles {'|'}\n{'|'} Ceremony {'|'} Allée de cérémonie bordée de bouquets champêtres, Aix-en-Provence {'|'} Ceremony aisle lined with rustic bouquets, Aix-en-Provence {'|'}\n{'|'} Ceremony {'|'} Autel fleuri sous les oliviers, compositions blanches et vertes, Provence {'|'} Flowered altar under olive trees, white and green arrangements, Provence {'|'}\n{'|'} Ceremony {'|'} Arche de fleurs séchées pour une cérémonie bohème, Var {'|'} Dried flower arch for a boho ceremony, Var {'|'}\n{'|'} Ceremony {'|'} Compositions florales au pied des chaises, allée de cérémonie {'|'} Floral arrangements at the foot of the chairs, ceremony aisle {'|'}\n{'|'} Ceremony {'|'} Gerbes de fleurs blanches dans le chœur, cérémonie religieuse, Avignon {'|'} White flower sprays in the choir, church ceremony, Avignon {'|'}\n{'|'} Ceremony {'|'} Cercle floral suspendu, roses et feuillage, cérémonie au jardin {'|'} Hanging floral hoop, roses and greenery, garden ceremony {'|'}\n{'|'} Ceremony {'|'} Lanternes et fleurs le long de l'allée, cérémonie au coucher du soleil, Marseille {'|'} Lanterns and flowers along the aisle, sunset ceremony, Marseille {'|'}\n{'|'} Reception {'|'} Centre de table blanc et vert, dîner de mariage en extérieur, Luberon {'|'} White and green centrepiece, outdoor wedding dinner, Luberon {'|'}\n{'|'} Reception {'|'} Chemin de table floral sur une longue table, mas provençal, Alpilles {'|'} Floral table runner on a long table, Provençal farmhouse, Alpilles {'|'}\n{'|'} Reception {'|'} Bouquets bas et bougies sur la table d'honneur, Aix-en-Provence {'|'} Low bouquets and candles on the head table, Aix-en-Provence {'|'}\n{'|'} Reception {'|'} Centres de table rose poudré, roses et pois de senteur {'|'} Dusty pink centrepieces, roses and sweet peas {'|'}\n{'|'} Reception {'|'} Guirlande de feuillage et de fleurs sur la table des mariés {'|'} Garland of greenery and flowers on the couple's table {'|'}\n{'|'} Reception {'|'} Installation florale suspendue au-dessus de la table de réception, Paris {'|'} Hanging floral installation above the reception table, Paris {'|'}\n{'|'} Reception {'|'} Petits soliflores alignés sur une table de mariage {'|'} Small bud vases lined up on a wedding table {'|'}\n{'|'} Reception {'|'} Décor floral du bar à cocktail, fleurs de saison, Marseille {'|'} Floral decor for the cocktail bar, seasonal flowers, Marseille {'|'}\n{'|'} Reception {'|'} Panneau de bienvenue fleuri à l'entrée de la réception, Var {'|'} Flowered welcome sign at the reception entrance, Var {'|'}\n{'|'} Reception {'|'} Plan de table décoré de fleurs séchées, Avignon {'|'} Seating chart decorated with dried flowers, Avignon {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans un domaine, Aix-en-Provence {'|'} Wedding floral decoration at an estate, Aix-en-Provence {'|'}\n{'|'} Wedding {'|'} Mariage champêtre fleuri au cœur du Luberon {'|'} Rustic flower-filled wedding in the heart of the Luberon {'|'}\n{'|'} Wedding {'|'} Scénographie florale d'un mariage en plein air, Alpilles {'|'} Floral scenography for an outdoor wedding, Alpilles {'|'}\n{'|'} Wedding {'|'} Détails floraux d'un mariage en bord de mer, Marseille {'|'} Floral details of a seaside wedding, Marseille {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans une bastide, Bouches-du-Rhône {'|'} Wedding floral decoration in a bastide, Bouches-du-Rhône {'|'}\n{'|'} Business and event {'|'} Scénographie florale aux tons blancs pour un gala d'entreprise, Marseille {'|'} White floral scenography for a corporate gala, Marseille {'|'}\n{'|'} Business and event {'|'} Composition florale d'accueil dans le hall d'un hôtel, Aix-en-Provence {'|'} Welcome floral arrangement in a hotel lobby, Aix-en-Provence {'|'}\n{'|'} Business and event {'|'} Décor de scène fleuri pour une soirée d'entreprise, Paris {'|'} Flowered stage decor for a corporate evening, Paris {'|'}\n{'|'} Business and event {'|'} Corner floral pour le lancement d'un produit {'|'} Floral corner for a product launch {'|'}\n{'|'} Business and event {'|'} Centres de table fleuris pour un dîner d'entreprise, Avignon {'|'} Flowered centrepieces for a corporate dinner, Avignon {'|'}\n{'|'} Business and event {'|'} Installation florale suspendue pour un événement privé {'|'} Hanging floral installation for a private event {'|'}\n{'|'} Business and event {'|'} Vitrine de boutique fleurie, fleurs de saison, Aix-en-Provence {'|'} Flowered shop window, seasonal flowers, Aix-en-Provence {'|'}\n{'|'} Floral subscription {'|'} Bouquet de saison renouvelé chaque semaine à la réception d'un hôtel {'|'} Seasonal bouquet refreshed every week at a hotel reception {'|'}\n{'|'} Floral subscription {'|'} Composition florale sur le comptoir d'un restaurant, Marseille {'|'} Floral arrangement on a restaurant counter, Marseille {'|'}\n{'|'} Floral workshop {'|'} Atelier floral au studio Boticia, à Lambesc {'|'} Floral workshop at the Boticia studio, in Lambesc {'|'}\n{'|'} Floral workshop {'|'} Bouquet de saison réalisé pendant un atelier floral, Lambesc {'|'} Seasonal bouquet made during a floral workshop, Lambesc {'|'}\n{'|'} Floral workshop {'|'} Couronne de fleurs séchées réalisée pendant un atelier floral {'|'} Dried flower wreath made during a floral workshop {'|'}\n\nReply with the 3 alternatives only, nothing else, like this:\nFR: Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier\nEN: Rustic bridal bouquet, pink peonies and olive leaves\nJA: 芍薬とオリーブの葉を束ねた、ナチュラルなブライダルブーケ",
     "photos_ai_copy": "Copy the AI prompt",
     "photos_ai_copied": "Prompt copied ✓",
     "photos_caption_label_en": "Caption in English",
-    "photos_caption_en_help": "For the English and Japanese versions of the site. If this field is empty, the French caption is shown."
+    "photos_caption_en_help": "For the English and Japanese versions of the site. If this field is empty, the French caption is shown.",
+    "photos_alt_add": "+ Add an alternative",
+    "photos_alt_label_fr": "Alternative in French",
+    "photos_alt_label_en": "Alternative in English",
+    "photos_alt_label_ja": "Alternative in Japanese",
+    "photos_alt_lang_fr": "French",
+    "photos_alt_lang_en": "English",
+    "photos_alt_lang_ja": "Japanese",
+    "photos_alt_to_fill": "(to fill in)",
+    "photos_alt_missing_langs": "To fill in: {langs}",
+    "photos_alt_help": "Start with the name of the creation: bridal bouquet, floral arch, flower-lined aisle, table centrepiece, ceremony or reception decoration. Add the flowers and the colors. Do not describe the people. Blind people hear this text, and Google reads it. Aim for 80 to 120 characters.",
+    "photos_alt_ex": "Example: “Wooden wedding floral arch: pink anthuriums, orange and white flowers”",
+    "photos_all_alt": "All photos on this page have an alternative in 3 languages",
+    "photos_remove_title": "Remove this photo?",
+    "photos_remove_text": "It will be removed from the “{page}” page of the site.",
+    "photos_remove_viewer_text": "It will be removed from the viewer of the “{page}” page.",
+    "photos_remove_keep": "The photo is not deleted. It stays in the photo library, and you can put it back.",
+    "photos_remove_confirm": "Remove from the page"
   },
   "client": {
     "page_title": "My project",
@@ -1191,7 +1208,7 @@
   "guide": {
     "title": "Dashboard guide",
     "subtitle": "Every answer about the dashboard, sorted by topic.",
-    "search_placeholder": "Search the guide, for example “caption”",
+    "search_placeholder": "Search the guide, for example “alternative”",
     "search_label": "Search the guide",
     "search_results": "Search results",
     "search_empty": "No article mentions “{q}”. Try another word.",
@@ -1608,62 +1625,72 @@
             ]
           },
           {
-            "tip": "To empty a slot, open it, then click “Remove the photo”. For the floral subscription, a default photo then shows instead."
+            "tip": "To empty a slot, click the cross on the photo, then “Remove from the page”. The photo stays in the photo library. For the floral subscription, a default photo then shows instead."
           }
         ]
       },
       "legendes": {
-        "title": "Photo captions",
-        "summary": "A caption describes the photo in one sentence. It helps Google understand your photos.",
+        "title": "Photo alternatives and captions",
+        "summary": "An alternative describes the photo in one sentence. It is for blind people and for Google.",
         "blocks": [
           {
-            "p": "It is good for SEO: your photos can appear in Google Images, and Google better understands what the page is about."
+            "p": "The alternative does not show on the website. A screen reader, the software that reads pages aloud, reads it to blind people. Google also reads it to understand the photo."
+          },
+          {
+            "p": "The caption is different. It is a text shown on the photo, in the viewer. It is optional."
+          },
+          {
+            "h": "Add an alternative"
+          },
+          {
+            "steps": [
+              "Open “Site photos”.",
+              "Under a photo, click “+ Add an alternative”.",
+              "Write one sentence in French, in English and in Japanese.",
+              "Click “Save”."
+            ]
+          },
+          {
+            "h": "Writing a good alternative"
+          },
+          {
+            "list": [
+              "Start with the name of the creation: bridal bouquet, floral arch, flower-lined aisle, table centrepiece, ceremony or reception decoration.",
+              "Add the flowers and the colors. Do not describe the people.",
+              "Only write the name of the creation if it is right. If you are not sure, write “Floral arrangement”.",
+              "Example: “Wooden wedding floral arch: pink anthuriums, orange and white flowers”.",
+              "Write a different text for each photo.",
+              "Aim for 80 to 120 characters, 200 at most."
+            ]
           },
           {
             "h": "Add a caption"
           },
           {
-            "steps": [
-              "Open “Site photos”.",
-              "Under a photo, click “+ Add a caption”.",
-              "Write one sentence in French.",
-              "If you wish, write the same sentence in English. It shows on the English and Japanese versions of the site. Otherwise, the French is shown instead.",
-              "Click “Save”."
-            ]
+            "p": "In the same window, fill in the “Caption in French” field. You can write the place there. The English caption shows on the English and Japanese versions of the site. If it is empty, the French is shown."
           },
           {
-            "h": "Writing a good caption"
-          },
-          {
-            "list": [
-              "Give the type of creation, the flowers, and the place if you know it.",
-              "Example: “Bridal bouquet, peonies and garden roses”.",
-              "Example: “Ceremony floral arch, Château de la Gaude”.",
-              "200 characters at most."
-            ]
-          },
-          {
-            "tip": "A photo keeps the same captions on every page. At the top of each tab, a counter shows the photos with no French caption."
+            "tip": "A photo keeps the same texts on every page. At the top of each tab, a counter shows the alternatives to fill in, by language."
           }
         ]
       },
       "collections-legendes": {
-        "title": "Naming collections and writing captions",
-        "summary": "A good caption helps Google find your photos. A good collection name helps you find an event again.",
+        "title": "Naming collections and writing alternatives",
+        "summary": "A good alternative helps Google find your photos. A good collection name helps you find an event again.",
         "blocks": [
           {
-            "h": "The caption: 1 sentence"
+            "h": "The alternative: 1 sentence"
           },
           {
-            "p": "Recommended order: the creation, then the flowers or colors, then the place. Write the caption in French, and in English if you wish: the English and Japanese versions of the site show the English caption."
+            "p": "Recommended order: the creation, then the flowers, then the colors. Do not describe the people. Write it in French, in English and in Japanese."
           },
           {
             "list": [
-              "Bouquet de mariée, pivoines et roses de jardin, Provence",
+              "Bouquet de mariée, pivoines et roses de jardin",
               "Arche florale de cérémonie laïque, roses blanches et feuillages",
-              "Chemin de table floral, dîner de mariage dans un mas provençal",
-              "Scénographie florale pour un gala d'entreprise, Marseille",
-              "Atelier floral au studio Boticia, à Lambesc"
+              "Chemin de table floral sur une longue table dressée",
+              "Scénographie florale autour d'une scène, fleurs blanches et feuillages",
+              "Bouquet de saison sur une table d'atelier floral"
             ]
           },
           {
@@ -1674,8 +1701,8 @@
               "Describe what you see. Do not write “Photo of…”.",
               "Keep it short: about 125 characters.",
               "Vary the words from one photo to the next.",
-              "Only write the real place, or no place.",
-              "Never write your clients' names: the caption is public."
+              "Do not write the place: it goes in the caption.",
+              "Never write your clients' names: the alternative is public."
             ]
           },
           {
@@ -1692,22 +1719,21 @@
             ]
           },
           {
-            "tip": "A collection's name never shows on the website. Only the caption matters for Google."
+            "tip": "A collection's name never shows on the website. Google mostly reads the alternative."
           },
           {
-            "h": "Ask an AI for the caption"
+            "h": "Ask an AI for the alternative"
           },
           {
             "steps": [
               "Open your AI chat, for example ChatGPT or Claude.",
               "Add the photo to the conversation.",
               "Copy the text below with the “Copy” button, then paste it into the conversation.",
-              "If you know the place, write it instead of [place]. Otherwise, leave [place].",
-              "The AI replies with 2 lines: “FR” and “EN”. Read them, then paste each one into its field: “Caption in French” and “Caption in English”."
+              "The AI replies with 3 lines: “FR”, “EN” and “JA”. Read them, then paste each one into its “Alternative” field."
             ]
           },
           {
-            "tip": "The AI can get flower names wrong. Always read the caption before saving it. The same text can also be copied from the “Photo caption” window."
+            "tip": "The AI can get flower names wrong. Always read the alternative before saving it. The same text can also be copied from the “Photo alternative and caption” window."
           }
         ]
       },
@@ -1767,8 +1793,8 @@
     "copy": "Copy",
     "copied": "Copied ✓",
     "prompt_label": "The text to copy",
-    "prompt_desc": "This text contains the instructions for the AI and {n} caption examples. Copy it, then paste it into your AI chat with the photo.",
-    "examples_show": "See the {n} caption examples"
+    "prompt_desc": "This text contains the instructions for the AI and {n} examples. Copy it, then paste it into your AI chat with the photo.",
+    "examples_show": "See the {n} examples"
   },
   "feedback": {
     "button": "Feedback",
@@ -1789,8 +1815,7 @@
   },
   "portfolio": {
     "tagline": "Portfolio",
-    "title": "Our creations",
-    "photo_alt": "Boticia floral creation"
+    "title": "Our creations"
   },
   "testimonials": {
     "tagline": "They trusted us",

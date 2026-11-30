@@ -2,7 +2,7 @@
   <!-- ==========================================
        [PAGE-DASHBOARD-PHOTOS] — Photos du site
        Une photothèque unique (chaque photo déposée une fois, avec un type
-       et une légende) et un onglet par page du site, qui reprend la mise en
+       et une alternative) et un onglet par page du site, qui reprend la mise en
        page de la page. Une seule action partout : cliquer sur une case,
        choisir une photo. Chaque choix est enregistré tout de suite.
        ========================================== -->
@@ -119,7 +119,7 @@
               >
                 <img
                   :src="photo.public_url"
-                  :alt="photo.caption || ''"
+                  :alt="photo.alt_fr || ''"
                   loading="lazy"
                   class="block w-full h-auto bg-dark/5"
                 />
@@ -181,8 +181,8 @@
                     </button>
                   </div>
 
-                  <!-- Légende : orange si la photo est sur le site, gris sinon -->
-                  <CaptionRow :photo="photo" :muted="!usesOf(photo.id).length" />
+                  <!-- Alternative : orange si la photo est sur le site, gris sinon -->
+                  <AltRow :photo="photo" :muted="!usesOf(photo.id).length" />
 
                   <!-- Où elle apparaît -->
                   <p class="text-[11px] leading-snug text-gray-500">
@@ -231,7 +231,7 @@
                     :class="GRID_WIDE.includes(n) ? 'flex-[2]' : 'flex-[1]'"
                     :style="GRID_WIDE.includes(n) ? null : { aspectRatio: '3 / 4' }"
                     @pick="openPicker(activeTab, 'grid', n - 1)"
-                    @clear="setSlot(activeTab, 'grid', n - 1, null)"
+                    @clear="askRemove(activeTab, 'grid', n - 1)"
                   />
                 </div>
               </div>
@@ -243,7 +243,7 @@
                   :photo="photoById(zones[activeTab].grid[n - 1])"
                   :label="String(n)"
                   @pick="openPicker(activeTab, 'grid', n - 1)"
-                  @clear="setSlot(activeTab, 'grid', n - 1, null)"
+                  @clear="askRemove(activeTab, 'grid', n - 1)"
                 />
               </div>
             </div>
@@ -281,7 +281,7 @@
                   :photo="photoById(id)"
                   :label="t('dashboard.photos_photo_n', { n: Number(k) + 10 })"
                   @pick="openPicker(activeTab, 'viewer', Number(k))"
-                  @clear="removeFromViewer(activeTab, Number(k))"
+                  @clear="askRemove(activeTab, 'viewer', Number(k))"
                 />
                 <button
                   v-if="emptySlots(activeTab) === 0"
@@ -327,7 +327,7 @@
                   :photo="photoById(zones.events.subscription[n])"
                   :label="t(n === 0 ? 'dashboard.photos_subscription_main' : 'dashboard.photos_subscription_second')"
                   @pick="openPicker('events', 'subscription', n)"
-                  @clear="setSlot('events', 'subscription', n, null)"
+                  @clear="askRemove('events', 'subscription', n)"
                 />
               </div>
             </div>
@@ -349,7 +349,7 @@
                   :photo="photoById(zones.creations.opening[0])"
                   :label="t('dashboard.photos_opening')"
                   @pick="openPicker('creations', 'opening', 0)"
-                  @clear="setSlot('creations', 'opening', 0, null)"
+                  @clear="askRemove('creations', 'opening', 0)"
                 />
               </div>
               <div
@@ -377,7 +377,7 @@
                     :photo="photoById(zones.creations[chapter][n])"
                     :label="t('dashboard.photos_photo_n', { n: n + 1 })"
                     @pick="openPicker('creations', chapter, n)"
-                    @clear="setSlot('creations', chapter, n, null)"
+                    @clear="askRemove('creations', chapter, n)"
                   />
                 </div>
               </div>
@@ -395,7 +395,7 @@
                 :photo="photoById(zones.workshops.grid[n])"
                 :label="t('dashboard.photos_photo_n', { n: n + 1 })"
                 @pick="openPicker('workshops', 'grid', n)"
-                @clear="setSlot('workshops', 'grid', n, null)"
+                @clear="askRemove('workshops', 'grid', n)"
               />
             </div>
           </div>
@@ -596,6 +596,44 @@
       </div>
     </BaseModal>
 
+    <!-- Retrait d'une page : la photo reste dans la photothèque -->
+    <BaseModal
+      :is-open="!!removal"
+      :title="t('dashboard.photos_remove_title')"
+      :show-close-button="false"
+      show-close-icon
+      compact
+      @close="removal = null"
+    >
+      <div v-if="removal" class="space-y-5">
+        <img
+          :src="removal.photo.public_url"
+          alt=""
+          class="w-full h-auto rounded-lg"
+          style="max-height: 35vh; object-fit: contain"
+        />
+        <p class="text-dark leading-relaxed">
+          {{
+            t(
+              removal.zone === "viewer"
+                ? "dashboard.photos_remove_viewer_text"
+                : "dashboard.photos_remove_text",
+              { page: t(`dashboard.photos_tab_${removal.page}`) }
+            )
+          }}
+        </p>
+        <p class="text-sm text-gray-500">{{ t("dashboard.photos_remove_keep") }}</p>
+        <div class="space-y-4">
+          <Button variant="primary" class="w-full justify-center" @click="confirmRemove">
+            {{ t("dashboard.photos_remove_confirm") }}
+          </Button>
+          <Button variant="ghost" class="!flex mx-auto w-fit" @click="removal = null">
+            {{ t("dashboard.photos_cancel") }}
+          </Button>
+        </div>
+      </div>
+    </BaseModal>
+
     <!-- Suppression -->
     <BaseModal
       :is-open="!!photoToDelete"
@@ -643,7 +681,7 @@
       </div>
     </BaseModal>
 
-    <!-- Légende : photo à gauche (ordinateur), saisie à droite -->
+    <!-- Alternative et légende : photo à gauche (ordinateur), saisie à droite -->
     <BaseModal
       :is-open="!!captionPhoto"
       :title="t('dashboard.photos_caption_title')"
@@ -664,49 +702,32 @@
           />
         </div>
         <div class="space-y-5">
-          <div>
-            <label for="caption-modal" class="block text-sm font-medium text-dark mb-2">
-              {{ t("dashboard.photos_caption_label") }}
+          <!-- Alternative : un champ par langue, aucun repli entre langues -->
+          <div v-for="loc in ALT_LOCALES" :key="loc">
+            <label :for="`alt-modal-${loc}`" class="block text-sm font-medium text-dark mb-2">
+              {{ t(`dashboard.photos_alt_label_${loc}`) }}
+              <span v-if="!altDraft[loc].trim()" class="font-normal text-orange-600">
+                {{ t("dashboard.photos_alt_to_fill") }}
+              </span>
             </label>
             <input
-              id="caption-modal"
-              v-model="captionDraft"
+              :id="`alt-modal-${loc}`"
+              v-model="altDraft[loc]"
               type="text"
-              maxlength="200"
-              data-autofocus
-              class="w-full h-12 px-4 text-base border border-dark/30 rounded-lg
-                     focus:outline-none focus:border-dark"
-              @keydown.enter="saveCaption"
-            />
-          </div>
-          <!-- Légende anglaise : facultative, pour les versions anglaise et
-               japonaise du site (vide = le français s'affiche) -->
-          <div>
-            <label for="caption-modal-en" class="block text-sm font-medium text-dark mb-1">
-              {{ t("dashboard.photos_caption_label_en") }}
-              <span class="font-normal text-gray-500">{{ t("dashboard.photos_optional") }}</span>
-            </label>
-            <p class="text-xs text-gray-500 mb-2">
-              {{ t("dashboard.photos_caption_en_help") }}
-            </p>
-            <input
-              id="caption-modal-en"
-              v-model="captionDraftEn"
-              type="text"
-              maxlength="200"
-              lang="en"
+              :maxlength="ALT_MAX"
+              :lang="loc"
+              :data-autofocus="loc === 'fr' ? '' : undefined"
+              aria-describedby="alt-modal-help"
               class="w-full h-12 px-4 text-base border border-dark/30 rounded-lg
                      focus:outline-none focus:border-dark"
               @keydown.enter="saveCaption"
             />
           </div>
           <div class="rounded-xl bg-cream/50 px-4 py-3 text-sm text-gray-600">
-            <p>{{ t("dashboard.photos_caption_help") }}</p>
-            <ul class="mt-3 space-y-1.5">
-              <li>{{ t("dashboard.photos_caption_ex1") }}</li>
-              <li>{{ t("dashboard.photos_caption_ex2") }}</li>
-              <li>{{ t("dashboard.photos_caption_ex3") }}</li>
-            </ul>
+            <div id="alt-modal-help">
+              <p>{{ t("dashboard.photos_alt_help") }}</p>
+              <p class="mt-3">{{ t("dashboard.photos_alt_ex") }}</p>
+            </div>
             <div class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
               <ExamplesLink />
               <!-- Prompt à coller dans un chat IA, avec la photo -->
@@ -718,6 +739,27 @@
                 {{ promptCopied ? t("dashboard.photos_ai_copied") : t("dashboard.photos_ai_copy") }}
               </Button>
             </div>
+          </div>
+          <!-- Légende : texte visible dans la visionneuse, facultatif -->
+          <div v-for="field in CAPTION_FIELDS" :key="field.key">
+            <label :for="field.id" class="block text-sm font-medium text-dark mb-1">
+              {{ t(`dashboard.${field.label}`) }}
+              <span class="font-normal text-gray-500">{{ t("dashboard.photos_optional") }}</span>
+            </label>
+            <p :id="`${field.id}-help`" class="text-xs text-gray-500 mb-2">
+              {{ t(`dashboard.${field.help}`) }}
+            </p>
+            <input
+              :id="field.id"
+              v-model="captionDraft[field.key]"
+              type="text"
+              maxlength="200"
+              :lang="field.lang"
+              :aria-describedby="`${field.id}-help`"
+              class="w-full h-12 px-4 text-base border border-dark/30 rounded-lg
+                     focus:outline-none focus:border-dark"
+              @keydown.enter="saveCaption"
+            />
           </div>
           <div class="space-y-4">
             <Button
@@ -756,7 +798,7 @@
         >
           <img
             :src="photo.public_url"
-            :alt="photo.caption || ''"
+            :alt="photo.alt_fr || ''"
             loading="lazy"
             class="block w-full h-auto group-hover:scale-105 transition-transform"
           />
@@ -778,6 +820,12 @@ import { h } from "vue";
 import { useI18n } from "vue-i18n";
 import Button from "~/components/ui/Button.vue";
 import type { GalleryImage, PhotoType } from "~/server/utils/galleries-types";
+import {
+  ALT_LOCALES,
+  ALT_MAX,
+  missingAltLocales,
+  type AltLocale,
+} from "~/utils/photo-alt";
 
 definePageMeta({
   ssr: false,
@@ -945,11 +993,16 @@ const joinPages = (pages: string[]) =>
 
 const pageIds = (page: string) =>
   [...new Set(Object.values(zones[page]).flat().filter(Boolean))] as string[];
-const captionStats = (page: string) => {
-  const ids = pageIds(page);
+// Alternatives manquantes d'une page : photos concernées, et total par langue
+const altStats = (page: string) => {
+  const missing = pageIds(page).map((id) => missingAltLocales(photoById(id) ?? {}));
   return {
-    total: ids.length,
-    missing: ids.filter((id) => !photoById(id)?.caption?.trim()).length,
+    total: missing.length,
+    photos: missing.filter((list) => list.length).length,
+    byLocale: ALT_LOCALES.map((loc) => ({
+      loc,
+      n: missing.filter((list) => list.includes(loc)).length,
+    })).filter((x) => x.n),
   };
 };
 const emptySlots = (page: string) =>
@@ -974,14 +1027,29 @@ const saveZone = async (page: string, zone: string) => {
   }
 };
 
-const setSlot = (page: string, zone: string, index: number, id: string | null) => {
-  zones[page][zone][index] = id;
-  saveZone(page, zone);
+// Croix d'une photo : on demande toujours confirmation avant de la retirer
+const removal = ref<{
+  page: string;
+  zone: string;
+  index: number;
+  photo: GalleryImage;
+} | null>(null);
+
+const askRemove = (page: string, zone: string, index: number) => {
+  const photo = photoById(zones[page][zone][index]);
+  if (photo) removal.value = { page, zone, index, photo };
 };
 
-const removeFromViewer = (page: string, index: number) => {
-  zones[page].viewer.splice(index, 1);
-  saveZone(page, "viewer");
+const confirmRemove = () => {
+  if (!removal.value) return;
+  const { page, zone, index, photo } = removal.value;
+  removal.value = null;
+  const list = zones[page][zone];
+  // La zone a changé entre-temps : on ne retire pas une autre photo
+  if (list[index] !== photo.id) return;
+  if (zone === "viewer") list.splice(index, 1);
+  else list[index] = null;
+  saveZone(page, zone);
 };
 
 const setType = async (photo: GalleryImage, type: PhotoType) => {
@@ -1022,20 +1090,38 @@ const choose = (id: string) => {
   saveZone(page, zone);
 };
 
-// ── Légende ────────────────────────────────────────────────────
+// ── Alternative et légende ─────────────────────────────────────
+const CAPTION_FIELDS = [
+  {
+    key: "caption",
+    id: "caption-modal",
+    lang: "fr",
+    label: "photos_caption_label",
+    help: "photos_caption_help",
+  },
+  {
+    key: "caption_en",
+    id: "caption-modal-en",
+    lang: "en",
+    label: "photos_caption_label_en",
+    help: "photos_caption_en_help",
+  },
+] as const;
+
 const captionPhoto = ref<GalleryImage | null>(null);
-const captionDraft = ref("");
-const captionDraftEn = ref("");
+const captionDraft = reactive({ caption: "", caption_en: "" });
+const altDraft = reactive({ fr: "", en: "", ja: "" });
 const savingCaption = ref(false);
 
 const openCaption = (photo: GalleryImage) => {
   captionPhoto.value = photo;
-  captionDraft.value = photo.caption || "";
-  captionDraftEn.value = photo.caption_en || "";
+  captionDraft.caption = photo.caption || "";
+  captionDraft.caption_en = photo.caption_en || "";
+  for (const loc of ALT_LOCALES) altDraft[loc] = photo[`alt_${loc}`] || "";
   promptCopied.value = false;
 };
 
-// Prompt pour un chat IA : on y joint la photo, l'IA propose la légende
+// Prompt pour un chat IA : on y joint la photo, l'IA propose l'alternative
 const promptCopied = ref(false);
 const copyPrompt = async () => {
   promptCopied.value = await copyText(t("dashboard.photos_ai_prompt"));
@@ -1050,11 +1136,19 @@ const saveCaption = async () => {
       `/api/admin/photos/${photo.id}`,
       {
         method: "PATCH",
-        body: { caption: captionDraft.value, caption_en: captionDraftEn.value },
+        body: {
+          ...captionDraft,
+          alt_fr: altDraft.fr,
+          alt_en: altDraft.en,
+          alt_ja: altDraft.ja,
+        },
       }
     );
     photo.caption = res.data.caption;
     photo.caption_en = res.data.caption_en ?? null;
+    for (const loc of ALT_LOCALES) {
+      photo[`alt_${loc}`] = res.data[`alt_${loc}`] ?? null;
+    }
     captionPhoto.value = null;
   } catch (err) {
     fail(err);
@@ -1369,38 +1463,55 @@ const CollectionField = (props: any, { emit }: any) =>
 CollectionField.props = ["id", "modelValue"];
 CollectionField.emits = ["update:modelValue"];
 
-// Ligne de légende : « + Ajouter une légende » ou légende + « Modifier »
-const captionRow = (photo: GalleryImage, muted = false) =>
-  photo.caption
-    ? h("div", { class: "flex items-baseline gap-2 min-w-0" }, [
-        h("p", { class: "text-[11px] text-dark truncate", title: photo.caption }, photo.caption),
-        h(
-          "button",
-          {
-            type: "button",
-            class: "text-[11px] text-gray-500 underline underline-offset-2 shrink-0",
-            onClick: () => openCaption(photo),
-          },
-          t("dashboard.photos_caption_edit")
-        ),
-      ])
-    : h(
+// Ligne d'alternative : « + Ajouter une alternative » si tout est vide,
+// sinon le texte français, « Modifier » et les langues à remplir
+const altRow = (photo: GalleryImage, muted = false) => {
+  const missing = missingAltLocales(photo);
+  const warn = muted ? "text-gray-400" : "text-orange-600";
+  if (missing.length === ALT_LOCALES.length) {
+    return h(
+      "button",
+      {
+        type: "button",
+        class: ["text-[11px] underline underline-offset-2 text-left", warn],
+        onClick: () => openCaption(photo),
+      },
+      t("dashboard.photos_alt_add")
+    );
+  }
+  return h("div", { class: "min-w-0" }, [
+    h("div", { class: "flex items-baseline gap-2 min-w-0" }, [
+      h(
+        "p",
+        { class: "text-[11px] text-dark truncate", title: photo.alt_fr || "" },
+        photo.alt_fr || ""
+      ),
+      h(
         "button",
         {
           type: "button",
-          class: [
-            "text-[11px] underline underline-offset-2 text-left",
-            muted ? "text-gray-400" : "text-orange-600",
-          ],
+          class: "text-[11px] text-gray-500 underline underline-offset-2 shrink-0",
           onClick: () => openCaption(photo),
         },
-        t("dashboard.photos_caption_add")
-      );
+        t("dashboard.photos_caption_edit")
+      ),
+    ]),
+    missing.length
+      ? h(
+          "p",
+          { class: ["text-[11px]", warn] },
+          t("dashboard.photos_alt_missing_langs", { langs: langNames(missing) })
+        )
+      : null,
+  ]);
+};
+const langNames = (locales: readonly AltLocale[]) =>
+  locales.map((loc) => t(`dashboard.photos_alt_lang_${loc}`)).join(", ");
 
-const CaptionRow = (props: any) => captionRow(props.photo, props.muted);
-CaptionRow.props = ["photo", "muted"];
+const AltRow = (props: any) => altRow(props.photo, props.muted);
+AltRow.props = ["photo", "muted"];
 
-// Case d'une page : vide (+) ou photo (croix pour retirer), légende dessous
+// Case d'une page : vide (+) ou photo (croix pour retirer), alternative dessous
 const SlotTile = (props: any, { emit, attrs }: any) =>
   h("div", { class: ["flex flex-col gap-1.5 min-w-0", attrs.class] }, [
     h(
@@ -1426,7 +1537,7 @@ const SlotTile = (props: any, { emit, attrs }: any) =>
             ? [
                 h("img", {
                   src: props.photo.public_url,
-                  alt: props.photo.caption || "",
+                  alt: props.photo.alt_fr || "",
                   class: "absolute inset-0 w-full h-full object-cover",
                 }),
               ]
@@ -1449,20 +1560,20 @@ const SlotTile = (props: any, { emit, attrs }: any) =>
     ),
     // Case vide : ligne invisible de même hauteur, pour l'alignement
     props.photo
-      ? captionRow(props.photo)
+      ? altRow(props.photo)
       : h(
           "span",
           { class: "text-[11px] invisible", "aria-hidden": "true" },
-          t("dashboard.photos_caption_add")
+          t("dashboard.photos_alt_add")
         ),
   ]);
 SlotTile.props = ["photo", "label"];
 SlotTile.emits = ["pick", "clear"];
 SlotTile.inheritAttrs = false;
 
-// En-tête d'une page : titre, explication, lien, légendes manquantes
+// En-tête d'une page : titre, explication, lien, alternatives manquantes
 const PageHeader = (props: any) => {
-  const stats = captionStats(props.page);
+  const stats = altStats(props.page);
   return h("div", { class: "mb-6" }, [
     h("h2", { class: "font-heading text-2xl text-dark" }, t(`dashboard.photos_tab_${props.page}`)),
     h("p", { class: "text-sm text-gray-500 mt-1" }, [
@@ -1478,17 +1589,26 @@ const PageHeader = (props: any) => {
         t("dashboard.photos_view_page")
       ),
     ]),
-    stats.missing > 0
-      ? h(
-          "p",
-          { class: "text-sm text-orange-600 mt-2" },
-          t(
-            stats.missing > 1 ? "dashboard.photos_missing_many" : "dashboard.photos_missing_one",
-            { n: stats.missing }
-          )
-        )
+    stats.photos > 0
+      ? h("div", { class: "text-sm text-orange-600 mt-2" }, [
+          h(
+            "p",
+            t(
+              stats.photos > 1
+                ? "dashboard.photos_missing_many"
+                : "dashboard.photos_missing_one",
+              { n: stats.photos }
+            )
+          ),
+          h(
+            "p",
+            stats.byLocale
+              .map((x) => `${t(`dashboard.photos_alt_lang_${x.loc}`)} : ${x.n}`)
+              .join(" · ")
+          ),
+        ])
       : stats.total > 0
-        ? h("p", { class: "text-sm text-green-700 mt-2" }, t("dashboard.photos_all_captioned"))
+        ? h("p", { class: "text-sm text-green-700 mt-2" }, t("dashboard.photos_all_alt"))
         : null,
   ]);
 };

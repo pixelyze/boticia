@@ -242,6 +242,9 @@ export async function updateGalleryImage(
       | "photo_type"
       | "caption"
       | "caption_en"
+      | "alt_fr"
+      | "alt_en"
+      | "alt_ja"
       | "collection"
       | "sort_order"
     >

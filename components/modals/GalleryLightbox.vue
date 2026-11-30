@@ -9,6 +9,7 @@
             :key="currentIndex"
             :src="images[currentIndex].public_url"
             class="absolute inset-0 w-full h-full object-cover scale-110 blur-3xl brightness-[0.25]"
+            alt=""
             aria-hidden="true"
           />
           <div class="absolute inset-0 bg-black/50" />
@@ -19,7 +20,7 @@
       <img
         v-if="showModal && images[currentIndex]"
         :src="images[currentIndex].public_url"
-        :alt="images[currentIndex].caption || ''"
+        :alt="images[currentIndex].alt"
         class="sm:hidden fixed inset-0 w-full h-full object-cover z-[101]"
         :style="mobileImgStyle"
         @touchstart.passive="onTouchStart"
@@ -33,7 +34,7 @@
           v-if="showModal && images[currentIndex]"
           :key="currentIndex"
           :src="images[currentIndex].public_url"
-          :alt="images[currentIndex].caption || ''"
+          :alt="images[currentIndex].alt"
           class="hidden sm:block fixed inset-0 w-full h-full object-contain z-[101]"
         />
       </Transition>
@@ -126,9 +127,11 @@
           :ref="(el) => setThumbRef(el, i)"
           class="flex-shrink-0 w-14 h-14 overflow-hidden transition-all"
           :class="i === currentIndex ? 'ring-2 ring-white opacity-100' : 'opacity-40 hover:opacity-70'"
+          :aria-label="thumbLabel(img, i)"
+          :aria-current="i === currentIndex ? 'true' : undefined"
           @click="goTo(i)"
         >
-          <img :src="img.public_url" :alt="img.caption || ''" class="w-full h-full object-cover" />
+          <img :src="img.public_url" alt="" class="w-full h-full object-cover" />
         </button>
       </div>
     </div>
@@ -142,6 +145,7 @@ import { useModal } from "~/composables/useModal";
 import { useModalTransitions } from "~/composables/useModalTransitions";
 
 const { overlayTransition } = useModalTransitions();
+const { t } = useI18n();
 
 const contentTransition = {
   appear: true,
@@ -155,7 +159,12 @@ const contentTransition = {
 
 const props = defineProps<{
   isOpen: boolean;
-  items?: { public_url: string; caption?: string; id?: string }[];
+  items?: {
+    public_url: string;
+    alt?: string | null;
+    caption?: string | null;
+    id?: string;
+  }[];
   title?: string;
   startIndex?: number;
 }>();
@@ -168,7 +177,8 @@ const { showModal, isOpen: modalIsOpen, open, close, onTransitionComplete } = us
 interface LightboxImage {
   id: string;
   public_url: string;
-  caption?: string;
+  alt: string;
+  caption?: string | null;
 }
 const images = ref<LightboxImage[]>([]);
 const currentIndex = ref(0);
@@ -187,6 +197,14 @@ const mobileImgStyle = computed(() => ({
 
 const setThumbRef = (el: any, i: number) => {
   thumbRefs.value[i] = el as HTMLElement | null;
+};
+
+// Nom du bouton d'une vignette : sa position, puis l'alternative
+const thumbLabel = (img: LightboxImage, i: number) => {
+  const position = { n: i + 1, total: images.value.length };
+  return img.alt
+    ? t("stories.view_photo", { ...position, alt: img.alt })
+    : t("stories.view_photo_no_alt", position);
 };
 
 const scrollThumbIntoView = (index: number) => {
@@ -265,6 +283,7 @@ const loadImages = () => {
   images.value = (props.items ?? []).map((item, i) => ({
     id: item.id || `item-${i}`,
     public_url: item.public_url,
+    alt: item.alt || "",
     caption: item.caption,
   }));
 };

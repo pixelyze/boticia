@@ -16,13 +16,14 @@
           <div class="flex flex-row gap-3 sm:gap-4">
             <button
               class="group cursor-pointer block flex-[2] min-w-0"
+              :aria-label="buttonLabel(mainImages[0])"
               @click="openLightbox(mainImages[0])"
             >
               <div class="relative w-full h-full min-h-[180px] sm:min-h-[250px] overflow-hidden">
                 <img
                   v-if="mainImages[0] && !mainImages[0].isPlaceholder"
                   :src="mainImages[0].public_url"
-                  :alt="mainImages[0].caption || altText"
+                  :alt="altOf(mainImages[0])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -32,13 +33,14 @@
             </button>
             <button
               class="group cursor-pointer block flex-[1] min-w-0"
+              :aria-label="buttonLabel(mainImages[1])"
               @click="openLightbox(mainImages[1])"
             >
               <div class="relative h-full min-h-[180px] sm:h-auto sm:min-h-0 sm:aspect-[3/4] overflow-hidden">
                 <img
                   v-if="mainImages[1] && !mainImages[1].isPlaceholder"
                   :src="mainImages[1].public_url"
-                  :alt="mainImages[1].caption || altText"
+                  :alt="altOf(mainImages[1])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -52,13 +54,14 @@
           <div class="flex flex-row gap-3 sm:gap-4">
             <button
               class="group cursor-pointer block flex-[1] min-w-0"
+              :aria-label="buttonLabel(mainImages[2])"
               @click="openLightbox(mainImages[2])"
             >
               <div class="relative h-full min-h-[180px] sm:h-auto sm:min-h-0 sm:aspect-[3/4] overflow-hidden">
                 <img
                   v-if="mainImages[2] && !mainImages[2].isPlaceholder"
                   :src="mainImages[2].public_url"
-                  :alt="mainImages[2].caption || altText"
+                  :alt="altOf(mainImages[2])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -68,13 +71,14 @@
             </button>
             <button
               class="group cursor-pointer block flex-[2] min-w-0"
+              :aria-label="buttonLabel(mainImages[3])"
               @click="openLightbox(mainImages[3])"
             >
               <div class="relative w-full h-full min-h-[180px] sm:min-h-[250px] overflow-hidden">
                 <img
                   v-if="mainImages[3] && !mainImages[3].isPlaceholder"
                   :src="mainImages[3].public_url"
-                  :alt="mainImages[3].caption || altText"
+                  :alt="altOf(mainImages[3])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -88,13 +92,14 @@
           <div class="flex flex-row gap-3 sm:gap-4">
             <button
               class="group cursor-pointer block flex-[2] min-w-0"
+              :aria-label="buttonLabel(mainImages[4])"
               @click="openLightbox(mainImages[4])"
             >
               <div class="relative w-full h-full min-h-[180px] sm:min-h-[250px] overflow-hidden">
                 <img
                   v-if="mainImages[4] && !mainImages[4].isPlaceholder"
                   :src="mainImages[4].public_url"
-                  :alt="mainImages[4].caption || altText"
+                  :alt="altOf(mainImages[4])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -104,13 +109,14 @@
             </button>
             <button
               class="group cursor-pointer block flex-[1] min-w-0"
+              :aria-label="buttonLabel(mainImages[5])"
               @click="openLightbox(mainImages[5])"
             >
               <div class="relative h-full min-h-[180px] sm:h-auto sm:min-h-0 sm:aspect-[3/4] overflow-hidden">
                 <img
                   v-if="mainImages[5] && !mainImages[5].isPlaceholder"
                   :src="mainImages[5].public_url"
-                  :alt="mainImages[5].caption || altText"
+                  :alt="altOf(mainImages[5])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
                 />
@@ -127,13 +133,16 @@
             v-for="(img, i) in sideImages"
             :key="img.id"
             class="group cursor-pointer block flex-1 min-w-0"
+            :aria-label="
+              i === sideImages.length - 1 ? lastLabel(img) : buttonLabel(img)
+            "
             @click="openLightbox(img)"
           >
             <div class="relative w-full h-full min-h-[100px] overflow-hidden">
               <img
                 v-if="!img.isPlaceholder"
                 :src="img.public_url"
-                :alt="img.caption || altText"
+                :alt="altOf(img)"
                 loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
               />
@@ -173,12 +182,16 @@ const props = defineProps({
   page: { type: String, required: true },
   tagline: { type: String, required: true },
   title: { type: String, required: true },
-  altText: { type: String, required: true },
+  // Texte de secours, pour une page dont les photos n'ont pas encore
+  // toutes une alternative
+  altText: { type: String, default: "" },
   lightboxTitle: { type: String, required: true },
   bgClass: { type: String, default: "bg-cream-light" },
 });
 
 const TOTAL_SLOTS = 9;
+
+const { t, locale } = useI18n();
 
 const grid = ref(Array(TOTAL_SLOTS).fill(null));
 const viewer = ref([]);
@@ -188,15 +201,40 @@ const lightboxIndex = ref(0);
 // Case vide : bloc neutre, non cliquable
 const allDisplayImages = computed(() =>
   grid.value.map(
-    (img, i) => img ?? { id: `empty-${i}`, public_url: null, caption: null, isPlaceholder: true }
+    (img, i) => img ?? { id: `empty-${i}`, public_url: null, isPlaceholder: true }
   )
 );
 
 // La visionneuse montre les 9 cases (dans l'ordre), puis les photos en plus
-const images = computed(() => [
-  ...grid.value.filter(Boolean),
-  ...viewer.value,
-]);
+const images = computed(() =>
+  [...grid.value.filter(Boolean), ...viewer.value].map((img) => ({
+    ...img,
+    alt: img.alt || fallbackCaption(img),
+  }))
+);
+
+// Pages avec un texte de secours : la légende sert d'abord
+const fallbackCaption = (img) => (props.altText && img.caption) || "";
+const altOf = (img) => img.alt || fallbackCaption(img) || props.altText;
+
+// Photo sans alternative : le bouton garde un nom, celui de son action
+const buttonLabel = (img) => {
+  if (img.isPlaceholder || altOf(img)) return undefined;
+  return t("stories.open_photo", {
+    n: images.value.findIndex((r) => r.id === img.id) + 1,
+    total: images.value.length,
+  });
+};
+
+// Dernière case : l'alternative, puis « +N » et l'action
+const lastLabel = (img) => {
+  if (img.isPlaceholder || !remainingCount.value) return buttonLabel(img);
+  const n = remainingCount.value;
+  const alt = altOf(img);
+  return alt
+    ? t("stories.more_photos", { alt, n })
+    : t("stories.more_photos_no_alt", { n });
+};
 
 const openLightbox = (img) => {
   if (!img || img.isPlaceholder) return;
@@ -211,8 +249,7 @@ const sideImages = computed(() => allDisplayImages.value.slice(6, 9));
 // Photos en plus, visibles dans la visionneuse (« +N » sur la dernière case)
 const remainingCount = computed(() => viewer.value.length);
 
-const { locale } = useI18n();
-// La langue choisit la légende (anglaise pour "en" et "ja")
+// La langue choisit l'alternative et la légende
 const { data } = await useFetch(`/api/photos/${props.page}`, {
   query: { locale },
 });

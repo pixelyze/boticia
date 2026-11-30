@@ -27,6 +27,10 @@ export interface GalleryImage {
   caption?: string;
   // Légende anglaise, facultative (versions anglaise et japonaise du site)
   caption_en?: string | null;
+  // Alternative (attribut alt), une par langue
+  alt_fr?: string | null;
+  alt_en?: string | null;
+  alt_ja?: string | null;
   sort_order: number;
   bento_slot?: number | null;
   // Type de photo (photothèque) : un seul par photo

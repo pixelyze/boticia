@@ -61,7 +61,7 @@
             >
               <img
                 :src="philosophyImage1.public_url"
-                :alt="philosophyImage1.caption || $t('events.philosophy_title')"
+                :alt="philosophyImage1.alt || philosophyImage1.caption || $t('events.philosophy_title')"
                 loading="lazy"
                 class="w-full h-full object-cover"
               />
@@ -72,7 +72,7 @@
             >
               <img
                 :src="philosophyImage2.public_url"
-                :alt="philosophyImage2.caption || $t('events.philosophy_title')"
+                :alt="philosophyImage2.alt || philosophyImage2.caption || $t('events.philosophy_title')"
                 loading="lazy"
                 class="w-full h-full object-cover"
               />
@@ -332,7 +332,7 @@ const defaultPhiloImage = {
   caption: null,
 };
 
-// La langue choisit la légende (anglaise pour "en" et "ja")
+// La langue choisit l'alternative et la légende
 const { data: eventsPhotos } = await useFetch("/api/photos/events", {
   query: { locale },
 });
