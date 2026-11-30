@@ -11,7 +11,8 @@ export default defineEventHandler(async (event) => {
   const cronSecret = process.env.CRON_SECRET;
   const authHeader = getRequestHeader(event, "authorization");
 
-  if (cronSecret && authHeader !== `Bearer ${cronSecret}`) {
+  // No secret configured (demo): refuse everyone.
+  if (!cronSecret || authHeader !== `Bearer ${cronSecret}`) {
     throw createError({ statusCode: 401, message: "Unauthorized" });
   }
 
