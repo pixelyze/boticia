@@ -38,9 +38,6 @@
     </main>
     <Footer v-if="!route.params.id" />
 
-    <!-- Chat bubble -->
-    <ChatBubble />
-
     <!-- Settings modal -->
     <BaseModal
       :isOpen="menuOpen"
