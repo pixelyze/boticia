@@ -211,6 +211,27 @@
                 </span>
               </div>
             </NuxtLink>
+
+            <!-- Textes du site : ouvre l'accueil en mode modification -->
+            <NuxtLink
+              :to="{
+                path: localePath('/'),
+                query: { [TEXT_EDIT_QUERY]: '1' },
+              }"
+              class="col-span-2 rounded-[1.5rem] bg-cream/50 p-5 md:p-6 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4 transition-all hover:bg-cream group"
+            >
+              <div class="w-14 h-14 rounded-2xl bg-cream-dark flex items-center justify-center shrink-0">
+                <IconLucid name="Pencil" size="md" class="text-dark" />
+              </div>
+              <div>
+                <span class="font-heading text-base text-dark block">
+                  {{ t("dashboard.page_site_texts") }}
+                </span>
+                <span class="text-sm text-dark/40">
+                  {{ t("dashboard.page_site_texts_desc") }}
+                </span>
+              </div>
+            </NuxtLink>
           </div>
         </div>
       </section>

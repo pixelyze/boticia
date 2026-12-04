@@ -29,7 +29,7 @@
               {{ coupleNames }}
             </span>
             <span
-              class="text-xs md:text-sm text-orange-500 block"
+              class="text-xs md:text-sm text-accent block"
             >
               {{ $t("client.space_subtitle") }}
             </span>

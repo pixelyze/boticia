@@ -160,6 +160,12 @@ export default defineNuxtConfig({
   },
 
   compatibilityDate: "2025-04-12",
+
+  // Fichiers de traduction lus tels quels par le serveur : textes
+  // d'origine des textes que Laëtitia modifie (server/utils/site-texts.ts)
+  nitro: {
+    serverAssets: [{ baseName: "locales", dir: "../i18n/locales" }],
+  },
   // Pastille Nuxt DevTools en bas de page : désactivée (inutile ici)
   devtools: { enabled: false },
 

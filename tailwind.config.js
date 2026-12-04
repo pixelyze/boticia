@@ -26,6 +26,8 @@ export default {
       },
       colors: {
         cream: "rgb(var(--color-cream) / <alpha-value>)",
+        // Textes d'accent, couleur choisie dans le tableau de bord
+        accent: "rgb(var(--color-accent) / <alpha-value>)",
         sage: "#8B9D77",
         terracotta: "#C4784B",
         dark: "#2B2B2B",

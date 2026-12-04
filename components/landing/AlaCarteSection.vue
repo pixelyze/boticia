@@ -9,7 +9,7 @@
         <h2 class="section-title-lg">
           {{ $t("alacarte.title") }}
         </h2>
-        <p class="mt-4 text-dark/60 max-w-2xl mx-auto text-lg">
+        <p class="para-lead mt-4 max-w-2xl mx-auto">
           {{ $t("alacarte.subtitle") }}
         </p>
       </div>
@@ -17,18 +17,18 @@
       <!-- Categories -->
       <div
         class="grid grid-cols-1 md:grid-cols-3 gap-6
-               max-w-5xl mx-auto"
+               max-w-6xl mx-auto"
       >
+        <!-- Cartes beiges remises à la demande de Laëtitia (déc. 2026),
+             angles droits comme le reste de la refonte -->
         <div
           v-for="(group, index) in groups"
           :key="index"
-          class="px-8 py-10 rounded-[2rem] bg-cream-light
-                 text-center flex flex-col"
+          class="px-8 py-10 bg-cream-light text-center flex flex-col"
         >
-          <IconLucid
+          <IconPhosphor
             :name="group.icon"
             size="lg"
-            :stroke-width="2"
             class="mx-auto text-dark mb-4"
           />
           <h3 class="plan-name mb-6">
@@ -36,15 +36,16 @@
           </h3>
           <ul class="space-y-3 text-left flex-1">
             <li
-              v-for="(item, i) in group.items"
-              :key="i"
-              class="flex items-start gap-3 text-dark/70"
+              v-for="item in group.items"
+              :key="item.id"
+              class="flex items-start gap-3"
             >
               <!-- Petit trait fin à la place de la puce ronde -->
               <span class="mt-3 w-3 h-px bg-dark/40 shrink-0" />
-              <span class="text-base">{{ item }}</span>
+              <span class="para">{{ item.text }}</span>
             </li>
           </ul>
+          <SiteTextListAdd :list-id="group.listId" />
         </div>
       </div>
 
@@ -54,8 +55,14 @@
 
 <script setup>
 import { useI18n } from "vue-i18n";
+import { useSiteTextList } from "~/composables/useSiteTexts";
 
 const { t } = useI18n();
+
+// Listes complétables par Laëtitia (utils/site-text-lists.ts)
+const weddingItems = useSiteTextList("alacarte.wedding");
+const businessItems = useSiteTextList("alacarte.business");
+const workshopItems = useSiteTextList("alacarte.workshop");
 
 // Bloc « Décoration florale » : textes de Laëtitia (MODIF SITE, nov. 2026),
 // sans appel à l'action en bas du bloc, à sa demande.
@@ -63,17 +70,20 @@ const groups = computed(() => [
   {
     icon: "Heart",
     name: t("alacarte.wedding_title"),
-    items: [1, 2, 3, 4].map((n) => t(`alacarte.wedding_${n}`)),
+    listId: "alacarte.wedding",
+    items: weddingItems.value,
   },
   {
-    icon: "Flower2",
+    icon: "FlowerTulip",
     name: t("alacarte.business_title"),
-    items: [1, 2, 3].map((n) => t(`alacarte.business_${n}`)),
+    listId: "alacarte.business",
+    items: businessItems.value,
   },
   {
-    icon: "Sparkles",
+    icon: "Sparkle",
     name: t("alacarte.workshop_title"),
-    items: [1, 2, 3].map((n) => t(`alacarte.workshop_${n}`)),
+    listId: "alacarte.workshop",
+    items: workshopItems.value,
   },
 ]);
 </script>

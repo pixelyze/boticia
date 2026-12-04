@@ -13,7 +13,10 @@
           <span class="section-tagline">{{ tagline }}</span>
           <h2 class="section-title-lg">{{ title }}</h2>
         </div>
-        <FAQ :items="items" />
+        <div>
+          <FAQ :items="items" />
+          <SiteTextListAdd v-if="listId" :list-id="listId" />
+        </div>
       </div>
     </div>
   </section>
@@ -26,5 +29,7 @@ defineProps({
   // [{ question, answer }]
   items: { type: Array, required: true },
   bgClass: { type: String, default: "bg-white" },
+  // Liste complétable en mode modification (utils/site-text-lists.ts)
+  listId: { type: String, default: "" },
 });
 </script>

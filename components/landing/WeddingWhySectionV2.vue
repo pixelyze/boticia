@@ -15,7 +15,7 @@
       <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-16">
         <article
           v-for="reason in reasons"
-          :key="reason.icon"
+          :key="reason.id"
           class="flex items-start gap-5 py-8 border-t border-dark/20"
         >
           <IconPhosphor :name="reason.icon" size="md" class="text-dark mt-1" />
@@ -24,18 +24,15 @@
             <p class="para">{{ reason.desc }}</p>
           </div>
         </article>
+        <SiteTextListAdd list-id="weddings.why" in-grid />
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-const { t } = useI18n();
+import { useSiteTextList } from "~/composables/useSiteTexts";
 
-const reasons = computed(() => [
-  { icon: "Leaf", title: t("weddings.why_1_title"), desc: t("weddings.why_1_desc") },
-  { icon: "Heart", title: t("weddings.why_2_title"), desc: t("weddings.why_2_desc") },
-  { icon: "Laptop", title: t("weddings.why_3_title"), desc: t("weddings.why_3_desc") },
-  { icon: "MapPin", title: t("weddings.why_4_title"), desc: t("weddings.why_4_desc") },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const reasons = useSiteTextList("weddings.why");
 </script>

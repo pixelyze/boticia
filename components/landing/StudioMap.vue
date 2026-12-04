@@ -93,11 +93,11 @@
       </g>
 
       <!-- Lambesc : anneaux fins + point orange -->
-      <circle cx="309" cy="196" r="22" class="fill-none stroke-orange-500/30" stroke-width="0.8" />
-      <circle cx="309" cy="196" r="13" class="fill-none stroke-orange-500/60" stroke-width="0.8" />
-      <circle cx="309" cy="196" r="4.5" class="fill-orange-500" />
+      <circle cx="309" cy="196" r="22" class="fill-none stroke-accent/30" stroke-width="0.8" />
+      <circle cx="309" cy="196" r="13" class="fill-none stroke-accent/60" stroke-width="0.8" />
+      <circle cx="309" cy="196" r="4.5" class="fill-accent" />
       <text x="309" y="240" class="fill-dark font-heading italic" font-size="22" text-anchor="middle">Lambesc</text>
-      <text x="309" y="256" class="fill-orange-500" font-size="9" font-weight="600" letter-spacing="2.5" text-anchor="middle">STUDIO BOTICIA</text>
+      <text x="309" y="256" class="fill-accent" font-size="9" font-weight="600" letter-spacing="2.5" text-anchor="middle">STUDIO BOTICIA</text>
 
       <!-- Rose des vents fine -->
       <g transform="translate(536 70)" class="stroke-dark/50 fill-none" stroke-width="0.8">

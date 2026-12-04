@@ -21,7 +21,7 @@
           Boticia
         </span>
         <span
-          class="block whitespace-nowrap text-orange-500 text-sm md:text-lg
+          class="block whitespace-nowrap text-accent text-sm md:text-lg
             mt-1 md:mt-2"
         >
           {{ $t("app.tagline") }}

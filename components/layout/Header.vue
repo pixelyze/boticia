@@ -43,10 +43,11 @@
               >
                 Boticia
               </span>
-              <!-- Sous-titre dans la couleur des surtitres (orange vif) -->
+              <!-- Sous-titre : clair sur la photo d'accueil (la couleur des
+                   textes y manquait de contraste), couleur des textes sinon -->
               <p
-                class="transition-all duration-500 hidden md:block text-orange-500"
-                :class="isTransparent ? 'text-base mt-1' : 'text-sm mt-0.5'"
+                class="transition-all duration-500 hidden md:block"
+                :class="isTransparent ? 'text-base mt-1 text-cream' : 'text-sm mt-0.5 text-accent'"
               >
                 {{ t("app.tagline") }}
               </p>

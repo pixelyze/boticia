@@ -5,7 +5,8 @@
     <Transition v-bind="overlayTransition">
       <div
         v-if="showModal"
-        class="fixed inset-0 bg-black/50 backdrop-blur-sm"
+        class="fixed inset-0"
+        :class="seeThrough ? 'bg-black/10' : 'bg-black/50 backdrop-blur-sm'"
         @click="onCancel"
       />
     </Transition>
@@ -123,9 +124,13 @@ const props = withDefaults(
     closeButtonText?: string;
     showCloseIcon?: boolean;
     compact?: boolean;
+    // Fond léger, sans flou : la page reste lisible derrière la fenêtre
+    // (aperçu en direct du mode modification des textes)
+    seeThrough?: boolean;
   }>(),
   {
     compact: false,
+    seeThrough: false,
     uppercase: false,
     showCloseButton: true,
     showCloseIcon: false,

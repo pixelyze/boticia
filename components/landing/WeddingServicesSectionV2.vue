@@ -21,7 +21,7 @@
       >
         <article
           v-for="svc in services"
-          :key="svc.icon"
+          :key="svc.id"
           class="flex items-start gap-5 py-8 border-t border-dark/20"
         >
           <IconPhosphor :name="svc.icon" size="md" class="text-dark mt-1" />
@@ -30,18 +30,15 @@
             <p class="para">{{ svc.desc }}</p>
           </div>
         </article>
+        <SiteTextListAdd list-id="weddings.services" in-grid />
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-const { t } = useI18n();
+import { useSiteTextList } from "~/composables/useSiteTexts";
 
-const services = computed(() => [
-  { icon: "FlowerTulip", title: t("weddings.service_bouquet_title"), desc: t("weddings.service_bouquet_desc") },
-  { icon: "Church", title: t("weddings.service_ceremony_title"), desc: t("weddings.service_ceremony_desc") },
-  { icon: "ForkKnife", title: t("weddings.service_reception_title"), desc: t("weddings.service_reception_desc") },
-  { icon: "Crown", title: t("weddings.service_accessories_title"), desc: t("weddings.service_accessories_desc") },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const services = useSiteTextList("weddings.services");
 </script>

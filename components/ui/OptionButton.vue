@@ -14,7 +14,7 @@
         class="w-10 h-10 flex items-center justify-center flex-shrink-0"
         :class="selected ? 'bg-green-600' : 'bg-black'"
       >
-        <IconLucid :name="icon" size="md" color="white" />
+        <IconLucid :name="icon" size="md" class="text-white" />
       </div>
 
       <!-- Contenu texte -->

@@ -25,7 +25,7 @@
         </span>
         <p
           class="font-heading text-[7rem] md:text-[9rem]
-                 leading-none text-terracotta/20 mt-2"
+                 leading-none text-accent/20 mt-2"
         >
           {{ error?.statusCode || 404 }}
         </p>

@@ -16,7 +16,7 @@
           <IconLucid :stroke-width="1.5" :name="info.icon" size="sm" class="text-gray-400" />
         </div>
         <div class="min-w-0">
-          <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-orange-500 mb-1">
+          <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-accent mb-1">
             {{ info.label }}
           </p>
           <ul v-if="info.list" class="space-y-0.5">

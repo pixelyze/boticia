@@ -30,6 +30,7 @@
       :tagline="$t('weddings.faq_tagline')"
       :title="$t('weddings.faq_title')"
       :items="faqs.map((f) => ({ question: f.q, answer: f.a }))"
+      list-id="weddings.faq"
     />
 
     <!-- Où nous intervenons + CTA : une seule section blanche, entre la FAQ
@@ -39,17 +40,11 @@
     <section class="py-16 md:py-24 bg-white">
       <div class="container mx-auto px-6 text-center max-w-3xl">
         <p class="section-tagline">{{ $t("weddings.zones_tagline") }}</p>
-        <!-- « Aix-en-Provence » ne se coupe pas sur ses tirets -->
-        <i18n-t
-          keypath="weddings.zones_title"
-          tag="h2"
-          class="section-title-lg mb-6 text-balance"
-          scope="global"
-        >
-          <template #aix>
-            <span class="whitespace-nowrap">{{ $t("weddings.zones_aix") }}</span>
-          </template>
-        </i18n-t>
+        <!-- « Aix-en-Provence » ne se coupe pas sur ses tirets. Texte
+             simple : Laëtitia peut le modifier sur la page. -->
+        <h2 class="section-title-lg mb-6 text-balance">
+          {{ keepPlaceNamesTogether($t("weddings.zones_title")) }}
+        </h2>
         <p class="para-lead">{{ $t("weddings.zones_text") }}</p>
         <p class="para mt-6 text-dark">{{ $t("weddings.zones_cities") }}</p>
       </div>
@@ -74,6 +69,7 @@
 </template>
 
 <script setup>
+import { useSiteTextList } from "~/composables/useSiteTexts";
 import { useI18n } from "vue-i18n";
 
 definePageMeta({
@@ -108,6 +104,9 @@ useSeoMeta({
   twitterTitle: `${t("seo.mariages_title")} | Boticia`,
   twitterDescription: t("weddings.intro"),
 });
+
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const faqList = useSiteTextList("weddings.faq");
 
 useHead({
   title: `${t("seo.mariages_title")} | Boticia`,
@@ -148,52 +147,16 @@ useHead({
     },
     {
       type: "application/ld+json",
-      innerHTML: JSON.stringify({
+      innerHTML: computed(() => JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": t("weddings.faq_1_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("weddings.faq_1_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("weddings.faq_2_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("weddings.faq_2_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("weddings.faq_3_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("weddings.faq_3_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("weddings.faq_4_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("weddings.faq_4_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("weddings.faq_5_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("weddings.faq_5_a"),
-            },
-          },
-        ],
-      }),
+        // Suit la FAQ affichée (questions ajoutées ou retirées)
+        "mainEntity": faqList.value.map(({ question, answer }) => ({
+          "@type": "Question",
+          "name": question,
+          "acceptedAnswer": { "@type": "Answer", "text": answer },
+        })),
+      })),
     },
     {
       type: "application/ld+json",
@@ -219,13 +182,9 @@ useHead({
   ],
 });
 
-const faqs = computed(() => [
-  { q: t("weddings.faq_1_q"), a: t("weddings.faq_1_a") },
-  { q: t("weddings.faq_2_q"), a: t("weddings.faq_2_a") },
-  { q: t("weddings.faq_3_q"), a: t("weddings.faq_3_a") },
-  { q: t("weddings.faq_4_q"), a: t("weddings.faq_4_a") },
-  { q: t("weddings.faq_5_q"), a: t("weddings.faq_5_a") },
-]);
+const faqs = computed(() =>
+  faqList.value.map(({ question, answer }) => ({ q: question, a: answer })),
+);
 
 
 </script>

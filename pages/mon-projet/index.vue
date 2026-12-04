@@ -46,7 +46,7 @@
                 md:justify-between"
             >
               <div>
-                <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-orange-500 mb-1">
+                <p class="text-[12px] font-semibold uppercase tracking-[0.2em] text-accent mb-1">
                   {{ t("client.request_title") }}
                 </p>
                 <p class="font-medium text-dark">
@@ -80,7 +80,7 @@
               <div>
                 <p
                   class="text-[12px] font-semibold uppercase tracking-[0.2em]
-                    text-orange-500 mb-1"
+                    text-accent mb-1"
                 >
                   {{ t("client.next_step") }}
                 </p>

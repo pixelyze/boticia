@@ -27,10 +27,11 @@
             </Button>
           </div>
           <!-- Types d'ateliers : liste entre filets -->
+          <div>
           <ul class="border-t border-dark/20">
             <li
-              v-for="(workshop, i) in workshopTypes"
-              :key="i"
+              v-for="workshop in workshopTypes"
+              :key="workshop.id"
               class="flex items-start gap-5 py-7 border-b border-dark/20"
             >
               <IconPhosphor :name="workshop.icon" size="md" class="text-dark mt-1" />
@@ -44,6 +45,8 @@
               </div>
             </li>
           </ul>
+          <SiteTextListAdd list-id="workshops.types" />
+          </div>
         </div>
       </div>
     </section>
@@ -102,18 +105,19 @@
           <!-- Publics : deux colonnes entre filets -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-12">
             <article
-              v-for="(audience, i) in audiences"
-              :key="i"
+              v-for="audience in audiences"
+              :key="audience.id"
               class="py-7 border-t border-dark/20"
             >
               <IconPhosphor :name="audience.icon" size="md" class="text-dark mb-4" />
               <h3 class="item-heading mb-2">
-                {{ audience.label }}
+                {{ audience.title }}
               </h3>
               <p class="para">
                 {{ audience.desc }}
               </p>
             </article>
+            <SiteTextListAdd list-id="workshops.audiences" in-grid />
           </div>
         </div>
       </div>
@@ -137,6 +141,7 @@
 </template>
 
 <script setup>
+import { useSiteTextList } from "~/composables/useSiteTexts";
 import { useI18n } from "vue-i18n";
 
 definePageMeta({
@@ -160,13 +165,16 @@ const localePath = useLocalePath();
 const config = useRuntimeConfig();
 const siteUrl = config.public.siteUrl;
 
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const workshopTypes = useSiteTextList("workshops.types");
+
 useHead({
   title: t("workshops.title") + " | Boticia Provence",
   meta: [{ name: "description", content: t("workshops.intro") }],
   script: [
     {
       type: "application/ld+json",
-      innerHTML: JSON.stringify({
+      innerHTML: computed(() => JSON.stringify({
         "@context": "https://schema.org",
         "@type": "Service",
         "name": "Ateliers d'art floral",
@@ -184,13 +192,13 @@ useHead({
         "hasOfferCatalog": {
           "@type": "OfferCatalog",
           "name": "Ateliers proposés",
-          "itemListElement": [
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": t("workshops.type_1_title") } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": t("workshops.type_2_title") } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": t("workshops.type_3_title") } },
-          ],
+          // Suit la liste affichée (ateliers ajoutés ou retirés)
+          "itemListElement": workshopTypes.value.map((type) => ({
+            "@type": "Offer",
+            "itemOffered": { "@type": "Service", "name": type.title },
+          })),
         },
-      }),
+      })),
     },
     {
       type: "application/ld+json",
@@ -216,26 +224,6 @@ useHead({
   ],
 });
 
-const workshopTypes = computed(() => [
-  {
-    icon: "FlowerTulip",
-
-    title: t("workshops.type_1_title"),
-    desc: t("workshops.type_1_desc"),
-  },
-  {
-    icon: "Leaf",
-
-    title: t("workshops.type_2_title"),
-    desc: t("workshops.type_2_desc"),
-  },
-  {
-    icon: "Palette",
-
-    title: t("workshops.type_3_title"),
-    desc: t("workshops.type_3_desc"),
-  },
-]);
 
 // Les 3 photos choisies dans le tableau de bord (page « Photos », Atelier
 // floral). Une case vide n'est pas affichée.
@@ -247,10 +235,6 @@ const workshopPhotos = computed(() =>
   (workshopData.value?.data?.grid ?? []).filter(Boolean),
 );
 
-const audiences = computed(() => [
-  { icon: "Handshake", label: t("workshops.audience_teambuilding"), desc: t("workshops.audience_teambuilding_desc") },
-  { icon: "Heart", label: t("workshops.audience_evjf"), desc: t("workshops.audience_evjf_desc") },
-  { icon: "Confetti", label: t("workshops.audience_birthday"), desc: t("workshops.audience_birthday_desc") },
-  { icon: "Gift", label: t("workshops.audience_private"), desc: t("workshops.audience_private_desc") },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const audiences = useSiteTextList("workshops.audiences");
 </script>

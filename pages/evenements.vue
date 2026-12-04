@@ -27,10 +27,11 @@
             </Button>
           </div>
           <!-- Prestations : liste entre filets (comme Mariages) -->
+          <div>
           <ul class="border-t border-dark/20">
             <li
-              v-for="(service, i) in services"
-              :key="i"
+              v-for="service in services"
+              :key="service.id"
               class="flex items-start gap-5 py-7 border-b border-dark/20"
             >
               <IconPhosphor :name="service.icon" size="md" class="text-dark mt-1" />
@@ -44,6 +45,8 @@
               </div>
             </li>
           </ul>
+          <SiteTextListAdd list-id="events.services" />
+          </div>
         </div>
       </div>
     </section>
@@ -117,7 +120,7 @@
         <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-x-16">
           <article
             v-for="reason in reasons"
-            :key="reason.icon"
+            :key="reason.id"
             class="flex items-start gap-5 py-8 border-t border-dark/20"
           >
             <IconPhosphor :name="reason.icon" size="md" class="text-dark mt-1" />
@@ -126,6 +129,7 @@
               <p class="para">{{ reason.desc }}</p>
             </div>
           </article>
+          <SiteTextListAdd list-id="events.why" in-grid />
         </div>
       </div>
     </section>
@@ -135,6 +139,7 @@
       :tagline="$t('events.faq_tagline')"
       :title="$t('events.faq_title')"
       :items="faqs.map((f) => ({ question: f.q, answer: f.a }))"
+      list-id="events.faq"
       bg-class="bg-cream-light"
     />
 
@@ -156,6 +161,7 @@
 </template>
 
 <script setup>
+import { useSiteTextList } from "~/composables/useSiteTexts";
 import { useI18n } from "vue-i18n";
 
 definePageMeta({
@@ -188,6 +194,9 @@ useSeoMeta({
   twitterTitle: `${t("seo.evenements_title")} | Boticia Provence`,
   twitterDescription: t("events.intro"),
 });
+
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const faqList = useSiteTextList("events.faq");
 
 useHead({
   title: t("seo.evenements_title") + " | Boticia Provence",
@@ -224,44 +233,16 @@ useHead({
     },
     {
       type: "application/ld+json",
-      innerHTML: JSON.stringify({
+      innerHTML: computed(() => JSON.stringify({
         "@context": "https://schema.org",
         "@type": "FAQPage",
-        "mainEntity": [
-          {
-            "@type": "Question",
-            "name": t("events.faq_1_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("events.faq_1_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("events.faq_2_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("events.faq_2_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("events.faq_3_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("events.faq_3_a"),
-            },
-          },
-          {
-            "@type": "Question",
-            "name": t("events.faq_4_q"),
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": t("events.faq_4_a"),
-            },
-          },
-        ],
-      }),
+        // Suit la FAQ affichée (questions ajoutées ou retirées)
+        "mainEntity": faqList.value.map(({ question, answer }) => ({
+          "@type": "Question",
+          "name": question,
+          "acceptedAnswer": { "@type": "Answer", "text": answer },
+        })),
+      })),
     },
     {
       type: "application/ld+json",
@@ -287,42 +268,15 @@ useHead({
   ],
 });
 
-const services = computed(() => [
-  {
-    icon: "Sparkle",
-    title: t("events.service_1_title"),
-    desc: t("events.service_1_desc"),
-  },
-  {
-    icon: "Buildings",
-    title: t("events.service_2_title"),
-    desc: t("events.service_2_desc"),
-  },
-  {
-    icon: "FlowerTulip",
-    title: t("events.service_3_title"),
-    desc: t("events.service_3_desc"),
-  },
-  {
-    icon: "Camera",
-    title: t("events.service_4_title"),
-    desc: t("events.service_4_desc"),
-  },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const services = useSiteTextList("events.services");
 
-const reasons = computed(() => [
-  { icon: "Palette", title: t("events.why_1_title"), desc: t("events.why_1_desc") },
-  { icon: "Leaf", title: t("events.why_2_title"), desc: t("events.why_2_desc") },
-  { icon: "Users", title: t("events.why_3_title"), desc: t("events.why_3_desc") },
-  { icon: "Clock", title: t("events.why_4_title"), desc: t("events.why_4_desc") },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const reasons = useSiteTextList("events.why");
 
-const faqs = computed(() => [
-  { q: t("events.faq_1_q"), a: t("events.faq_1_a") },
-  { q: t("events.faq_2_q"), a: t("events.faq_2_a") },
-  { q: t("events.faq_3_q"), a: t("events.faq_3_a") },
-  { q: t("events.faq_4_q"), a: t("events.faq_4_a") },
-]);
+const faqs = computed(() =>
+  faqList.value.map(({ question, answer }) => ({ q: question, a: answer })),
+);
 
 
 // Photos de la section « Abonnement floral » : choisies dans le tableau de

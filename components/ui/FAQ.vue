@@ -7,6 +7,8 @@
       :class="index === 0 ? 'border-t' : ''"
     >
       <button
+        type="button"
+        :aria-expanded="activeIndex === index"
         @click="toggleItem(index)"
         class="w-full text-left py-6 flex justify-between items-center group"
       >

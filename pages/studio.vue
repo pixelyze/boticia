@@ -15,7 +15,8 @@
             <span class="section-tagline">{{ t('about.tagline') }}</span>
             <h1 class="section-title-lg">{{ t('about.title') }}</h1>
             <p class="para-lead mt-6">{{ t('about.intro') }}</p>
-            <p class="para mt-4">{{ t('about.approach') }}</p>
+            <!-- Même taille que le paragraphe d'avant (demande de Laëtitia) -->
+            <p class="para-lead mt-4">{{ t('about.approach') }}</p>
             <Button variant="cta" :to="localePath('devis')" class="mt-8">
               {{ t('nav.quote') }}
             </Button>
@@ -52,19 +53,22 @@
             <h2 class="section-title-lg">{{ t('about.values_title') }}</h2>
             <p class="para mt-6">{{ t('about.values_intro') }}</p>
           </div>
+          <div>
           <ul class="border-t border-dark/20">
             <li
               v-for="value in values"
-              :key="value.key"
+              :key="value.id"
               class="flex items-start gap-5 py-8 border-b border-dark/20"
             >
               <IconPhosphor :name="value.icon" size="md" class="text-dark mt-1" />
               <div>
-                <h3 class="item-heading mb-2">{{ t(`${value.key}_title`) }}</h3>
-                <p class="para">{{ t(value.key) }}</p>
+                <h3 class="item-heading mb-2">{{ value.title }}</h3>
+                <p class="para">{{ value.desc }}</p>
               </div>
             </li>
           </ul>
+          <SiteTextListAdd list-id="about.values" />
+          </div>
         </div>
       </div>
     </section>
@@ -120,17 +124,15 @@
 </template>
 
 <script setup>
+import { useSiteTextList } from "~/composables/useSiteTexts";
 import { useI18n } from 'vue-i18n';
 
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-// « Boticia, c'est » : trois engagements, icônes Phosphor
-const values = [
-  { key: "about.value_1", icon: "Palette" },
-  { key: "about.value_2", icon: "Leaf" },
-  { key: "about.value_3", icon: "Heart" },
-];
+// « Boticia, c'est » : engagements, icônes Phosphor
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const values = useSiteTextList("about.values");
 
 // Itinéraire : ouvre l'application de cartes du visiteur (lien simple,
 // aucune carte Google intégrée à la page)

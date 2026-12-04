@@ -6,6 +6,7 @@
   :root {
     --color-cream: 232 228 221;
     --color-cream-light: 244 242 238;
+    --color-accent: 249 115 22;
   }
 
   html {
@@ -67,7 +68,7 @@
 
   /* --- Homepage: Sections --- */
   .section-tagline {
-    @apply text-[13px] font-semibold uppercase tracking-[0.3em] text-orange-500;
+    @apply text-[13px] font-semibold uppercase tracking-[0.3em] text-accent;
   }
 
   .section-title-lg {
@@ -89,7 +90,7 @@
 
   /* --- Homepage: Process --- */
   .step-number {
-    @apply font-heading text-6xl md:text-7xl text-terracotta/20;
+    @apply font-heading text-6xl md:text-7xl text-accent/20;
   }
 
   .step-title {

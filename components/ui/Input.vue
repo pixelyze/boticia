@@ -66,7 +66,7 @@ const inputId = useId();
 // droits, étiquette en capitales orange)
 const labelClasses = computed(() =>
   props.variant === 'line'
-    ? 'block text-[13px] font-semibold uppercase tracking-[0.2em] text-orange-500 mb-2'
+    ? 'block text-[13px] font-semibold uppercase tracking-[0.2em] text-accent mb-2'
     : 'block font-medium mb-2'
 );
 

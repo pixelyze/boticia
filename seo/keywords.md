@@ -158,6 +158,28 @@ Mêmes réglages : SE Ranking, France, Google, novembre 2026.
 - Les départements, le Luberon et les Alpilles n'ont pas de volume mesurable. On les cite quand même dans les textes : ils situent le studio, sans coût.
 - Le site cite en priorité Aix-en-Provence, Marseille et Avignon, avec Lambesc (adresse du studio, "fleuriste Lambesc" : 320).
 
+### "Studio floral" (relevé du 04/12/2026)
+
+Question de Laëtitia : remplacer "fleuriste" par "studio floral" ?
+Réglages : SE Ranking, analyse de mots-clés groupée, France, Google, décembre 2026.
+
+| Mot-clé | Volume mensuel | Difficulté |
+|---|---|---|
+| studio floral | 70 | 12 |
+| studio floral mariage | non trouvé | non trouvé |
+| studio floral Provence | non trouvé | non trouvé |
+| studio floral Aix-en-Provence | non trouvé | non trouvé |
+| studio floral Marseille | non trouvé | non trouvé |
+| studio floral Paris | non trouvé | non trouvé |
+| studio floral Lambesc | non trouvé | non trouvé |
+| studio floral événementiel | non trouvé | non trouvé |
+
+À retenir :
+- "studio floral" seul a 70 recherches par mois. SE Ranking classe l'intention en "information" et "navigation" : les gens cherchent souvent le nom d'un studio précis, pas un prestataire.
+- Dès qu'on ajoute un service ou une ville, il n'y a plus de volume mesurable.
+- À comparer : "fleuriste mariage" (260), "fleuriste événementiel" (320), "fleuriste Lambesc" (320), "fleuriste mariage Aix-en-Provence" (50).
+- Conclusion : "studio floral" convient pour parler de Boticia dans les textes. Pour les titres qui visent une recherche Google, "fleuriste" reste le mot que les gens tapent.
+
 ## Mots écartés
 | Mot-clé | Raison |
 |---|---|

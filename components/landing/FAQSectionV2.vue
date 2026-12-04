@@ -24,20 +24,23 @@
         </div>
 
         <!-- [EL-FAQ-LIST] -->
-        <FAQ :items="faqItems" />
+        <div>
+          <FAQ :items="faqItems" />
+          <SiteTextListAdd list-id="faq.home" />
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-const { t } = useI18n();
+import { useSiteTextList } from "~/composables/useSiteTexts";
+
 const localePath = useLocalePath();
 
-const faqItems = computed(() => [
-  { question: t("faq.q1"), answer: t("faq.a1") },
-  { question: t("faq.q2"), answer: t("faq.a2") },
-  { question: t("faq.q3"), answer: t("faq.a3") },
-  { question: t("faq.q4"), answer: t("faq.a4") },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const faqList = useSiteTextList("faq.home");
+const faqItems = computed(() =>
+  faqList.value.map(({ question, answer }) => ({ question, answer })),
+);
 </script>

@@ -26,13 +26,22 @@
       </div>
 
       <!-- [EL-WEDDING-INTRO-STEPPER] — Étapes reliées par un fil -->
-      <ol class="relative max-w-6xl mx-auto mt-16 md:mt-20 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-10">
+      <!-- Une colonne par étape sur ordinateur (3 à l'origine, 5 au plus) -->
+      <ol
+        class="relative max-w-6xl mx-auto mt-16 md:mt-20 grid grid-cols-1
+               md:grid-cols-[repeat(var(--steps),minmax(0,1fr))] gap-12 md:gap-10"
+        :style="{ '--steps': steps.length }"
+      >
         <!-- Fil : horizontal sur ordinateur (d'un cercle à l'autre),
              vertical sur téléphone -->
         <span
           aria-hidden="true"
           class="hidden md:block absolute border-t border-dark/25"
-          style="top: 28px; left: 16.666%; right: 16.666%"
+          :style="{
+            top: '28px',
+            left: `${50 / steps.length}%`,
+            right: `${50 / steps.length}%`,
+          }"
         />
         <span
           aria-hidden="true"
@@ -42,7 +51,7 @@
 
         <li
           v-for="(step, i) in steps"
-          :key="step.title"
+          :key="step.id"
           class="relative flex items-start gap-5 md:block md:text-center"
         >
           <span
@@ -54,7 +63,7 @@
             <IconPhosphor :name="step.icon" size="md" class="text-dark" />
           </span>
           <div class="md:mt-6 md:px-4">
-            <p class="text-[13px] font-semibold uppercase tracking-[0.3em] text-orange-500 mt-4 md:mt-0">
+            <p class="text-[13px] font-semibold uppercase tracking-[0.3em] text-accent mt-4 md:mt-0">
               {{ $t("weddings.step_label", { n: i + 1 }) }}
             </p>
             <h3 class="item-heading mt-2 mb-3">
@@ -66,6 +75,9 @@
           </div>
         </li>
       </ol>
+      <div class="text-center">
+        <SiteTextListAdd list-id="weddings.steps" />
+      </div>
 
       <!-- [EL-WEDDING-INTRO-CTA] -->
       <div class="text-center mt-14 md:mt-16">
@@ -78,6 +90,7 @@
 </template>
 
 <script setup lang="ts">
+import { useSiteTextList } from "~/composables/useSiteTexts";
 interface Props {
   titleTag?: "h1" | "h2";
   // Fond de la section (et des cercles posés sur le fil)
@@ -92,21 +105,6 @@ withDefaults(defineProps<Props>(), {
 const { t } = useI18n();
 const localePath = useLocalePath();
 
-const steps = computed(() => [
-  {
-    icon: "ChatCircle",
-    title: t("weddings.step_1_title"),
-    desc: t("weddings.step_1_desc"),
-  },
-  {
-    icon: "Palette",
-    title: t("weddings.step_2_title"),
-    desc: t("weddings.step_2_desc"),
-  },
-  {
-    icon: "FlowerTulip",
-    title: t("weddings.step_3_title"),
-    desc: t("weddings.step_3_desc"),
-  },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const steps = useSiteTextList("weddings.steps");
 </script>

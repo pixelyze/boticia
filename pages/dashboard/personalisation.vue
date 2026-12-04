@@ -110,6 +110,38 @@
             </div>
           </div>
 
+          <!-- Couleur des textes d'accent : aperçu « Aa » sur le fond choisi -->
+          <div>
+            <h2 class="font-heading text-lg text-dark mb-1">{{ $t('dashboard.accent_title') }}</h2>
+            <p class="text-dark/60 text-sm mb-4">{{ $t('dashboard.accent_desc') }}</p>
+            <div class="flex items-center gap-3 flex-wrap">
+              <button
+                v-for="color in accentColors"
+                :key="color.key"
+                @click="selectAccentColor(color)"
+                class="group flex flex-col items-center gap-2"
+              >
+                <div
+                  class="w-14 h-14 rounded-full border-2 transition-all relative flex items-center justify-center"
+                  :style="{ backgroundColor: color.hex }"
+                  :class="selectedAccent?.key === color.key ? 'border-dark' : 'border-dark/15 hover:border-dark/30'"
+                >
+                  <span class="font-heading text-xl text-white">Aa</span>
+                  <span v-if="selectedAccent?.key === color.key" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-dark flex items-center justify-center">
+                    <IconLucid name="Check" size="xs" class="text-cream" />
+                  </span>
+                </div>
+                <span
+                  class="text-xs"
+                  :class="selectedAccent?.key === color.key ? 'font-semibold' : ''"
+                  :style="{ color: color.hex }"
+                >
+                  {{ color.name }}
+                </span>
+              </button>
+            </div>
+          </div>
+
           <!-- Photo hero -->
           <div>
             <h2 class="font-heading text-lg text-dark mb-4">{{ $t('dashboard.hero_photo_title') }}</h2>
@@ -186,6 +218,30 @@ async function selectThemeColor(color: ThemeColor) {
     });
   } catch (err) {
     console.error("Error saving theme:", err);
+  }
+}
+
+// Couleur des textes d'accent
+const {
+  accent: siteAccent,
+  accentColors,
+  setAccent: setSiteAccent,
+} = useSiteTheme();
+const selectedAccent = computed(() => siteAccent.value);
+
+async function selectAccentColor(color: ThemeColor) {
+  setSiteAccent(color);
+  try {
+    await $fetch("/api/cms/config", {
+      method: "POST",
+      body: {
+        key: "site_accent",
+        category: "branding",
+        value: { key: color.key },
+      },
+    });
+  } catch (err) {
+    console.error("Error saving accent color:", err);
   }
 }
 

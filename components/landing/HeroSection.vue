@@ -42,37 +42,17 @@
       <!-- Decorative line -->
       <div class="w-12 h-[2px] bg-cream/30 mb-4 hero-fade hero-fade-2" />
 
-      <!-- Line 1 -->
-      <p class="text-cream [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] text-center text-base md:text-lg tracking-[0.25em] uppercase mb-10 hero-fade hero-fade-2">
+      <!-- Line 1. Pas de bouton sur la photo (demande de Laëtitia) : le
+           devis est dans l'en-tête et le menu, les créations plus bas. -->
+      <p class="text-cream [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] text-center text-base md:text-lg tracking-[0.25em] uppercase hero-fade hero-fade-2">
         {{ $t('hero.line_1') }}
       </p>
-
-      <!-- CTAs -->
-      <div class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8 hero-fade hero-fade-3">
-        <!-- Variantes éditoriales, en clair sur la photo -->
-        <Button
-          variant="cta"
-          :to="localePath('devis')"
-          class="!bg-cream !text-dark hover:!bg-white"
-        >
-          {{ $t('weddings.cta') }}
-        </Button>
-        <Button
-          variant="link"
-          :to="localePath('creations')"
-          class="!text-cream !border-cream hover:!border-cream/40"
-        >
-          {{ $t('intro.cta') }}
-        </Button>
-      </div>
     </div>
 
   </section>
 </template>
 
 <script setup>
-const localePath = useLocalePath();
-
 const heroImage = useHeroImage();
 // Si la photo choisie est introuvable (fichier supprimé), on retombe sur
 // la photo par défaut plutôt que sur un fond vide.

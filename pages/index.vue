@@ -34,10 +34,11 @@
     <!-- ==========================================
          [SECTION-ALACARTE] — Bloc « Décoration florale », 3 cartes, sans bouton
          Padding : py-20 md:py-28 | Background : bg-white
-         Composant : components/landing/AlaCarteSectionV2.vue (v1 : AlaCarteSection.vue)
+         Composant : components/landing/AlaCarteSection.vue (v2 : AlaCarteSectionV2.vue)
          ========================================== -->
-    <!-- v1 (cartes beiges) gardée de côté : AlaCarteSection -->
-    <AlaCarteSectionV2 />
+    <!-- Cartes beiges (v1) remises à la demande de Laëtitia, déc. 2026.
+         v2 (colonnes séparées par des filets) gardée de côté : AlaCarteSectionV2 -->
+    <AlaCarteSection />
 
     <!-- ==========================================
          [SECTION-MASONRY] — Galerie portfolio masonry

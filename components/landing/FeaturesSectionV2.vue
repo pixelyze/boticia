@@ -19,42 +19,30 @@
         </div>
 
         <!-- [EL-FEATURES-LIST] -->
+        <div>
         <ol class="border-t border-dark/20">
           <li
             v-for="feature in features"
-            :key="feature.icon"
+            :key="feature.id"
             class="flex items-start gap-5 py-8 border-b border-dark/20"
           >
             <IconPhosphor :name="feature.icon" size="md" class="text-dark mt-1" />
             <div>
               <h3 class="item-heading mb-2">{{ feature.title }}</h3>
-              <p class="para">{{ feature.description }}</p>
+              <p class="para">{{ feature.desc }}</p>
             </div>
           </li>
         </ol>
+        <SiteTextListAdd list-id="features.items" />
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-const { t } = useI18n();
+import { useSiteTextList } from "~/composables/useSiteTexts";
 
-const features = computed(() => [
-  {
-    icon: "FlowerTulip",
-    title: t("features.feature_1_title"),
-    description: t("features.feature_1_description"),
-  },
-  {
-    icon: "Palette",
-    title: t("features.feature_2_title"),
-    description: t("features.feature_2_description"),
-  },
-  {
-    icon: "Leaf",
-    title: t("features.feature_3_title"),
-    description: t("features.feature_3_description"),
-  },
-]);
+// Liste complétable par Laëtitia (utils/site-text-lists.ts)
+const features = useSiteTextList("features.items");
 </script>

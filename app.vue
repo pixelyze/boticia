@@ -11,6 +11,11 @@
     <NuxtLayout>
       <NuxtPage />
     </NuxtLayout>
+    <!-- Mode modification des textes : chargé seulement pour l'admin,
+         sur les pages publiques -->
+    <ClientOnly>
+      <LazySiteTextEditor v-if="textEditMode && isPublicPage" />
+    </ClientOnly>
   </div>
 </template>
 
@@ -25,6 +30,12 @@ useHead({
   link: computed(() => i18nHead.value.link),
   meta: computed(() => i18nHead.value.meta),
 });
+
+// Mode modification des textes (voir composables/useTextEditMode.ts)
+const { active: textEditMode, watchActivation } = useTextEditMode();
+const route = useRoute();
+const isPublicPage = computed(() => route.meta.layout === "homepage");
+if (import.meta.client) watchActivation();
 
 // Texte alternatif de l'image de partage (og:image, voir nuxt.config.ts)
 const { t } = useI18n();
