@@ -36,10 +36,32 @@ describe("isEditableText", () => {
   });
 
   it.each([
+    ["creations.cta_hint", "Envie d'une décoration florale sur mesure ?"],
+    ["weddings.cta_title", "Prêts à imaginer votre mariage fleuri ?"],
+    ["events.cta_desc", "Décrivez votre projet"],
+    ["about.cta_text", "Vous rêvez d'une scénographie florale ?"],
+  ])("accepte le titre de fin de page %s", (key, value) => {
+    expect(isEditableText(key, value)).toBe(true);
+  });
+
+  it.each([
+    ["legal.title", "Mentions légales"],
+    ["legal.editor_address", "Adresse : 410 rue de Cabrières Haut"],
+    ["legal.ip_text", "L'ensemble du contenu de ce site"],
+  ])("accepte le texte des mentions légales %s", (key, value) => {
+    expect(isEditableText(key, value)).toBe(true);
+  });
+
+  it.each([
     ["seo.mariages_title", "Décoration florale"],
     ["nav.quote", "Demander un devis"],
     ["dashboard.accent_title", "Couleur des textes"],
     ["weddings.cta", "Demander un devis"],
+    ["hero.cta_primary", "Découvrir"],
+    ["hero.cta_secondary", "Nous contacter"],
+    ["faq.cta_button", "Demander un devis"],
+    ["faq.cta_button_all", "Voir toutes les questions"],
+    ["events.gallery_alt", "Scénographie florale Boticia"],
     ["weddings.step_label", "Étape {n}"],
     ["testimonials.quote_open", "« "],
     ["weddings", "pas une clé"],

@@ -419,6 +419,7 @@
 </template>
 
 <script setup lang="ts">
+import type { GuideArticle } from "~/composables/useGuideArticles";
 definePageMeta({
   ssr: false,
   layout: "dashboard",
@@ -427,7 +428,7 @@ definePageMeta({
   layoutTransition: false,
 });
 
-const { t, tm, rt } = useI18n();
+const { t } = useI18n();
 const route = useRoute();
 const localePath = useLocalePath();
 
@@ -505,38 +506,10 @@ const META: Record<string, { page?: string; see?: string[] }> = {
   },
 };
 
-type Block = {
-  h?: string;
-  p?: string;
-  tip?: string;
-  steps?: string[];
-  list?: string[];
-};
-type Article = { title: string; summary: string; blocks: Block[] };
+type Article = GuideArticle;
 
-// Lit un message (texte, liste ou objet) et renvoie du texte simple.
-// Un message compilé est une fonction ou un objet avec un « type » chiffré.
-const isMessage = (m: object) =>
-  typeof (m as { type?: unknown }).type === "number" ||
-  typeof (m as { t?: unknown }).t === "number";
-
-const resolve = (m: unknown): unknown => {
-  if (typeof m === "string") return m;
-  if (Array.isArray(m)) return m.map(resolve);
-  if (m && typeof m === "object" && !isMessage(m)) {
-    return Object.fromEntries(
-      Object.entries(m as Record<string, unknown>).map(([k, v]) => [
-        k,
-        resolve(v),
-      ]),
-    );
-  }
-  return rt(m as Parameters<typeof rt>[0]);
-};
-
-const articles = computed(
-  () => resolve(tm("guide.articles")) as Record<string, Article>,
-);
+// Articles en texte simple (composables/useGuideArticles.ts)
+const { articles } = useGuideArticles();
 
 // Seuls les articles présents dans les textes s'affichent : un article
 // absent (fichier de langue pas encore rechargé) ne fait pas planter la page

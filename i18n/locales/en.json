@@ -586,14 +586,39 @@
     "chat_optional": "Optional"
   },
   "dashboard": {
+    "account_title": "My account",
+    "account_signed_in_as": "Signed-in account",
+    "agenda_intro": "The time slots when your clients can book an appointment with you. For a specific day, add an exception: a blocked day (holidays, trade fair) or an extra slot.",
+    "agenda_days_range": "{from} to {to}",
+    "agenda_days_pair": "{from} and {to}",
+    "agenda_closed": "No appointments",
+    "agenda_no_slots": "No time slots yet. Add your hours on the Calendar page.",
+    "agenda_next_exceptions": "Next exceptions",
+    "nav_guide_desc": "Step by step, for each part of your space",
+    "nav_quotes_desc": "Requests, proposals and client follow-up",
+    "nav_open_menu": "Open the menu",
+    "nav_menu_title": "Menu",
+    "nav_back_to_site": "Back to the site",
+    "nav_quotes": "My quotes",
+    "nav_back_to_quotes": "Back to my quotes",
+    "nav_photos": "Site photos",
+    "nav_photos_desc": "Photo library and galleries",
+    "nav_text_edit": "Open the text editing mode",
+    "text_edit_active": "On",
+    "nav_others": "Other",
+    "nav_personalisation": "Customisation",
+    "nav_personalisation_desc": "Site theme",
+    "nav_agenda": "Calendar",
+    "nav_agenda_desc": "Your time slots and exceptions",
+    "nav_reviews": "Reviews",
+    "nav_guide": "User guide",
+    "changelog_title": "Site updates",
     "photos_subscription_title": "Floral subscription",
     "photos_subscription_text": "The 2 photos next to the “Floral subscription” text. If a slot is empty, the site shows a default photo.",
     "photos_subscription_main": "Main photo",
     "photos_subscription_second": "Second photo",
-    "subscription_photos_moved_title": "Floral subscription photos",
-    "subscription_photos_moved_text": "The 2 photos of the “Floral subscription” section (Business page) are now chosen in",
-    "subscription_photos_moved_link": "Site photos, Business & events tab",
     "photos_title": "Site photos",
+    "photos_tabs_pages": "Site pages",
     "photos_tab_library": "Photo library",
     "photos_tab_home": "Home",
     "photos_tab_creations": "Portfolio",
@@ -602,11 +627,11 @@
     "photos_tab_workshops": "Floral workshop",
     "photos_library_intro": "All your photos, uploaded once. The same photo can be used on several pages.",
     "photos_filter_all": "All",
-    "photos_filter_none": "No type",
+    "photos_filter_none": "No category",
     "photos_type_mariage": "Wedding",
     "photos_type_entreprise": "Business",
     "photos_type_atelier": "Workshop",
-    "photos_type_label": "Photo type",
+    "photos_type_label": "Photo category",
     "photos_drop": "Upload photos",
     "photos_uploading": "Uploading…",
     "photos_upload_title": "These photos are about",
@@ -727,11 +752,10 @@
     "page_workshops_desc": "Workshops page content",
     "page_quotes": "Quote requests",
     "page_quotes_desc": "Manage wedding quote requests",
-    "logo_title": "Logo",
-    "logo_desc": "Shown at the bottom of every page of the site (footer) and on the client area login page.",
-    "logo_rules": "PNG, JPG, WebP or SVG · {max} logos maximum. Recommended: transparent background, at least 512 px wide.",
-    "logo_limit_reached": "Limit of {max} logos reached. Delete one to add a new one.",
-    "logo_format_error": "Format not accepted. Use PNG, JPG, WebP or SVG.",
+    "personalisation_intro": "Your site's colours and home photo.",
+    "colors_title": "Site colours",
+    "colors_preview_kicker": "Floral design",
+    "colors_preview_title": "Preview of your colours",
     "theme_title": "Ambiance color",
     "theme_desc": "Tint of the light backgrounds (banners, cards, footer) on every page of the site.",
     "accent_title": "Text colour",
@@ -757,7 +781,7 @@
     "motivation_6": "Your talent makes the world more beautiful.",
     "motivation_7": "The most beautiful things take time.",
     "motivation_8": "Trust your creative instinct.",
-    "quotes_title": "Quote requests",
+    "quotes_title": "My quotes",
     "quotes_count": "{count} request | {count} requests",
     "quotes_refresh": "Refresh",
     "quotes_see_all": "See all",
@@ -766,6 +790,15 @@
     "pipeline_empty": "No quotes yet.",
     "section_meetings": "Your upcoming meetings",
     "section_alerts": "Alerts",
+    "section_urgent": "Urgent",
+    "urgent_hint": "Requests waiting for an action from you.",
+    "section_follow_up": "To follow up",
+    "follow_up_hint": "Quotes sent more than {days} days ago, still without a reply.",
+    "follow_up_sent": "quote sent {days} d ago",
+    "follow_up_wedding": "Wedding on {date}",
+    "urgent_revision": "Wrote to you about the quote",
+    "urgent_awaiting_reply": "Wedding in {days} d, quote still without a reply",
+    "urgent_not_sent": "Quote added but not sent: the client has received nothing",
     "meeting_today": "{date} at {time} · today",
     "meeting_tomorrow": "{date} at {time} · tomorrow",
     "meeting_in_days": "{date} at {time} · in {days} d",
@@ -777,6 +810,15 @@
     "quotes_filter_signed": "Project confirmed",
     "quotes_filter_completed": "Completed",
     "quotes_filter_cancelled": "Cancelled",
+    "quotes_filter_budget": "Budget",
+    "quotes_filter_budget_selected": "Budget: {name}",
+    "quotes_filter_budget_menu": "Filter by budget",
+    "quotes_filter_budget_all": "All budgets",
+    "quotes_filter_budget_count": "No requests | {n} request | {n} requests",
+    "quotes_filter_budget_high": "Large",
+    "quotes_filter_budget_mid": "Medium",
+    "quotes_filter_budget_low": "Small",
+    "quotes_filter_budget_low_hint": "{range}, or no budget given",
     "quote_status_new": "New request",
     "quote_status_contacted": "Contacted",
     "quote_status_moodboard_sent": "Moodboard sent",
@@ -948,7 +990,7 @@
     "moodboard_new_version_hint": "The sent moodboard is in the timeline. To change it, add the items of a new version.",
     "proposal_new_version_hint": "The sent quote is in the timeline. To change it, upload a new version (PDF).",
     "timeline_proposal_sent": "Quote sent · V{version}",
-    "timeline_moodboard_sent": "Moodboard sent · V{version} · {count} items",
+    "timeline_moodboard_sent": "Moodboard sent · V{version} · {count} item | Moodboard sent · V{version} · {count} items",
     "timeline_superseded": "Replaced by a newer version",
     "file_sent_on": "Sent on {date}",
     "file_viewed_on": "Viewed on {date}",
@@ -976,7 +1018,7 @@
     "moodboard_draft_files": "The moodboard images",
     "moodboard_draft_add": "Add images or a PDF",
     "moodboard_draft_note_placeholder": "For example: here is a first direction, tell me what you think…",
-    "photos_filter_type": "Type",
+    "photos_filter_type": "Category",
     "photos_filter_collection": "Collection",
     "photos_filter_no_collection": "No collection",
     "photos_collection_label": "Collection",
@@ -996,12 +1038,12 @@
     "photos_collection_delete_one": "The photo in “{name}” stays in the library and on the website. It simply has no collection anymore.",
     "photos_collection_delete_many": "The {n} photos in “{name}” stay in the library and on the website. They simply have no collection anymore.",
     "photos_optional": "(optional)",
-    "photos_upload_step_type": "1. The type ",
+    "photos_upload_step_type": "1. The category ",
     "photos_upload_step_collection": "2. The collection ",
     "photos_upload_collection_help": "The name of the event, to find these photos together.",
     "photos_upload_confirm_one": "Add 1 photo",
     "photos_upload_confirm_many": "Add {n} photos",
-    "photos_upload_change_later": "You can change the type and the collection on each photo later.",
+    "photos_upload_change_later": "You can change the category and the collection on each photo later.",
     "photos_examples_link": "See examples",
     "photos_ai_prompt": "You are an image SEO expert for Boticia, a floral design studio in Provence and Paris (weddings, corporate events, floral workshops).\n\nLook at the attached photo and write its alternative (alt text) for the website, in French, in English and in Japanese.\n\nRules:\n- 1 sentence per language: 80 to 120 characters in French and English, 30 to 60 in Japanese.\n- Start with the exact name of the creation: bridal bouquet, floral arch, flower-lined aisle, table centrepiece, ceremony decoration, reception decoration, floral accessory. If you are not sure, write “Floral arrangement”.\n- Then the flowers and the colors.\n- Only describe what you see. Do not write \"Photo de\" or \"Image de\".\n- Name a flower only if you are sure. Otherwise, describe the colors.\n- Do not write any place.\n- Do not describe the people, and do not write anyone's name.\n- No quotation marks, no emoji.\n\nExamples, to follow for the style. Some mention a place: do not do the same.\n\n{'|'} Photo type {'|'} Alternative in French {'|'} Alternative in English {'|'}\n{'|'}---{'|'}---{'|'}---{'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier, Luberon {'|'} Rustic bridal bouquet, pink peonies and olive leaves, Luberon {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée bohème, fleurs séchées et graminées dorées, Alpilles {'|'} Boho bridal bouquet, dried flowers and golden grasses, Alpilles {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée cascade, roses blanches et lierre, Aix-en-Provence {'|'} Cascading bridal bouquet, white roses and ivy, Aix-en-Provence {'|'}\n{'|'} Bridal bouquet {'|'} Petit bouquet de mariée rond, renoncules pêche et eucalyptus {'|'} Small round bridal bouquet, peach ranunculus and eucalyptus {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée blanc et vert, hortensias et roses de jardin, Paris {'|'} White and green bridal bouquet, hydrangeas and garden roses, Paris {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée sauvage, cosmos, scabieuses et herbes folles {'|'} Wild bridal bouquet, cosmos, scabiosa and meadow grasses {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de mariée aux tons terracotta, dahlias et chardons, Var {'|'} Terracotta bridal bouquet, dahlias and thistles, Var {'|'}\n{'|'} Bridal bouquet {'|'} Bouquet de demoiselle d'honneur, roses poudrées et lavande, Provence {'|'} Bridesmaid bouquet, dusty pink roses and lavender, Provence {'|'}\n{'|'} Floral accessory {'|'} Boutonnière du marié, rose blanche et brin de romarin {'|'} Groom's buttonhole, white rose and a sprig of rosemary {'|'}\n{'|'} Floral accessory {'|'} Couronne de fleurs fraîches pour la mariée, roses et gypsophile {'|'} Fresh flower crown for the bride, roses and baby's breath {'|'}\n{'|'} Floral accessory {'|'} Peigne floral en fleurs séchées dans un chignon de mariée {'|'} Dried flower hair comb in a bridal bun {'|'}\n{'|'} Floral accessory {'|'} Bracelet de fleurs pour demoiselle d'honneur, roses miniatures {'|'} Bridesmaid flower bracelet, spray roses {'|'}\n{'|'} Floral accessory {'|'} Fleurs fraîches sur un gâteau de mariage blanc, Marseille {'|'} Fresh flowers on a white wedding cake, Marseille {'|'}\n{'|'} Floral accessory {'|'} Panier de pétales pour l'entrée de la mariée {'|'} Petal basket for the bride's entrance {'|'}\n{'|'} Ceremony {'|'} Arche florale de cérémonie laïque, roses blanches et feuillages, Luberon {'|'} Floral arch for a civil ceremony, white roses and greenery, Luberon {'|'}\n{'|'} Ceremony {'|'} Demi-arche fleurie aux tons pastel, cérémonie en plein air, Alpilles {'|'} Pastel half arch, outdoor ceremony, Alpilles {'|'}\n{'|'} Ceremony {'|'} Allée de cérémonie bordée de bouquets champêtres, Aix-en-Provence {'|'} Ceremony aisle lined with rustic bouquets, Aix-en-Provence {'|'}\n{'|'} Ceremony {'|'} Autel fleuri sous les oliviers, compositions blanches et vertes, Provence {'|'} Flowered altar under olive trees, white and green arrangements, Provence {'|'}\n{'|'} Ceremony {'|'} Arche de fleurs séchées pour une cérémonie bohème, Var {'|'} Dried flower arch for a boho ceremony, Var {'|'}\n{'|'} Ceremony {'|'} Compositions florales au pied des chaises, allée de cérémonie {'|'} Floral arrangements at the foot of the chairs, ceremony aisle {'|'}\n{'|'} Ceremony {'|'} Gerbes de fleurs blanches dans le chœur, cérémonie religieuse, Avignon {'|'} White flower sprays in the choir, church ceremony, Avignon {'|'}\n{'|'} Ceremony {'|'} Cercle floral suspendu, roses et feuillage, cérémonie au jardin {'|'} Hanging floral hoop, roses and greenery, garden ceremony {'|'}\n{'|'} Ceremony {'|'} Lanternes et fleurs le long de l'allée, cérémonie au coucher du soleil, Marseille {'|'} Lanterns and flowers along the aisle, sunset ceremony, Marseille {'|'}\n{'|'} Reception {'|'} Centre de table blanc et vert, dîner de mariage en extérieur, Luberon {'|'} White and green centrepiece, outdoor wedding dinner, Luberon {'|'}\n{'|'} Reception {'|'} Chemin de table floral sur une longue table, mas provençal, Alpilles {'|'} Floral table runner on a long table, Provençal farmhouse, Alpilles {'|'}\n{'|'} Reception {'|'} Bouquets bas et bougies sur la table d'honneur, Aix-en-Provence {'|'} Low bouquets and candles on the head table, Aix-en-Provence {'|'}\n{'|'} Reception {'|'} Centres de table rose poudré, roses et pois de senteur {'|'} Dusty pink centrepieces, roses and sweet peas {'|'}\n{'|'} Reception {'|'} Guirlande de feuillage et de fleurs sur la table des mariés {'|'} Garland of greenery and flowers on the couple's table {'|'}\n{'|'} Reception {'|'} Installation florale suspendue au-dessus de la table de réception, Paris {'|'} Hanging floral installation above the reception table, Paris {'|'}\n{'|'} Reception {'|'} Petits soliflores alignés sur une table de mariage {'|'} Small bud vases lined up on a wedding table {'|'}\n{'|'} Reception {'|'} Décor floral du bar à cocktail, fleurs de saison, Marseille {'|'} Floral decor for the cocktail bar, seasonal flowers, Marseille {'|'}\n{'|'} Reception {'|'} Panneau de bienvenue fleuri à l'entrée de la réception, Var {'|'} Flowered welcome sign at the reception entrance, Var {'|'}\n{'|'} Reception {'|'} Plan de table décoré de fleurs séchées, Avignon {'|'} Seating chart decorated with dried flowers, Avignon {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans un domaine, Aix-en-Provence {'|'} Wedding floral decoration at an estate, Aix-en-Provence {'|'}\n{'|'} Wedding {'|'} Mariage champêtre fleuri au cœur du Luberon {'|'} Rustic flower-filled wedding in the heart of the Luberon {'|'}\n{'|'} Wedding {'|'} Scénographie florale d'un mariage en plein air, Alpilles {'|'} Floral scenography for an outdoor wedding, Alpilles {'|'}\n{'|'} Wedding {'|'} Détails floraux d'un mariage en bord de mer, Marseille {'|'} Floral details of a seaside wedding, Marseille {'|'}\n{'|'} Wedding {'|'} Décoration florale de mariage dans une bastide, Bouches-du-Rhône {'|'} Wedding floral decoration in a bastide, Bouches-du-Rhône {'|'}\n{'|'} Business and event {'|'} Scénographie florale aux tons blancs pour un gala d'entreprise, Marseille {'|'} White floral scenography for a corporate gala, Marseille {'|'}\n{'|'} Business and event {'|'} Composition florale d'accueil dans le hall d'un hôtel, Aix-en-Provence {'|'} Welcome floral arrangement in a hotel lobby, Aix-en-Provence {'|'}\n{'|'} Business and event {'|'} Décor de scène fleuri pour une soirée d'entreprise, Paris {'|'} Flowered stage decor for a corporate evening, Paris {'|'}\n{'|'} Business and event {'|'} Corner floral pour le lancement d'un produit {'|'} Floral corner for a product launch {'|'}\n{'|'} Business and event {'|'} Centres de table fleuris pour un dîner d'entreprise, Avignon {'|'} Flowered centrepieces for a corporate dinner, Avignon {'|'}\n{'|'} Business and event {'|'} Installation florale suspendue pour un événement privé {'|'} Hanging floral installation for a private event {'|'}\n{'|'} Business and event {'|'} Vitrine de boutique fleurie, fleurs de saison, Aix-en-Provence {'|'} Flowered shop window, seasonal flowers, Aix-en-Provence {'|'}\n{'|'} Floral subscription {'|'} Bouquet de saison renouvelé chaque semaine à la réception d'un hôtel {'|'} Seasonal bouquet refreshed every week at a hotel reception {'|'}\n{'|'} Floral subscription {'|'} Composition florale sur le comptoir d'un restaurant, Marseille {'|'} Floral arrangement on a restaurant counter, Marseille {'|'}\n{'|'} Floral workshop {'|'} Atelier floral au studio Boticia, à Lambesc {'|'} Floral workshop at the Boticia studio, in Lambesc {'|'}\n{'|'} Floral workshop {'|'} Bouquet de saison réalisé pendant un atelier floral, Lambesc {'|'} Seasonal bouquet made during a floral workshop, Lambesc {'|'}\n{'|'} Floral workshop {'|'} Couronne de fleurs séchées réalisée pendant un atelier floral {'|'} Dried flower wreath made during a floral workshop {'|'}\n\nReply with the 3 alternatives only, nothing else, like this:\nFR: Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier\nEN: Rustic bridal bouquet, pink peonies and olive leaves\nJA: 芍薬とオリーブの葉を束ねた、ナチュラルなブライダルブーケ",
     "photos_ai_copy": "Copy the AI prompt",
@@ -1212,7 +1254,7 @@
     "generic_desc": "Something went wrong."
   },
   "guide": {
-    "title": "Dashboard guide",
+    "title": "User guide",
     "subtitle": "Every answer about the dashboard, sorted by topic.",
     "search_placeholder": "Search the guide, for example “alternative”",
     "search_label": "Search the guide",
@@ -1292,22 +1334,24 @@
           },
           {
             "list": [
-              "“My quotes”: your requests. Click a request to open it. The “My quotes” title opens the full list, with a filter by status.",
-              "“Alerts”: requests that need an action from you. For example, a quote sent several days ago with no reply.",
+              "“My quotes”: your requests. You see the number of requests per status and the next appointments. Click a request to open its file.",
+              "“Alerts”: the requests that need an action. For example, a quote sent several days ago, still without a reply.",
+              "“Open the text editing mode”: opens the site in text editing mode.",
               "“Site photos”: the photo library and the photos of each page.",
-              "“Reviews”: the testimonials on the home page."
+              "“Calendar”: your weekly hours and your next exceptions. Click the card to change them.",
+              "“Customisation”: the site colours and the home photo.",
+              "“Reviews”: the testimonials on the home page.",
+              "“User guide”: this guide. A different tip shows on each visit."
             ]
           },
           {
-            "h": "The ⚙️ button, top right"
+            "h": "At the top of the page"
           },
           {
             "list": [
-              "Your meeting slots.",
-              "Personalization: the logo and the ambiance color of the website.",
-              "This guide.",
-              "Updates: what's new in the dashboard.",
-              "Sign out."
+              "On the left, the house: back to the site.",
+              "On the right, the profile icon: your account and the “Sign out” button.",
+              "On the other pages, the menu icon on the left opens every section."
             ]
           }
         ]
@@ -1771,24 +1815,32 @@
         ]
       },
       "personnalisation": {
-        "title": "Logo and ambiance color",
-        "summary": "The Personalization page sets the logo and the shade of the light backgrounds of the website. Open it from the ⚙️ button.",
+        "title": "Colours and home photo",
+        "summary": "The Customisation page sets the home photo and the 2 site colours. Open it from the “My Boticia space” home or from the menu.",
         "blocks": [
           {
-            "h": "The logo"
+            "h": "The home photo"
           },
           {
-            "list": [
-              "It shows at the bottom of every page of the website and on the sign-in page.",
-              "Accepted formats: PNG, JPG, WebP or SVG.",
-              "Recommended: a transparent background, and at least 512 pixels wide."
-            ]
+            "p": "This is the large full-screen photo at the top of the homepage. Click “Change photo” to choose another one."
           },
           {
-            "h": "The ambiance color"
+            "h": "The ambiance colour"
           },
           {
-            "p": "It is the shade of the light backgrounds: banners, cards, footer. It changes on every page of the website."
+            "p": "This is the tint of the light backgrounds: banners, cards, footer. It changes on every page of the site."
+          },
+          {
+            "h": "The text colour"
+          },
+          {
+            "p": "This is the colour of the small capital headings. It is orange by default. It changes on every page of the site."
+          },
+          {
+            "p": "The preview at the top of the card shows both colours together before you go to the site."
+          },
+          {
+            "tip": "The site no longer uses a logo image. The name “Boticia” is shown as text, on the site and in emails."
           },
           {
             "tip": "The 2 floral subscription photos are no longer set here. They are in “Site photos”, “Business & events” tab."
@@ -1877,6 +1929,15 @@
     "field_question": "Question",
     "field_answer": "Answer",
     "icon": "Icon",
+    "icon_change": "Change icon",
+    "icon_close": "Close the list",
+    "icon_groups": {
+      "nature": "Flowers and nature",
+      "celebration": "Weddings and celebrations",
+      "places": "Places and travel",
+      "craft": "Workshop and craft",
+      "service": "Contact and service"
+    },
     "remove_item": "Remove this item",
     "removed": "Item removed. Click “Done” to publish.",
     "placeholder": "Write here…",

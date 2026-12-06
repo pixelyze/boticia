@@ -1,5 +1,4 @@
 <template>
-  <!-- NuxtLink for internal navigation -->
   <NuxtLink
     v-if="to"
     :to="to"
@@ -33,7 +32,6 @@
     />
   </NuxtLink>
 
-  <!-- External link -->
   <a
     v-else-if="href"
     :href="href"
@@ -69,7 +67,6 @@
     />
   </a>
 
-  <!-- Standard button -->
   <button
     v-else
     :type="type"
@@ -106,6 +103,10 @@
 </template>
 
 <script setup lang="ts">
+// 3 formes : NuxtLink (navigation interne, `to`), lien externe (`href`),
+// bouton. Pas de commentaire HTML à la racine du modèle : en mode
+// développement, il empêchait les attributs (aria-label, aria-expanded…)
+// de passer sur l'élément au premier affichage.
 import { computed, useAttrs } from "vue";
 
 interface Props {

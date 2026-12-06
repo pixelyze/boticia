@@ -73,6 +73,11 @@ definePageMeta({
   layoutTransition: false,
 });
 
+// Titre de l'en-tête (components/layout/DashboardHeader.vue)
+const { t } = useI18n();
+const pageTitle = useState<string | null>("dashboard-page-title", () => null);
+pageTitle.value = t("dashboard.changelog_title");
+
 type Category = "feature" | "fix" | "seo" | "design" | "content";
 
 const categoryStyle = (cat: Category) => {

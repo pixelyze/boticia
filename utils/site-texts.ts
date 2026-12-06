@@ -85,10 +85,18 @@ const EDITABLE_NAMESPACES = new Set([
   "creations",
   "about",
   "faq",
+  // Mentions légales : Laëtitia est la directrice de la publication
+  "legal",
 ]);
 
-/** Boutons, textes pour lecteurs d'écran et d'images : jamais modifiés. */
-const LOCKED_KEY = /(cta|button|aria|alt|placeholder)/;
+/**
+ * Boutons, textes pour lecteurs d'écran et d'images : jamais modifiés.
+ * Un bouton s'appelle « cta », « cta_primary », « cta_secondary » ou
+ * contient « button ». Le titre et la phrase d'une fin de page
+ * (« cta_title », « cta_desc », « cta_hint », « cta_text ») restent
+ * modifiables.
+ */
+const LOCKED_KEY = /^cta(_primary|_secondary)?$|button|aria|alt|placeholder/;
 
 export function emptyOverrides(): SiteTextOverrides {
   return { fr: {}, en: {} };

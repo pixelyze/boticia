@@ -9,10 +9,12 @@
     </mj-style>
   </mj-head>
   <mj-body background-color="#f7f5f2">
-    <!-- Logo -->
+    <!-- Nom en texte (plus d'image de logo, comme l'en-tête du site) -->
     <mj-section padding="40px 16px 20px">
       <mj-column>
-        <mj-image src="{{logoUrl}}" alt="Boticia" width="120px" align="center" />
+        <mj-text align="center" font-size="26px" font-weight="500" letter-spacing="2px" color="#1a1a1a" line-height="1.2">
+          BOTICIA
+        </mj-text>
       </mj-column>
     </mj-section>
 

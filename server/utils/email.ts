@@ -6,30 +6,15 @@ import { Resend } from "resend";
 import { createTransport } from "nodemailer";
 import { renderWelcome } from "~/server/emails/compiled";
 import type { WelcomeData } from "~/server/emails/compiled";
-import { getConfigByKey } from "~/server/utils/cms";
 
 const SITE_URL = process.env.NUXT_PUBLIC_SITE_URL || "http://localhost:3020";
-const DEFAULT_LOGO_URL = `${SITE_URL}/logo-boticia.png`;
 
 /**
- * The logo chosen in Personnalisation, as an absolute URL (mail clients
- * can't resolve relative paths). Falls back to the default logo.
- */
-async function getEmailLogoUrl(): Promise<string> {
-  const config = await getConfigByKey("site_logo");
-  const url = (config?.value as { url?: string } | null)?.url;
-  if (!url) return DEFAULT_LOGO_URL;
-  if (url.startsWith("https://") || url.startsWith("http://")) return url;
-  if (url.startsWith("/")) return `${SITE_URL}${url}`;
-  return DEFAULT_LOGO_URL;
-}
-
-/**
- * Shared client email layout, with the site logo, an optional note and an
+ * Shared client email layout, with the name as text, an optional note and an
  * optional button (left out when there is no ctaText).
  */
 async function renderClientEmail(
-  data: Omit<WelcomeData, "logoUrl" | "note" | "ctaText" | "ctaUrl"> & {
+  data: Omit<WelcomeData, "note" | "ctaText" | "ctaUrl"> & {
     note?: string;
     ctaText?: string;
     ctaUrl?: string;
@@ -37,7 +22,6 @@ async function renderClientEmail(
 ): Promise<string> {
   const html = renderWelcome({
     ...data,
-    logoUrl: await getEmailLogoUrl(),
     note: data.note ?? "",
     ctaText: data.ctaText ?? "",
     ctaUrl: data.ctaUrl ?? "",

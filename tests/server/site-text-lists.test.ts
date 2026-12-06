@@ -7,6 +7,7 @@ import { join } from "path";
 import { describe, expect, it } from "vitest";
 import {
   LIST_ICONS,
+  LIST_ICON_GROUPS,
   SITE_TEXT_LISTS,
   addedItemKey,
   cleanListItems,
@@ -44,10 +45,26 @@ describe("registre des listes", () => {
     }
   });
 
-  it("chaque icône proposée existe dans IconPhosphor", () => {
-    const component = read("components/ui/IconPhosphor.vue");
+  it("chaque icône proposée existe, une seule fois", () => {
+    // Icônes de base (IconPhosphor.vue) ou en plus (chargées à part)
+    const base = read("components/ui/IconPhosphor.vue");
+    const extra = read("utils/phosphor-extra-icons.ts");
     for (const icon of LIST_ICONS) {
-      expect(component, icon).toMatch(new RegExp(`\\b${icon}\\b`));
+      const entry = new RegExp(`^\\s+${icon}: Ph${icon},$`, "m");
+      expect(entry.test(base) || entry.test(extra), icon).toBe(true);
+    }
+    expect(new Set(LIST_ICONS).size).toBe(LIST_ICONS.length);
+  });
+
+  it("chaque thème d'icônes a un nom dans les 3 langues", () => {
+    for (const locale of ["fr", "en", "ja"]) {
+      const messages = JSON.parse(read(`i18n/locales/${locale}.json`));
+      for (const group of LIST_ICON_GROUPS) {
+        expect(
+          messages.site_texts.icon_groups[group.key],
+          `${locale} ${group.key}`,
+        ).toBeTruthy();
+      }
     }
   });
 

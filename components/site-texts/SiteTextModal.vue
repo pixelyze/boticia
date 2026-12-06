@@ -70,28 +70,58 @@
         </template>
       </InfoNote>
 
-      <!-- [EL-SITE-TEXT-ICON] — Icône d'un élément de liste -->
-      <div v-if="item?.icons" class="space-y-2">
+      <!-- [EL-SITE-TEXT-ICON] — Icône d'un élément de liste
+           Repliée : l'icône actuelle et « Changer l'icône ». Le choix
+           (rangé par thème : fleurs, fête, lieux…) s'ouvre au clic et se
+           referme dès qu'une icône est choisie. -->
+      <div v-if="item?.icons" class="space-y-4">
         <p
           class="text-xs font-semibold uppercase tracking-[0.2em]
             text-gray-500"
         >
           {{ t("site_texts.icon") }}
         </p>
-        <div class="flex flex-wrap gap-1">
+        <div class="flex items-center gap-2">
+          <span
+            class="w-12 h-12 flex items-center justify-center border-2
+              border-dark"
+          >
+            <IconPhosphor :name="icon" size="md" class="text-dark" />
+          </span>
           <Button
-            v-for="name in LIST_ICONS"
-            :key="name"
             type="button"
             variant="ghost"
-            :aria-label="name"
-            :aria-pressed="icon === name"
-            class="!rounded-none !border-2 !p-2 hover:!bg-gray-100"
-            :class="icon === name ? '!border-dark' : '!border-transparent'"
-            @click="icon = name"
+            :aria-expanded="showIcons"
+            aria-controls="site-text-icons"
+            @click="showIcons = !showIcons"
           >
-            <IconPhosphor :name="name" size="md" class="text-dark" />
+            {{
+              showIcons ? t("site_texts.icon_close") : t("site_texts.icon_change")
+            }}
           </Button>
+        </div>
+
+        <div v-if="showIcons" id="site-text-icons" class="space-y-4">
+          <div v-for="group in LIST_ICON_GROUPS" :key="group.key">
+            <p class="mb-1 text-sm text-gray-600">
+              {{ t(`site_texts.icon_groups.${group.key}`) }}
+            </p>
+            <div class="flex flex-wrap gap-1">
+              <Button
+                v-for="name in group.icons"
+                :key="name"
+                type="button"
+                variant="ghost"
+                :aria-label="name"
+                :aria-pressed="icon === name"
+                class="!rounded-none !border-2 !p-2 hover:!bg-gray-100"
+                :class="icon === name ? '!border-dark' : '!border-transparent'"
+                @click="chooseIcon(name)"
+              >
+                <IconPhosphor :name="name" size="md" class="text-dark" />
+              </Button>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -194,6 +224,7 @@ import {
 } from "~/utils/site-texts";
 import {
   LIST_ICONS,
+  LIST_ICON_GROUPS,
   type SiteTextListField,
 } from "~/utils/site-text-lists";
 import { useSiteTextOverrides } from "~/composables/useSiteTexts";
@@ -276,6 +307,13 @@ const partLabel = (index: number) =>
 
 // Icône choisie (éléments de liste avec icône)
 const icon = ref(props.item?.icon ?? LIST_ICONS[0]);
+
+// Le choix des icônes s'ouvre seulement à la demande
+const showIcons = ref(false);
+const chooseIcon = (name: string) => {
+  icon.value = name;
+  showIcons.value = false;
+};
 
 // Un élément ajouté n'a pas de texte d'origine
 const hasOriginal = (key: string) => Object.hasOwn(props.originals.fr, key);

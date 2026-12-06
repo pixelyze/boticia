@@ -22,7 +22,6 @@ export default defineEventHandler(async (event) => {
   if (template === "moodboard") {
     subject = "Votre moodboard floral est prêt — Boticia";
     html = renderWelcome({
-      logoUrl: "http://localhost:3001/logo-boticia.png",
       title: "Votre moodboard est prêt !",
       greeting: "Bonjour Clémentine,",
       message:
@@ -36,7 +35,6 @@ export default defineEventHandler(async (event) => {
   } else if (template === "new-quote") {
     subject = "Nouvelle demande de Clémentine Vallet — Boticia";
     html = renderWelcome({
-      logoUrl: "http://localhost:3001/logo-boticia.png",
       title: "Nouvelle demande de devis",
       greeting: "Bonjour Laetitia,",
       message:
@@ -53,7 +51,6 @@ export default defineEventHandler(async (event) => {
   } else if (template === "proposal") {
     subject = "Votre devis floral est disponible — Boticia";
     html = renderWelcome({
-      logoUrl: "http://localhost:3001/logo-boticia.png",
       title: "Votre devis floral est disponible",
       greeting: "Bonjour Clémentine,",
       message:

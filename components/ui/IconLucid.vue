@@ -106,6 +106,7 @@ import {
   Layout,
   Flower2,
   Palette,
+  Lightbulb,
   Leaf,
   Minus,
   Eye,
@@ -129,10 +130,12 @@ import {
   Pencil,
   MessageSquareQuote,
   LayoutGrid,
+  LayoutDashboard,
 } from "lucide-vue-next";
 
 const icons = {
   LayoutGrid,
+  LayoutDashboard,
   Instagram,
   ArrowUpRight,
   Pencil,
@@ -226,6 +229,7 @@ const icons = {
   Layout,
   Flower2,
   Palette,
+  Lightbulb,
   Leaf,
   Minus,
   Eye,

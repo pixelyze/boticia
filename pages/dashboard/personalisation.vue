@@ -1,188 +1,214 @@
 <template>
+  <!-- [PAGE-DASHBOARD-PERSONALISATION] — Photo d'accueil et couleurs
+       2 colonnes sur grand écran, une carte par sujet :
+       - à gauche : la photo d'accueil ;
+       - à droite : les 2 couleurs du site, avec un aperçu en direct.
+       Plus de logo : le site et les mails affichent le nom en texte.
+       Chaque choix est enregistré tout de suite. -->
   <div class="flex-1 flex flex-col bg-white">
     <section class="py-6 md:py-8">
-      <div class="px-4 md:px-10 max-w-2xl">
-
-        <!-- Header -->
-        <div class="mb-10">
-          <h1 class="text-2xl md:text-3xl font-bold">Personnalisation</h1>
-          <p class="text-dark/40 mt-1">Logo, couleur du thème et photos du site.</p>
-          <p class="text-sm text-gray-500 mt-1">{{ $t("dashboard.cache_notice") }}</p>
+      <div class="px-4 md:px-10 max-w-6xl mx-auto w-full">
+        <div class="mb-8">
+          <p class="text-gray-600">{{ t("dashboard.personalisation_intro") }}</p>
+          <p class="text-sm text-gray-500 mt-1">
+            {{ t("dashboard.cache_notice") }}
+          </p>
         </div>
 
-        <div class="space-y-10">
-
-          <!-- Logo -->
-          <div>
-            <h2 class="font-heading text-lg text-dark mb-1">{{ $t('dashboard.logo_title') }}</h2>
-            <p class="text-dark/60 text-sm">{{ $t('dashboard.logo_desc') }}</p>
-            <p class="text-dark/40 text-sm mb-4">
-              {{ $t('dashboard.logo_rules', { max: MAX_LOGOS }) }}
-            </p>
-            <div class="flex items-center gap-4 flex-wrap">
-              <!-- Default logo -->
-              <button
-                @click="selectLogo('/logo-boticia.png')"
-                class="w-28 h-28 rounded-[1.5rem] border-2 bg-cream flex items-center justify-center p-3 relative transition-all"
-                :class="selectedLogo === '/logo-boticia.png' ? 'border-dark' : 'border-dark/15 hover:border-dark/30'"
+        <div class="grid gap-6 lg:grid-cols-2 lg:items-start">
+          <!-- Colonne gauche -->
+          <div class="space-y-6">
+            <!-- [EL-PERSO-HERO] — Photo d'accueil : grand aperçu, puis le
+                 bouton pour la changer -->
+            <section :class="CARD" aria-labelledby="perso-hero">
+              <h2 id="perso-hero" :class="CARD_TITLE">
+                {{ t("dashboard.hero_photo_title") }}
+              </h2>
+              <p class="text-sm text-gray-600 mt-1">
+                {{ t("dashboard.hero_photo_desc") }}
+              </p>
+              <div
+                class="mt-5 aspect-[16/9] rounded-2xl overflow-hidden bg-cream"
               >
-                <img src="/logo-boticia.png" alt="Logo Boticia" class="max-w-full max-h-full object-contain" />
-                <span v-if="selectedLogo === '/logo-boticia.png'" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-dark flex items-center justify-center">
-                  <IconLucid name="Check" size="xs" class="text-cream" />
-                </span>
-              </button>
-
-              <!-- Uploaded logos -->
-              <div v-for="logo in uploadedLogos" :key="logo.path" class="relative group">
-                <button
-                  @click="selectLogo(logo.url)"
-                  class="w-28 h-28 rounded-[1.5rem] border-2 bg-cream flex items-center justify-center p-3 transition-all"
-                  :class="selectedLogo === logo.url ? 'border-dark' : 'border-dark/15 hover:border-dark/30'"
-                >
-                  <img :src="logo.url" :alt="logo.path" class="max-w-full max-h-full object-contain" />
-                  <span v-if="selectedLogo === logo.url" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-dark flex items-center justify-center">
-                    <IconLucid name="Check" size="xs" class="text-cream" />
-                  </span>
-                </button>
-                <ConfirmDeleteButton
-                  position-class="absolute -top-2 -left-2"
-                  class="w-5 h-5 rounded-full bg-red-500 flex items-center justify-center [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-hover:opacity-100 transition-opacity"
-                  @confirm="deleteLogo(logo.path)"
-                >
-                  <IconLucid name="X" size="xs" class="text-white" />
-                </ConfirmDeleteButton>
+                <img
+                  :src="heroMissing ? DEFAULT_HERO : heroImage"
+                  :alt="t('dashboard.hero_photo_title')"
+                  class="w-full h-full object-cover"
+                  @error="heroMissing = true"
+                />
               </div>
-
-              <!-- Upload slot -->
-              <button
-                v-if="uploadedLogos.length < MAX_LOGOS"
-                @click="fileInput?.click()"
-                :disabled="uploading"
-                class="w-28 h-28 rounded-[1.5rem] border-2 border-dashed flex flex-col items-center justify-center gap-1 transition-all"
-                :class="uploading ? 'border-dark/30 bg-cream/50' : 'border-dark/15 text-dark/20 hover:border-dark/30 hover:text-dark/40'"
+              <p
+                v-if="heroMissing"
+                class="flex items-start gap-2 text-red-600 text-sm mt-3"
+                role="alert"
               >
-                <template v-if="!uploading">
-                  <IconLucid name="Plus" size="sm" />
-                  <span class="text-xs">Upload</span>
-                </template>
-                <template v-else>
-                  <div class="w-6 h-6 border-2 border-dark/20 border-t-dark/60 rounded-full animate-spin"></div>
-                  <span class="text-xs text-dark/40">Envoi...</span>
-                </template>
-              </button>
-
-              <input ref="fileInput" type="file" :accept="LOGO_TYPES.join(',')" class="hidden" @change="handleUpload" />
-            </div>
-            <p
-              v-if="uploadedLogos.length >= MAX_LOGOS"
-              class="text-dark/50 text-sm mt-3"
-            >
-              {{ $t('dashboard.logo_limit_reached', { max: MAX_LOGOS }) }}
-            </p>
-            <p v-if="uploadError" class="text-red-500 text-sm mt-3">{{ uploadError }}</p>
-            <p v-if="uploadSuccess" class="text-green-600 text-sm mt-3">{{ uploadSuccess }}</p>
-          </div>
-
-          <!-- Thème -->
-          <div>
-            <h2 class="font-heading text-lg text-dark mb-1">{{ $t('dashboard.theme_title') }}</h2>
-            <p class="text-dark/60 text-sm mb-4">{{ $t('dashboard.theme_desc') }}</p>
-            <div class="flex items-center gap-3 flex-wrap">
-              <button
-                v-for="color in themeColors"
-                :key="color.key"
-                @click="selectThemeColor(color)"
-                class="group flex flex-col items-center gap-2"
-              >
-                <div
-                  class="w-14 h-14 rounded-full border-2 transition-all relative"
-                  :style="{ backgroundColor: color.hex }"
-                  :class="selectedTheme?.key === color.key ? 'border-dark' : 'border-dark/15 hover:border-dark/30'"
+                <IconLucid
+                  name="AlertTriangle"
+                  size="xs"
+                  class="text-red-600 shrink-0 mt-0.5"
+                />
+                {{ t("dashboard.hero_photo_missing") }}
+              </p>
+              <div class="flex flex-wrap items-center gap-3 mt-4">
+                <!-- Un <label> autour du champ fichier : le clic ouvre le
+                     sélecteur de fichiers. Même allure que Button primary. -->
+                <label
+                  class="inline-flex items-center gap-2 px-6 py-2.5 rounded-full
+                    border-2 border-dark bg-dark text-cream text-sm font-medium
+                    cursor-pointer hover:bg-dark/80 transition-colors
+                    focus-within:ring-2 focus-within:ring-dark/30"
                 >
-                  <span v-if="selectedTheme?.key === color.key" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-dark flex items-center justify-center">
-                    <IconLucid name="Check" size="xs" class="text-cream" />
-                  </span>
-                </div>
-                <span class="text-xs transition-colors" :class="selectedTheme?.key === color.key ? 'text-dark font-semibold' : 'text-dark/40 group-hover:text-dark/60'">
-                  {{ color.name }}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Couleur des textes d'accent : aperçu « Aa » sur le fond choisi -->
-          <div>
-            <h2 class="font-heading text-lg text-dark mb-1">{{ $t('dashboard.accent_title') }}</h2>
-            <p class="text-dark/60 text-sm mb-4">{{ $t('dashboard.accent_desc') }}</p>
-            <div class="flex items-center gap-3 flex-wrap">
-              <button
-                v-for="color in accentColors"
-                :key="color.key"
-                @click="selectAccentColor(color)"
-                class="group flex flex-col items-center gap-2"
-              >
-                <div
-                  class="w-14 h-14 rounded-full border-2 transition-all relative flex items-center justify-center"
-                  :style="{ backgroundColor: color.hex }"
-                  :class="selectedAccent?.key === color.key ? 'border-dark' : 'border-dark/15 hover:border-dark/30'"
-                >
-                  <span class="font-heading text-xl text-white">Aa</span>
-                  <span v-if="selectedAccent?.key === color.key" class="absolute -top-1.5 -right-1.5 w-6 h-6 rounded-full bg-dark flex items-center justify-center">
-                    <IconLucid name="Check" size="xs" class="text-cream" />
-                  </span>
-                </div>
-                <span
-                  class="text-xs"
-                  :class="selectedAccent?.key === color.key ? 'font-semibold' : ''"
-                  :style="{ color: color.hex }"
-                >
-                  {{ color.name }}
-                </span>
-              </button>
-            </div>
-          </div>
-
-          <!-- Photo hero -->
-          <div>
-            <h2 class="font-heading text-lg text-dark mb-4">{{ $t('dashboard.hero_photo_title') }}</h2>
-            <div class="flex items-center gap-4">
-              <div class="w-28 h-28 rounded-[1.5rem] border-2 border-dark/15 bg-cream overflow-hidden shrink-0">
-                <img :src="heroMissing ? '/bouquet_mariee_boticia._1.webp' : heroImage" :alt="$t('dashboard.hero_photo_title')" class="w-full h-full object-cover" @error="heroMissing = true" />
-              </div>
-              <div>
-                <p class="text-dark/60 text-sm mb-3">{{ $t('dashboard.hero_photo_desc') }}</p>
-                <p v-if="heroMissing" class="flex items-start gap-2 text-red-600 text-sm mb-3" role="alert">
-                  <IconLucid name="AlertTriangle" size="xs" class="text-red-600 shrink-0 mt-0.5" />
-                  {{ $t('dashboard.hero_photo_missing') }}
-                </p>
-                <label class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-dark text-cream text-sm font-semibold cursor-pointer hover:bg-dark/80 transition-all">
-                  <IconLucid v-if="uploadingHero" name="Loader2" size="xs" class="animate-spin" />
-                  <IconLucid v-else name="Upload" size="xs" />
-                  {{ $t('dashboard.hero_photo_upload') }}
-                  <input type="file" accept="image/png,image/jpeg,image/webp" class="hidden" :disabled="uploadingHero" @change="handleHeroUpload" />
+                  <IconLucid
+                    :name="uploadingHero ? 'Loader2' : 'Upload'"
+                    size="sm"
+                    :class="uploadingHero ? 'animate-spin' : ''"
+                  />
+                  {{ t("dashboard.hero_photo_upload") }}
+                  <input
+                    type="file"
+                    accept="image/png,image/jpeg,image/webp"
+                    class="sr-only"
+                    :disabled="uploadingHero"
+                    @change="handleHeroUpload"
+                  />
                 </label>
-                <p v-if="heroSuccess" class="text-green-600 text-sm mt-2">{{ $t('dashboard.hero_photo_success') }}</p>
+                <p v-if="heroSuccess" class="text-green-700 text-sm">
+                  {{ t("dashboard.hero_photo_success") }}
+                </p>
               </div>
-            </div>
+            </section>
           </div>
 
-          <!-- Photos de l'abonnement floral : déplacées dans « Photos du site »
-               (onglet Entreprises & événements). Simple renvoi ici. -->
-          <div class="rounded-xl bg-cream/50 px-4 py-3 text-sm text-gray-600">
-            <p class="font-medium text-dark mb-1">
-              {{ $t("dashboard.subscription_photos_moved_title") }}
-            </p>
-            <p>
-              {{ $t("dashboard.subscription_photos_moved_text") }}
-              <NuxtLink
-                :to="localePath('/dashboard/galleries')"
-                class="underline underline-offset-4 text-dark"
+          <!-- Colonne droite -->
+          <div class="space-y-6">
+            <!-- [EL-PERSO-COLORS] — Les 2 couleurs du site et leur aperçu -->
+            <section :class="CARD" aria-labelledby="perso-colors">
+              <h2 id="perso-colors" :class="CARD_TITLE">
+                {{ t("dashboard.colors_title") }}
+              </h2>
+
+              <!-- Aperçu en direct : le fond (couleur d'ambiance) et le
+                   petit titre (couleur des textes) -->
+              <div
+                class="mt-5 rounded-2xl px-6 py-8 text-center"
+                :style="{ backgroundColor: selectedTheme?.hex }"
+                aria-hidden="true"
               >
-                {{ $t("dashboard.subscription_photos_moved_link") }}
-              </NuxtLink>
-            </p>
-          </div>
+                <p
+                  class="text-xs font-semibold uppercase tracking-[0.25em]"
+                  :style="{ color: selectedAccent?.hex }"
+                >
+                  {{ t("dashboard.colors_preview_kicker") }}
+                </p>
+                <p class="font-heading text-2xl text-dark mt-2">
+                  {{ t("dashboard.colors_preview_title") }}
+                </p>
+              </div>
 
+              <!-- Couleur d'ambiance -->
+              <div class="mt-6" role="group" aria-labelledby="perso-theme">
+                <h3 id="perso-theme" class="text-sm font-semibold text-dark">
+                  {{ t("dashboard.theme_title") }}
+                </h3>
+                <p class="text-sm text-gray-600 mt-0.5">
+                  {{ t("dashboard.theme_desc") }}
+                </p>
+                <div class="grid grid-cols-6 gap-2 mt-3">
+                  <button
+                    v-for="color in themeColors"
+                    :key="color.key"
+                    type="button"
+                    :aria-pressed="selectedTheme?.key === color.key"
+                    :title="color.description"
+                    class="flex flex-col items-center gap-1.5 rounded-xl py-2
+                      hover:bg-gray-50 transition-colors"
+                    @click="selectThemeColor(color)"
+                  >
+                    <span
+                      :class="[
+                        SWATCH,
+                        selectedTheme?.key === color.key
+                          ? SELECTED
+                          : UNSELECTED,
+                      ]"
+                      :style="{ backgroundColor: color.hex }"
+                    >
+                      <IconLucid
+                        v-if="selectedTheme?.key === color.key"
+                        name="Check"
+                        size="sm"
+                        class="text-dark"
+                      />
+                    </span>
+                    <span
+                      class="text-xs leading-tight text-center"
+                      :class="
+                        selectedTheme?.key === color.key
+                          ? 'text-dark font-semibold'
+                          : 'text-gray-600'
+                      "
+                    >
+                      {{ color.name }}
+                    </span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Couleur des textes d'accent -->
+              <div
+                class="mt-6 pt-6 border-t border-dark/10"
+                role="group"
+                aria-labelledby="perso-accent"
+              >
+                <h3 id="perso-accent" class="text-sm font-semibold text-dark">
+                  {{ t("dashboard.accent_title") }}
+                </h3>
+                <p class="text-sm text-gray-600 mt-0.5">
+                  {{ t("dashboard.accent_desc") }}
+                </p>
+                <div class="grid grid-cols-4 sm:grid-cols-7 gap-2 mt-3">
+                  <button
+                    v-for="color in accentColors"
+                    :key="color.key"
+                    type="button"
+                    :aria-pressed="selectedAccent?.key === color.key"
+                    :title="color.description"
+                    class="flex flex-col items-center gap-1.5 rounded-xl py-2
+                      hover:bg-gray-50 transition-colors"
+                    @click="selectAccentColor(color)"
+                  >
+                    <span
+                      :class="[
+                        SWATCH,
+                        selectedAccent?.key === color.key
+                          ? SELECTED
+                          : UNSELECTED,
+                      ]"
+                      :style="{ backgroundColor: color.hex }"
+                    >
+                      <IconLucid
+                        v-if="selectedAccent?.key === color.key"
+                        name="Check"
+                        size="sm"
+                        class="text-white"
+                      />
+                    </span>
+                    <span
+                      class="text-xs leading-tight text-center"
+                      :class="
+                        selectedAccent?.key === color.key
+                          ? 'text-dark font-semibold'
+                          : 'text-gray-600'
+                      "
+                    >
+                      {{ color.name }}
+                    </span>
+                  </button>
+                </div>
+              </div>
+            </section>
+
+          </div>
         </div>
       </div>
     </section>
@@ -191,10 +217,8 @@
 
 <script setup lang="ts">
 
-import type { Ref } from "vue";
 import type { ThemeColor } from "~/composables/useSiteTheme";
 
-const localePath = useLocalePath();
 definePageMeta({
   ssr: false,
   layout: "dashboard",
@@ -245,100 +269,26 @@ async function selectAccentColor(color: ThemeColor) {
   }
 }
 
-// Logo — mêmes règles que server/api/cms/logos/upload.post.ts
-const MAX_LOGOS = 3;
-const LOGO_TYPES = ["image/png", "image/jpeg", "image/webp", "image/svg+xml"];
+// Styles partagés des cartes et des cases à choisir
+const CARD = "rounded-3xl border border-dark/10 bg-white p-6 md:p-8";
+const CARD_TITLE = "font-heading text-xl text-dark";
+const SWATCH =
+  "w-11 h-11 rounded-full flex items-center justify-center " +
+  "border border-dark/10 transition-shadow";
+// Choisi : anneau noir décalé. Sinon : anneau léger au survol.
+const SELECTED = "ring-2 ring-dark ring-offset-2";
+const UNSELECTED = "hover:ring-2 hover:ring-dark/20 hover:ring-offset-2";
+const DEFAULT_HERO = "/bouquet_mariee_boticia._1.webp";
+
 const { t } = useI18n();
-const { logo: siteLogoRef, setLogo: setSiteLogoGlobal } = useSiteLogo();
-const fileInput = ref<HTMLInputElement | null>(null);
-const uploading = ref(false);
-const uploadError = ref("");
-const uploadSuccess = ref("");
-const selectedLogo = ref(siteLogoRef.value);
-const uploadedLogos = ref<{ path: string; url: string }[]>([]);
 
-async function fetchLogos() {
-  try {
-    const { data } = await $fetch<{ data: { path: string; url: string }[] }>("/api/cms/logos");
-    uploadedLogos.value = data || [];
-  } catch {}
-}
-
-async function fetchSelectedLogo() {
-  try {
-    const { data } = await $fetch<{ data: { value: any } }>("/api/cms/config", {
-      params: { key: "site_logo" },
-    });
-    if (data?.value?.url) selectedLogo.value = data.value.url;
-  } catch {}
-}
-
-async function selectLogo(url: string) {
-  selectedLogo.value = url;
-  setSiteLogoGlobal(url);
-  try {
-    await $fetch("/api/cms/config", {
-      method: "POST",
-      body: { key: "site_logo", category: "branding", value: { url } },
-    });
-  } catch (err) {
-    console.error("Error saving logo:", err);
-  }
-}
-
-async function handleUpload(event: Event) {
-  const input = event.target as HTMLInputElement;
-  const rawFile = input.files?.[0];
-  if (!rawFile) return;
-
-  uploadError.value = "";
-  uploadSuccess.value = "";
-
-  if (!LOGO_TYPES.includes(rawFile.type)) {
-    uploadError.value = t("dashboard.logo_format_error");
-    input.value = "";
-    return;
-  }
-
-  uploading.value = true;
-
-  try {
-    // Un SVG part tel quel : le serveur le convertit en PNG.
-    const file = rawFile.type === "image/svg+xml" ? rawFile : await compress(rawFile);
-    const formData = new FormData();
-    formData.append("file", file);
-    const result = await $fetch<{ success: boolean; data: { path: string; url: string } }>("/api/cms/logos/upload", {
-      method: "POST",
-      body: formData,
-    });
-    if (result?.data) {
-      uploadedLogos.value.push(result.data);
-      await selectLogo(result.data.url);
-      uploadSuccess.value = "Logo uploadé avec succès";
-      setTimeout(() => { uploadSuccess.value = ""; }, 3000);
-    }
-  } catch (err: any) {
-    uploadError.value = err?.data?.message || err?.message || "Erreur lors de l'upload";
-    setTimeout(() => { uploadError.value = ""; }, 5000);
-  } finally {
-    uploading.value = false;
-    input.value = "";
-  }
-}
-
-async function deleteLogo(path: string) {
-  const logo = uploadedLogos.value.find((l) => l.path === path);
-  try {
-    await $fetch(`/api/cms/logos/${encodeURIComponent(path)}`, { method: "DELETE" });
-    uploadedLogos.value = uploadedLogos.value.filter((l) => l.path !== path);
-    if (logo && selectedLogo.value === logo.url) await selectLogo("/logo-boticia.png");
-  } catch (err) {
-    console.error("Error deleting logo:", err);
-  }
-}
+// Titre de l'en-tête (components/layout/DashboardHeader.vue)
+const pageTitle = useState<string | null>("dashboard-page-title", () => null);
+pageTitle.value = t("dashboard.nav_personalisation");
+useHead({ title: `${t("dashboard.nav_personalisation")} - Boticia` });
 
 // Hero photo
-const heroImage = ref("/bouquet_mariee_boticia._1.webp");
+const heroImage = ref(DEFAULT_HERO);
 const uploadingHero = ref(false);
 const heroSuccess = ref(false);
 // Fichier de la photo introuvable : la page d'accueil affiche la photo par
@@ -393,6 +343,6 @@ async function handleHeroUpload(event: Event) {
 }
 
 onMounted(async () => {
-  await Promise.all([fetchLogos(), fetchSelectedLogo(), fetchHeroImage()]);
+  await fetchHeroImage();
 });
 </script>

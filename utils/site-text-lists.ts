@@ -40,27 +40,127 @@ type ListDefinition = {
   }[];
 };
 
-/** Icônes proposées (toutes présentes dans components/ui/IconPhosphor.vue) */
-export const LIST_ICONS = [
-  "FlowerTulip",
-  "Leaf",
-  "Heart",
-  "Palette",
-  "Sparkle",
-  "Crown",
-  "Church",
-  "ForkKnife",
-  "Buildings",
-  "Camera",
-  "ChatCircle",
-  "Clock",
-  "Confetti",
-  "Gift",
-  "Handshake",
-  "Users",
-  "Laptop",
-  "MapPin",
+/**
+ * Icônes proposées, rangées par thème (nom du thème :
+ * site_texts.icon_groups.<clé>). Chacune est dans
+ * components/ui/IconPhosphor.vue ou dans utils/phosphor-extra-icons.ts.
+ */
+export const LIST_ICON_GROUPS: { key: string; icons: string[] }[] = [
+  {
+    key: "nature",
+    icons: [
+      "FlowerTulip",
+      "Flower",
+      "FlowerLotus",
+      "Leaf",
+      "Plant",
+      "PottedPlant",
+      "Tree",
+      "TreeEvergreen",
+      "Cactus",
+      "Clover",
+      "Grains",
+      "Acorn",
+      "Cherries",
+      "Feather",
+      "Butterfly",
+      "Bird",
+      "Sun",
+      "SunHorizon",
+      "Moon",
+      "Drop",
+      "Snowflake",
+      "Rainbow",
+    ],
+  },
+  {
+    key: "celebration",
+    icons: [
+      "Heart",
+      "HandHeart",
+      "Crown",
+      "Diamond",
+      "Sparkle",
+      "Star",
+      "Champagne",
+      "Wine",
+      "Cake",
+      "Confetti",
+      "Gift",
+      "Balloon",
+      "MusicNotes",
+      "Church",
+      "Baby",
+    ],
+  },
+  {
+    key: "places",
+    icons: [
+      "MapPin",
+      "MapTrifold",
+      "Compass",
+      "Buildings",
+      "Storefront",
+      "House",
+      "CastleTurret",
+      "Tent",
+      "Mountains",
+      "Waves",
+      "Car",
+      "Truck",
+      "AirplaneTilt",
+      "GlobeHemisphereWest",
+    ],
+  },
+  {
+    key: "craft",
+    icons: [
+      "Palette",
+      "PaintBrush",
+      "Scissors",
+      "Basket",
+      "Package",
+      "Camera",
+      "Image",
+      "PencilSimple",
+      "Ruler",
+      "Lamp",
+      "Armchair",
+      "ForkKnife",
+      "Coffee",
+      "ChalkboardTeacher",
+      "BookOpen",
+    ],
+  },
+  {
+    key: "service",
+    icons: [
+      "ChatCircle",
+      "Quotes",
+      "Handshake",
+      "Users",
+      "UsersThree",
+      "User",
+      "Clock",
+      "Hourglass",
+      "CalendarCheck",
+      "CalendarHeart",
+      "EnvelopeSimple",
+      "Phone",
+      "Laptop",
+      "Lightbulb",
+      "Medal",
+      "Certificate",
+      "ShieldCheck",
+      "Recycle",
+      "Smiley",
+      "Infinity",
+    ],
+  },
 ];
+
+/** Toutes les icônes proposées */
+export const LIST_ICONS = LIST_ICON_GROUPS.flatMap((group) => group.icons);
 
 const MAX_ITEMS = 12;
 

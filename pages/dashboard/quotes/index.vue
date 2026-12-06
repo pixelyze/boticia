@@ -2,9 +2,10 @@
   <div class="flex-1 flex flex-col bg-white">
     <section class="py-6 md:py-8">
       <div class="px-4 md:px-10">
-        <!-- View toggle + Status filters -->
+        <!-- View toggle + Status filters. relative z-20 : le menu Budget
+             passe au-dessus des cartes (l'animation crée un plan à part) -->
         <div
-          class="flex flex-wrap items-center gap-2 mb-6 copilot-fade-in copilot-fade-in-1"
+          class="relative z-20 flex flex-wrap items-center gap-2 mb-6 copilot-fade-in copilot-fade-in-1"
         >
           <!-- View toggle -->
           <div
@@ -51,6 +52,14 @@
             >
               {{ filter.label }}
             </button>
+
+            <!-- [EL-QUOTES-BUDGET-FILTER] — Filtre par budget : un bouton
+                 qui ouvre un petit menu (Tous, Gros, Moyen, Petit). Calé à droite. -->
+            <QuoteBudgetFilter
+              v-model="activeBudget"
+              :counts="budgetCounts"
+              class="sm:ml-auto"
+            />
           </template>
         </div>
 
@@ -385,6 +394,7 @@ import type {
   QuoteRequest,
   QuoteRequestStatus,
 } from "~/server/utils/quotes-types";
+import type { QuoteBudgetFilter } from "~/utils/quoteBudget";
 
 definePageMeta({
   ssr: false,
@@ -488,12 +498,27 @@ const statusFilters = computed(() => [
   },
 ]);
 
-const filteredQuotes = computed(() => {
-  if (!activeFilter.value) return quotes.value;
-  return quotes.value.filter(
-    (q) => q.status === activeFilter.value
-  );
+// Budget : mêmes groupes que la bordure des cartes (utils/quoteBudget.ts)
+const activeBudget = ref<QuoteBudgetFilter>("");
+
+const byStatus = computed(() =>
+  activeFilter.value
+    ? quotes.value.filter((q) => q.status === activeFilter.value)
+    : quotes.value,
+);
+
+// Nombre de demandes par budget, avec le filtre de statut choisi
+const budgetCounts = computed(() => {
+  const counts = { all: byStatus.value.length, high: 0, mid: 0, low: 0 };
+  for (const q of byStatus.value) counts[quoteBudgetGroup(q)]++;
+  return counts;
 });
+
+const filteredQuotes = computed(() =>
+  activeBudget.value
+    ? byStatus.value.filter((q) => quoteBudgetGroup(q) === activeBudget.value)
+    : byStatus.value,
+);
 
 // Kanban columns — "Annulé" en dernier : sans elle, un dossier annulé
 // disparaissait du pipeline.

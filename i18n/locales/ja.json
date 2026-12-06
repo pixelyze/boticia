@@ -586,14 +586,39 @@
     "chat_optional": "任意"
   },
   "dashboard": {
+    "account_title": "マイアカウント",
+    "account_signed_in_as": "ログイン中のアカウント",
+    "agenda_intro": "お客様が打ち合わせを予約できる時間枠です。特定の日には例外を追加できます：休みの日（休暇、展示会）や追加の枠。",
+    "agenda_days_range": "{from}〜{to}",
+    "agenda_days_pair": "{from}と{to}",
+    "agenda_closed": "予約なし",
+    "agenda_no_slots": "まだ時間枠がありません。カレンダーのページで時間を追加してください。",
+    "agenda_next_exceptions": "次の例外",
+    "nav_guide_desc": "各機能をステップごとに解説",
+    "nav_quotes_desc": "依頼、提案、お客様のフォロー",
+    "nav_open_menu": "メニューを開く",
+    "nav_menu_title": "メニュー",
+    "nav_back_to_site": "サイトに戻る",
+    "nav_quotes": "見積もり",
+    "nav_back_to_quotes": "見積もりに戻る",
+    "nav_photos": "サイトの写真",
+    "nav_photos_desc": "フォトライブラリとギャラリー",
+    "nav_text_edit": "テキスト編集モードへ",
+    "text_edit_active": "オン",
+    "nav_others": "その他",
+    "nav_personalisation": "カスタマイズ",
+    "nav_personalisation_desc": "サイトのテーマ",
+    "nav_agenda": "カレンダー",
+    "nav_agenda_desc": "予約枠と例外",
+    "nav_reviews": "レビュー",
+    "nav_guide": "使い方ガイド",
+    "changelog_title": "サイトの更新",
     "photos_subscription_title": "フラワーサブスクリプション",
     "photos_subscription_text": "「フラワーサブスクリプション」の文章の横にある2枚の写真。枠が空の場合、サイトには既定の写真が表示されます。",
     "photos_subscription_main": "メインの写真",
     "photos_subscription_second": "サブの写真",
-    "subscription_photos_moved_title": "フラワーサブスクリプションの写真",
-    "subscription_photos_moved_text": "「フラワーサブスクリプション」セクション（法人向けページ）の2枚の写真は、こちらで選べるようになりました：",
-    "subscription_photos_moved_link": "サイトの写真 › 法人・イベント",
     "photos_title": "サイトの写真",
+    "photos_tabs_pages": "サイトのページ",
     "photos_tab_library": "フォトライブラリ",
     "photos_tab_home": "トップページ",
     "photos_tab_creations": "作品集",
@@ -602,11 +627,11 @@
     "photos_tab_workshops": "フラワーワークショップ",
     "photos_library_intro": "すべての写真を一度だけアップロード。同じ写真を複数のページで使えます。",
     "photos_filter_all": "すべて",
-    "photos_filter_none": "種類なし",
+    "photos_filter_none": "カテゴリーなし",
     "photos_type_mariage": "ウェディング",
     "photos_type_entreprise": "法人",
     "photos_type_atelier": "ワークショップ",
-    "photos_type_label": "写真の種類",
+    "photos_type_label": "写真のカテゴリー",
     "photos_drop": "写真をアップロード",
     "photos_uploading": "アップロード中…",
     "photos_upload_title": "これらの写真の種類",
@@ -727,11 +752,10 @@
     "page_workshops_desc": "アトリエページのコンテンツ",
     "page_quotes": "見積もり依頼",
     "page_quotes_desc": "ウェディング見積もり依頼の管理",
-    "logo_title": "ロゴ",
-    "logo_desc": "サイトの全ページ下部（フッター）と、お客様専用ページのログイン画面に表示されます。",
-    "logo_rules": "PNG・JPG・WebP・SVG、最大{max}点まで。推奨：透明な背景、幅512px以上。",
-    "logo_limit_reached": "ロゴは最大{max}点までです。新しいロゴを追加するには、1点削除してください。",
-    "logo_format_error": "この形式には対応していません。PNG・JPG・WebP・SVGをご利用ください。",
+    "personalisation_intro": "サイトのカラーとトップページの写真です。",
+    "colors_title": "サイトのカラー",
+    "colors_preview_kicker": "フラワーデザイン",
+    "colors_preview_title": "カラーのプレビュー",
     "theme_title": "アンビアンスカラー",
     "theme_desc": "サイト全ページの明るい背景（帯、カード、フッター）の色合いです。",
     "accent_title": "テキストの色",
@@ -757,15 +781,24 @@
     "motivation_6": "あなたの才能が世界を彩ります。",
     "motivation_7": "美しいものには時間がかかります。",
     "motivation_8": "クリエイティブな直感を信じて。",
-    "quotes_title": "見積もり依頼",
+    "quotes_title": "見積もり",
     "quotes_count": "{count} 件の依頼",
     "quotes_refresh": "更新",
     "quotes_see_all": "すべて見る",
     "quotes_no_new": "新しいリクエストはありません。",
-    "pipeline_title": "見積もり一覧",
+    "pipeline_title": "見積もり",
     "pipeline_empty": "まだ見積もりはありません。",
     "section_meetings": "今後の打ち合わせ",
     "section_alerts": "アラート",
+    "section_urgent": "至急",
+    "urgent_hint": "あなたの対応を待っているお問い合わせです。",
+    "section_follow_up": "フォローアップ",
+    "follow_up_hint": "送信から{days}日以上たっても、まだ返事のない見積もりです。",
+    "follow_up_sent": "見積もり送信から{days}日",
+    "follow_up_wedding": "挙式日 {date}",
+    "urgent_revision": "見積もりについて連絡がありました",
+    "urgent_awaiting_reply": "挙式まで{days}日、見積もりにまだ返事がありません",
+    "urgent_not_sent": "見積もりは追加済みですが未送信です：お客様には何も届いていません",
     "meeting_today": "{date} {time} · 本日",
     "meeting_tomorrow": "{date} {time} · 明日",
     "meeting_in_days": "{date} {time} · あと{days}日",
@@ -777,6 +810,15 @@
     "quotes_filter_signed": "プロジェクト確定",
     "quotes_filter_completed": "完了",
     "quotes_filter_cancelled": "キャンセル",
+    "quotes_filter_budget": "予算",
+    "quotes_filter_budget_selected": "予算：{name}",
+    "quotes_filter_budget_menu": "予算で絞り込む",
+    "quotes_filter_budget_all": "すべての予算",
+    "quotes_filter_budget_count": "{n}件",
+    "quotes_filter_budget_high": "高",
+    "quotes_filter_budget_mid": "中",
+    "quotes_filter_budget_low": "低",
+    "quotes_filter_budget_low_hint": "{range}、または予算未記入",
     "quote_status_new": "新規依頼",
     "quote_status_contacted": "連絡済み",
     "quote_status_moodboard_sent": "ムードボード送信済み",
@@ -976,7 +1018,7 @@
     "moodboard_draft_files": "ムードボードの画像",
     "moodboard_draft_add": "画像またはPDFを追加",
     "moodboard_draft_note_placeholder": "例：最初のご提案です。ご感想をお聞かせください…",
-    "photos_filter_type": "種類",
+    "photos_filter_type": "カテゴリー",
     "photos_filter_collection": "コレクション",
     "photos_filter_no_collection": "コレクションなし",
     "photos_collection_label": "コレクション",
@@ -996,12 +1038,12 @@
     "photos_collection_delete_one": "「{name}」の写真は、フォトライブラリとサイトに残ります。コレクションがなくなるだけです。",
     "photos_collection_delete_many": "「{name}」の写真{n}枚は、フォトライブラリとサイトに残ります。コレクションがなくなるだけです。",
     "photos_optional": "（任意）",
-    "photos_upload_step_type": "1. 種類 ",
+    "photos_upload_step_type": "1. カテゴリー ",
     "photos_upload_step_collection": "2. コレクション ",
     "photos_upload_collection_help": "イベントの名前です。写真をまとめて探せるようになります。",
     "photos_upload_confirm_one": "写真を1枚追加",
     "photos_upload_confirm_many": "写真を{n}枚追加",
-    "photos_upload_change_later": "種類とコレクションは、あとから写真ごとに変更できます。",
+    "photos_upload_change_later": "カテゴリーとコレクションは、あとから写真ごとに変更できます。",
     "photos_examples_link": "例を見る",
     "photos_ai_prompt": "あなたは、プロヴァンスとパリのフラワーデザインスタジオ「Boticia」（ウェディング、法人イベント、フラワーワークショップ）の画像SEOの専門家です。\n\n添付の写真を見て、サイト用の代替テキストをフランス語、英語、日本語で書いてください。\n\nルール：\n- 各言語1文。フランス語と英語は80〜120文字、日本語は30〜60文字。\n- 作品の正確な名前を必ず入れる：ブライダルブーケ、フラワーアーチ、バージンロードの装花、テーブルセンターピース、セレモニー装飾、レセプション装飾、フラワーアクセサリー。迷うときは「フラワーアレンジメント」と書く。\n- 次に、花と色を書く。\n- 写っているものだけを書く。「Photo de」「Image de」とは書かない。\n- 花の名前は、確実にわかる場合だけ書く。わからなければ色を書く。\n- 場所は書かない。\n- 人物は書かない。人の名前も書かない。\n- 引用符や絵文字は使わない。\n\nスタイルの参考になる例です。場所が入っている例もありますが、場所は書かないでください。\n\n{'|'} 写真の種類 {'|'} フランス語の代替テキスト {'|'} 英語の代替テキスト {'|'}\n{'|'}---{'|'}---{'|'}---{'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier, Luberon {'|'} Rustic bridal bouquet, pink peonies and olive leaves, Luberon {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée bohème, fleurs séchées et graminées dorées, Alpilles {'|'} Boho bridal bouquet, dried flowers and golden grasses, Alpilles {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée cascade, roses blanches et lierre, Aix-en-Provence {'|'} Cascading bridal bouquet, white roses and ivy, Aix-en-Provence {'|'}\n{'|'} ブライダルブーケ {'|'} Petit bouquet de mariée rond, renoncules pêche et eucalyptus {'|'} Small round bridal bouquet, peach ranunculus and eucalyptus {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée blanc et vert, hortensias et roses de jardin, Paris {'|'} White and green bridal bouquet, hydrangeas and garden roses, Paris {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée sauvage, cosmos, scabieuses et herbes folles {'|'} Wild bridal bouquet, cosmos, scabiosa and meadow grasses {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de mariée aux tons terracotta, dahlias et chardons, Var {'|'} Terracotta bridal bouquet, dahlias and thistles, Var {'|'}\n{'|'} ブライダルブーケ {'|'} Bouquet de demoiselle d'honneur, roses poudrées et lavande, Provence {'|'} Bridesmaid bouquet, dusty pink roses and lavender, Provence {'|'}\n{'|'} フラワーアクセサリー {'|'} Boutonnière du marié, rose blanche et brin de romarin {'|'} Groom's buttonhole, white rose and a sprig of rosemary {'|'}\n{'|'} フラワーアクセサリー {'|'} Couronne de fleurs fraîches pour la mariée, roses et gypsophile {'|'} Fresh flower crown for the bride, roses and baby's breath {'|'}\n{'|'} フラワーアクセサリー {'|'} Peigne floral en fleurs séchées dans un chignon de mariée {'|'} Dried flower hair comb in a bridal bun {'|'}\n{'|'} フラワーアクセサリー {'|'} Bracelet de fleurs pour demoiselle d'honneur, roses miniatures {'|'} Bridesmaid flower bracelet, spray roses {'|'}\n{'|'} フラワーアクセサリー {'|'} Fleurs fraîches sur un gâteau de mariage blanc, Marseille {'|'} Fresh flowers on a white wedding cake, Marseille {'|'}\n{'|'} フラワーアクセサリー {'|'} Panier de pétales pour l'entrée de la mariée {'|'} Petal basket for the bride's entrance {'|'}\n{'|'} 挙式 {'|'} Arche florale de cérémonie laïque, roses blanches et feuillages, Luberon {'|'} Floral arch for a civil ceremony, white roses and greenery, Luberon {'|'}\n{'|'} 挙式 {'|'} Demi-arche fleurie aux tons pastel, cérémonie en plein air, Alpilles {'|'} Pastel half arch, outdoor ceremony, Alpilles {'|'}\n{'|'} 挙式 {'|'} Allée de cérémonie bordée de bouquets champêtres, Aix-en-Provence {'|'} Ceremony aisle lined with rustic bouquets, Aix-en-Provence {'|'}\n{'|'} 挙式 {'|'} Autel fleuri sous les oliviers, compositions blanches et vertes, Provence {'|'} Flowered altar under olive trees, white and green arrangements, Provence {'|'}\n{'|'} 挙式 {'|'} Arche de fleurs séchées pour une cérémonie bohème, Var {'|'} Dried flower arch for a boho ceremony, Var {'|'}\n{'|'} 挙式 {'|'} Compositions florales au pied des chaises, allée de cérémonie {'|'} Floral arrangements at the foot of the chairs, ceremony aisle {'|'}\n{'|'} 挙式 {'|'} Gerbes de fleurs blanches dans le chœur, cérémonie religieuse, Avignon {'|'} White flower sprays in the choir, church ceremony, Avignon {'|'}\n{'|'} 挙式 {'|'} Cercle floral suspendu, roses et feuillage, cérémonie au jardin {'|'} Hanging floral hoop, roses and greenery, garden ceremony {'|'}\n{'|'} 挙式 {'|'} Lanternes et fleurs le long de l'allée, cérémonie au coucher du soleil, Marseille {'|'} Lanterns and flowers along the aisle, sunset ceremony, Marseille {'|'}\n{'|'} レセプション {'|'} Centre de table blanc et vert, dîner de mariage en extérieur, Luberon {'|'} White and green centrepiece, outdoor wedding dinner, Luberon {'|'}\n{'|'} レセプション {'|'} Chemin de table floral sur une longue table, mas provençal, Alpilles {'|'} Floral table runner on a long table, Provençal farmhouse, Alpilles {'|'}\n{'|'} レセプション {'|'} Bouquets bas et bougies sur la table d'honneur, Aix-en-Provence {'|'} Low bouquets and candles on the head table, Aix-en-Provence {'|'}\n{'|'} レセプション {'|'} Centres de table rose poudré, roses et pois de senteur {'|'} Dusty pink centrepieces, roses and sweet peas {'|'}\n{'|'} レセプション {'|'} Guirlande de feuillage et de fleurs sur la table des mariés {'|'} Garland of greenery and flowers on the couple's table {'|'}\n{'|'} レセプション {'|'} Installation florale suspendue au-dessus de la table de réception, Paris {'|'} Hanging floral installation above the reception table, Paris {'|'}\n{'|'} レセプション {'|'} Petits soliflores alignés sur une table de mariage {'|'} Small bud vases lined up on a wedding table {'|'}\n{'|'} レセプション {'|'} Décor floral du bar à cocktail, fleurs de saison, Marseille {'|'} Floral decor for the cocktail bar, seasonal flowers, Marseille {'|'}\n{'|'} レセプション {'|'} Panneau de bienvenue fleuri à l'entrée de la réception, Var {'|'} Flowered welcome sign at the reception entrance, Var {'|'}\n{'|'} レセプション {'|'} Plan de table décoré de fleurs séchées, Avignon {'|'} Seating chart decorated with dried flowers, Avignon {'|'}\n{'|'} ウェディング {'|'} Décoration florale de mariage dans un domaine, Aix-en-Provence {'|'} Wedding floral decoration at an estate, Aix-en-Provence {'|'}\n{'|'} ウェディング {'|'} Mariage champêtre fleuri au cœur du Luberon {'|'} Rustic flower-filled wedding in the heart of the Luberon {'|'}\n{'|'} ウェディング {'|'} Scénographie florale d'un mariage en plein air, Alpilles {'|'} Floral scenography for an outdoor wedding, Alpilles {'|'}\n{'|'} ウェディング {'|'} Détails floraux d'un mariage en bord de mer, Marseille {'|'} Floral details of a seaside wedding, Marseille {'|'}\n{'|'} ウェディング {'|'} Décoration florale de mariage dans une bastide, Bouches-du-Rhône {'|'} Wedding floral decoration in a bastide, Bouches-du-Rhône {'|'}\n{'|'} 法人・イベント {'|'} Scénographie florale aux tons blancs pour un gala d'entreprise, Marseille {'|'} White floral scenography for a corporate gala, Marseille {'|'}\n{'|'} 法人・イベント {'|'} Composition florale d'accueil dans le hall d'un hôtel, Aix-en-Provence {'|'} Welcome floral arrangement in a hotel lobby, Aix-en-Provence {'|'}\n{'|'} 法人・イベント {'|'} Décor de scène fleuri pour une soirée d'entreprise, Paris {'|'} Flowered stage decor for a corporate evening, Paris {'|'}\n{'|'} 法人・イベント {'|'} Corner floral pour le lancement d'un produit {'|'} Floral corner for a product launch {'|'}\n{'|'} 法人・イベント {'|'} Centres de table fleuris pour un dîner d'entreprise, Avignon {'|'} Flowered centrepieces for a corporate dinner, Avignon {'|'}\n{'|'} 法人・イベント {'|'} Installation florale suspendue pour un événement privé {'|'} Hanging floral installation for a private event {'|'}\n{'|'} 法人・イベント {'|'} Vitrine de boutique fleurie, fleurs de saison, Aix-en-Provence {'|'} Flowered shop window, seasonal flowers, Aix-en-Provence {'|'}\n{'|'} フラワーサブスクリプション {'|'} Bouquet de saison renouvelé chaque semaine à la réception d'un hôtel {'|'} Seasonal bouquet refreshed every week at a hotel reception {'|'}\n{'|'} フラワーサブスクリプション {'|'} Composition florale sur le comptoir d'un restaurant, Marseille {'|'} Floral arrangement on a restaurant counter, Marseille {'|'}\n{'|'} フラワーワークショップ {'|'} Atelier floral au studio Boticia, à Lambesc {'|'} Floral workshop at the Boticia studio, in Lambesc {'|'}\n{'|'} フラワーワークショップ {'|'} Bouquet de saison réalisé pendant un atelier floral, Lambesc {'|'} Seasonal bouquet made during a floral workshop, Lambesc {'|'}\n{'|'} フラワーワークショップ {'|'} Couronne de fleurs séchées réalisée pendant un atelier floral {'|'} Dried flower wreath made during a floral workshop {'|'}\n\n次のように、3つの代替テキストだけを返してください（ほかの文章は不要です）：\nFR：Bouquet de mariée champêtre, pivoines roses et feuillage d'olivier\nEN：Rustic bridal bouquet, pink peonies and olive leaves\nJA：芍薬とオリーブの葉を束ねた、ナチュラルなブライダルブーケ",
     "photos_ai_copy": "AI用プロンプトをコピー",
@@ -1212,7 +1254,7 @@
     "generic_desc": "問題が発生しました。"
   },
   "guide": {
-    "title": "ダッシュボードガイド",
+    "title": "使い方ガイド",
     "subtitle": "ダッシュボードの使い方を、テーマ別にまとめました。",
     "search_placeholder": "ガイド内を検索（例：代替テキスト）",
     "search_label": "ガイド内を検索",
@@ -1292,22 +1334,24 @@
           },
           {
             "list": [
-              "「見積もり一覧」：ご依頼の一覧です。ご依頼をクリックすると詳細が開きます。「見積もり一覧」の見出しから、ステータス別に絞り込める全件一覧が開きます。",
-              "「アラート」：対応が必要なご依頼です。例：数日前に送った見積書に、まだ返信がない場合。",
-              "「サイトの写真」：フォトライブラリと、各ページの写真です。",
-              "「レビュー」：トップページのお客様の声です。"
+              "「見積もり」：お問い合わせの一覧です。ステータスごとの件数と、次の打ち合わせが表示されます。お問い合わせをクリックすると詳細が開きます。",
+              "「アラート」：対応が必要なお問い合わせです。例：数日前に送った見積もりに、まだ返事がない場合。",
+              "「テキスト編集モードへ」：サイトをテキスト編集モードで開きます。",
+              "「サイトの写真」：フォトライブラリと各ページの写真です。",
+              "「カレンダー」：1週間の時間帯と、次の例外です。カードをクリックすると変更できます。",
+              "「カスタマイズ」：サイトのカラーとトップページの写真です。",
+              "「レビュー」：トップページのお客様の声です。",
+              "「使い方ガイド」：このガイドです。訪問するたびに違うヒントが表示されます。"
             ]
           },
           {
-            "h": "右上の ⚙️ ボタン"
+            "h": "ページの上部"
           },
           {
             "list": [
-              "打ち合わせの予約枠。",
-              "カスタマイズ：サイトのロゴとアンビアンスカラー。",
-              "このガイド。",
-              "アップデート：ダッシュボードの新機能。",
-              "ログアウト。"
+              "左の家のアイコン：サイトに戻ります。",
+              "右のプロフィールアイコン：アカウントと「ログアウト」ボタンです。",
+              "ほかのページでは、左のメニューアイコンからすべての項目を開けます。"
             ]
           }
         ]
@@ -1771,24 +1815,32 @@
         ]
       },
       "personnalisation": {
-        "title": "ロゴとアンビアンスカラー",
-        "summary": "カスタマイズのページでは、サイトのロゴと、明るい背景の色合いを設定します。⚙️ ボタンから開きます。",
+        "title": "カラーとトップページの写真",
+        "summary": "カスタマイズのページでは、トップページの写真とサイトの2つのカラーを設定します。「マイスペース」のトップページまたはメニューから開きます。",
         "blocks": [
           {
-            "h": "ロゴ"
+            "h": "トップページの写真"
           },
           {
-            "list": [
-              "サイトの全ページの下部と、ログインページに表示されます。",
-              "使える形式：PNG、JPG、WebP、SVG。",
-              "おすすめ：透明な背景で、幅512ピクセル以上。"
-            ]
+            "p": "トップページ上部に全画面で表示される大きな写真です。「写真を変更」をクリックすると、別の写真を選べます。"
           },
           {
             "h": "アンビアンスカラー"
           },
           {
             "p": "明るい背景（帯、カード、フッター）の色合いです。サイトの全ページで変わります。"
+          },
+          {
+            "h": "テキストの色"
+          },
+          {
+            "p": "大文字の小見出しの色です。初期設定はオレンジです。サイトの全ページで変わります。"
+          },
+          {
+            "p": "カード上部のプレビューで、サイトに行く前に2つのカラーの組み合わせを確認できます。"
+          },
+          {
+            "tip": "サイトではロゴ画像を使わなくなりました。「Boticia」の名前がサイトとメールにテキストで表示されます。"
           },
           {
             "tip": "フラワーサブスクリプションの写真2枚は、ここでは設定しなくなりました。「サイトの写真」の「法人・イベント」タブにあります。"
@@ -1877,6 +1929,15 @@
     "field_question": "質問",
     "field_answer": "回答",
     "icon": "アイコン",
+    "icon_change": "アイコンを変更",
+    "icon_close": "一覧を閉じる",
+    "icon_groups": {
+      "nature": "花と自然",
+      "celebration": "結婚式とお祝い",
+      "places": "場所と旅",
+      "craft": "アトリエと制作",
+      "service": "やりとりとサービス"
+    },
     "remove_item": "この項目を削除",
     "removed": "項目を削除しました。公開するには「終了」をクリックしてください。",
     "placeholder": "ここに入力…",

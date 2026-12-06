@@ -802,27 +802,29 @@
                       <div class="flex-1 min-w-0">
                         <p class="text-sm text-dark leading-tight">
                           {{
-                            t("dashboard.timeline_moodboard_sent", {
-                              version: item.version,
-                              count: item.items.length,
-                            })
+                            t(
+                              "dashboard.timeline_moodboard_sent",
+                              {
+                                version: item.version,
+                                count: item.items.length,
+                              },
+                              item.items.length
+                            )
                           }}
                         </p>
-                        <div class="flex gap-1.5 mt-1.5">
-                          <div
-                            v-for="mi in item.items.slice(0, 4)"
-                            :key="mi.id"
-                            class="w-10 h-10 rounded-md overflow-hidden bg-cream flex items-center justify-center"
-                          >
-                            <img
-                              v-if="mi.item_type === 'image'"
-                              :src="mi.public_url"
-                              :alt="mi.original_filename"
-                              class="w-full h-full object-cover"
-                            />
-                            <IconLucid v-else name="FileText" size="xs" class="text-gray-500" />
-                          </div>
-                        </div>
+                        <!-- Chaque élément : son nom, souligné, comme le
+                             fichier du devis. S'ouvre dans un nouvel onglet
+                             (image ou PDF : le fichier ; lien : le site). -->
+                        <a
+                          v-for="mi in item.items"
+                          :key="mi.id"
+                          :href="mi.public_url || mi.external_url"
+                          target="_blank"
+                          rel="noopener"
+                          class="text-sm text-dark underline truncate block mt-1"
+                        >
+                          {{ mi.original_filename || mi.title || mi.external_url }}
+                        </a>
                         <!-- Le mot de Laëtitia envoyé avec cette version -->
                         <p
                           v-if="moodboardNotes.get(item.version)"

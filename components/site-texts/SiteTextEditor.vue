@@ -203,7 +203,57 @@ const scan = () => {
   for (const [element, list] of marks) {
     element.setAttribute("data-site-text", list.join(" "));
   }
+  markListItems(root, marks);
 };
+
+/**
+ * Élément de liste : un seul cadre autour de tout l'élément (icône, titre,
+ * texte), comme la fenêtre qui s'ouvre avec toutes ses parties. Le cadre
+ * est le plus grand bloc qui contient ses textes et aucun autre texte
+ * modifiable (ni le bouton « Ajouter un élément »).
+ */
+const markListItems = (root: Element, marks: Map<Element, string[]>) => {
+  root
+    .querySelectorAll("[data-site-text-item]")
+    .forEach((element) => element.removeAttribute("data-site-text-item"));
+
+  for (const listId of Object.keys(SITE_TEXT_LISTS)) {
+    for (const item of currentListItems(currentLists.value, listId)) {
+      const itemKeySet = new Set(itemKeys(listId, item.id));
+      const elements = [...marks]
+        .filter(([, list]) => list.some((key) => itemKeySet.has(key)))
+        .map(([element]) => element);
+      if (!elements.length) continue;
+
+      // Plus petit bloc commun à ses textes…
+      let container: Element = elements[0];
+      while (!elements.every((element) => container.contains(element))) {
+        if (!container.parentElement) break;
+        container = container.parentElement;
+      }
+      // … agrandi tant qu'il ne contient rien d'autre à modifier
+      for (
+        let parent = container.parentElement;
+        parent && parent !== root;
+        parent = parent.parentElement
+      ) {
+        const other = [
+          ...parent.querySelectorAll("[data-site-text], [data-site-text-ui]"),
+        ].some((element) => !elements.includes(element));
+        if (other) break;
+        container = parent;
+      }
+      container.setAttribute("data-site-text-item", [...itemKeySet].join(" "));
+    }
+  }
+};
+
+/** Texte ou élément de liste sous le pointeur (les liens restent des liens) */
+const editableAt = (target: Element): Element | null =>
+  (target.closest(EXCLUDED)
+    ? null
+    : target.closest("[data-site-text-item]")) ??
+  target.closest("[data-site-text]");
 
 let scanTimer: ReturnType<typeof setTimeout> | undefined;
 const scanSoon = () => {
@@ -229,8 +279,11 @@ const updateHover = () => {
 };
 
 const onPointerOver = (event: PointerEvent) => {
+  const target = event.target as Element | null;
   hoverElement.value =
-    (event.target as Element | null)?.closest?.("[data-site-text]") ?? null;
+    target?.closest && !target.closest("[data-site-text-toggle]")
+      ? editableAt(target)
+      : null;
   updateHover();
 };
 
@@ -240,7 +293,9 @@ const onClick = (event: MouseEvent) => {
   const target = event.target as Element | null;
   if (!target?.closest || selection.value) return;
   if (target.closest("[data-site-text-ui], [role=dialog]")) return;
-  const element = target.closest("[data-site-text]");
+  // « + » d'une FAQ : déplie la réponse, comme pour un visiteur
+  if (target.closest("[data-site-text-toggle]")) return;
+  const element = editableAt(target);
   if (!element) return;
 
   event.preventDefault();
@@ -252,7 +307,11 @@ const onClick = (event: MouseEvent) => {
 
   selectedElement = element;
   element.setAttribute(SELECTED, "");
-  const clicked = (element.getAttribute("data-site-text") ?? "").split(" ");
+  const clicked = (
+    element.getAttribute("data-site-text-item") ??
+    element.getAttribute("data-site-text") ??
+    ""
+  ).split(" ");
   const item = findListItem(clicked);
   selection.value = item
     ? {
@@ -628,17 +687,27 @@ onBeforeUnmount(() => {
   document
     .querySelectorAll("[data-site-text]")
     .forEach((element) => element.removeAttribute("data-site-text"));
+  document
+    .querySelectorAll("[data-site-text-item]")
+    .forEach((element) => element.removeAttribute("data-site-text-item"));
 });
 </script>
 
 <style>
 /* Textes modifiables : main au survol, trait pointillé autour, de la
-   couleur de la bordure (accent du thème) */
-[data-site-text] {
+   couleur de la bordure (accent du thème). Un élément de liste a un seul
+   cadre, autour de tout l'élément : pas de cadre sur ses textes. */
+[data-site-text],
+[data-site-text-item] {
   @apply cursor-pointer;
 }
 [data-site-text]:hover,
+[data-site-text-item]:hover,
 [data-site-text-selected] {
   @apply outline-dashed outline-[3px] outline-offset-4 outline-accent;
+}
+[data-site-text-item] [data-site-text]:hover,
+[data-site-text-item]:has([data-site-text-toggle]:hover) {
+  @apply outline-none;
 }
 </style>

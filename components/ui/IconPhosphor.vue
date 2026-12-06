@@ -3,7 +3,8 @@
        Phosphor, graisse « light » : trait fin, plus haut de gamme que
        Lucide. Lucide (IconLucid) reste pour les icônes fonctionnelles et
        le tableau de bord. Avant d'utiliser une icône, l'ajouter à l'import
-       ET à l'objet `icons` ci-dessous. -->
+       ET à l'objet `icons` ci-dessous. Les icônes au choix de Laëtitia
+       (listes) sont dans utils/phosphor-extra-icons.ts, chargé à part. -->
   <component
     :is="icon"
     v-if="icon"
@@ -16,7 +17,7 @@
 </template>
 
 <script setup>
-import { computed } from "vue";
+import { computed, defineAsyncComponent } from "vue";
 import {
   PhArrowRight,
   PhBuildings,
@@ -81,7 +82,23 @@ const props = defineProps({
   },
 });
 
-const icon = computed(() => icons[props.name]);
+// Icônes en plus : chargées à part, la première fois qu'on en affiche une
+const extraIcons = new Map();
+const extraIcon = (name) => {
+  if (!extraIcons.has(name)) {
+    extraIcons.set(
+      name,
+      defineAsyncComponent(() =>
+        import("~/utils/phosphor-extra-icons").then(
+          (module) => module.EXTRA_PHOSPHOR_ICONS[name] ?? { render: () => null },
+        ),
+      ),
+    );
+  }
+  return extraIcons.get(name);
+};
+
+const icon = computed(() => icons[props.name] ?? extraIcon(props.name));
 
 const sizeClass = computed(() => ({
   "h-4 w-4": props.size === "xs",

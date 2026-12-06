@@ -24,29 +24,44 @@
 
           <p class="text-sm text-gray-500 mb-4">{{ t("dashboard.cache_notice") }}</p>
 
-          <!-- Onglets -->
-          <nav class="flex flex-wrap gap-2 mb-8">
+          <!-- Onglets : la photothèque, puis les pages du site (Accueil,
+               Créations…), regroupées derrière l'intitulé « Pages du site » -->
+          <nav class="flex flex-wrap items-center gap-x-4 gap-y-3 mb-8">
             <button
-              v-for="tab in TABS"
-              :key="tab"
               type="button"
-              class="h-10 px-5 rounded-full border text-sm transition-colors"
-              :class="
-                activeTab === tab
-                  ? 'bg-dark text-cream border-dark'
-                  : 'bg-white text-dark border-dark/20 hover:border-dark'
-              "
-              @click="activeTab = tab"
+              :class="tabClass('library')"
+              @click="activeTab = 'library'"
             >
-              {{ t(`dashboard.photos_tab_${tab}`) }}
+              {{ t("dashboard.photos_tab_library") }}
               <span
-                v-if="tab === 'library'"
                 class="ml-1"
-                :class="activeTab === tab ? 'text-cream' : 'text-gray-500'"
+                :class="activeTab === 'library' ? 'text-cream' : 'text-gray-500'"
               >
                 {{ photos.length }}
               </span>
             </button>
+            <div
+              role="group"
+              aria-labelledby="photos-pages-label"
+              class="flex flex-wrap items-center gap-2 sm:pl-4 sm:border-l
+                sm:border-dark/10"
+            >
+              <span
+                id="photos-pages-label"
+                class="w-full sm:w-auto text-sm text-gray-500 sm:mr-1"
+              >
+                {{ t("dashboard.photos_tabs_pages") }}
+              </span>
+              <button
+                v-for="tab in PAGE_TABS"
+                :key="tab"
+                type="button"
+                :class="tabClass(tab)"
+                @click="activeTab = tab"
+              >
+                {{ t(`dashboard.photos_tab_${tab}`) }}
+              </button>
+            </div>
           </nav>
 
           <!-- ===== Photothèque ===== -->
@@ -221,9 +236,12 @@
             <PageHeader :page="activeTab" />
 
             <!-- Mêmes proportions que le site : la petite case est en
-                 portrait 3:4 et fixe la hauteur de la rangée -->
+                 portrait 3:4 et fixe la hauteur de la rangée.
+                 min-w-0 sur les 2 colonnes : sans lui, une colonne garde
+                 la largeur de ses photos et la page défile en largeur sur
+                 un écran étroit. -->
             <div class="flex gap-4">
-              <div class="flex-[3] flex flex-col gap-4">
+              <div class="flex-[3] min-w-0 flex flex-col gap-4">
                 <div v-for="row in GRID_ROWS" :key="row.join()" class="flex gap-4">
                   <SlotTile
                     v-for="n in row"
@@ -237,7 +255,7 @@
                   />
                 </div>
               </div>
-              <div class="flex-[1] flex flex-col gap-4">
+              <div class="flex-[1] min-w-0 flex flex-col gap-4">
                 <SlotTile
                   v-for="n in [7, 8, 9]"
                   :key="n"
@@ -849,6 +867,14 @@ useHead({ title: t("dashboard.photos_title") + " - Boticia" });
 // ── Configuration (même liste que server/utils/photo-placements.ts) ──
 const PHOTO_TYPES: PhotoType[] = ["mariage", "entreprise", "atelier"];
 const TABS = ["library", "home", "creations", "wedding", "events", "workshops"];
+// Onglets des pages du site (tout sauf la photothèque)
+const PAGE_TABS = TABS.filter((tab) => tab !== "library");
+const tabClass = (tab: string) => [
+  "h-10 px-5 rounded-full border text-sm transition-colors",
+  activeTab.value === tab
+    ? "bg-dark text-cream border-dark"
+    : "bg-white text-dark border-dark/20 hover:border-dark",
+];
 const GRID_PAGES = ["home", "wedding", "events"];
 const CHAPTERS = ["bouquets", "ceremonie", "reception", "accessoires"] as const;
 // Grille : 3 rangées à gauche (case large en alternance), 3 cases à droite

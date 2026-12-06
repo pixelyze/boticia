@@ -23,6 +23,7 @@
         <button
           v-for="dayIndex in allDayIndices"
           :key="dayIndex"
+          aria-haspopup="dialog"
           @click="handleDayClick(dayIndex)"
           class="rounded-lg p-2 text-center transition-all min-h-[72px] sm:min-h-[80px] flex flex-col items-center justify-center gap-0.5 cursor-pointer"
           :class="cellClass(dayIndex)"
@@ -57,96 +58,111 @@
         </button>
       </div>
 
-      <!-- Add/Edit rule form -->
-      <div
-        v-if="showForm"
-        class="rounded-xl border-2 border-dark/5 bg-cream-light p-4 mt-3"
+      <!-- [EL-AVAILABILITY-RULE-MODAL] — Créneau récurrent d'un jour
+           S'ouvre au clic sur un jour de la semaine : ajout (jour vide) ou
+           modification (jour rempli, avec « Supprimer »). Se ferme avec
+           Échap, en cliquant à côté, avec « Fermer » ou après
+           l'enregistrement. -->
+      <BaseModal
+        :is-open="showForm"
+        :title="
+          editingRule ? t('availability.edit_rule') : t('availability.new_rule')
+        "
+        :close-button-text="t('common.close')"
+        compact
+        @close="closeForm"
       >
-        <h3
-          class="font-heading text-xs text-dark/60 uppercase tracking-wider mb-3"
-        >
-          {{ editingRule
-            ? t("availability.edit_rule")
-            : t("availability.new_rule") }}
-        </h3>
-        <div class="grid grid-cols-2 gap-3">
-          <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.day") }}
-            </label>
-            <select
-              v-model="newRule.day_of_week"
-              class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm appearance-none"
-            >
-              <option
-                v-for="d in 7"
-                :key="d - 1"
-                :value="d - 1"
+        <form class="space-y-4" @submit.prevent="saveRule">
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label for="rule-day" class="text-sm text-gray-600 block mb-1">
+                {{ t("availability.day") }}
+              </label>
+              <select
+                id="rule-day"
+                v-model="newRule.day_of_week"
+                data-autofocus
+                class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm appearance-none"
               >
-                {{ dayLabel(d - 1) }}
-              </option>
-            </select>
+                <option v-for="d in 7" :key="d - 1" :value="d - 1">
+                  {{ dayLabel(d - 1) }}
+                </option>
+              </select>
+            </div>
+            <div>
+              <label
+                for="rule-duration"
+                class="text-sm text-gray-600 block mb-1"
+              >
+                {{ t("availability.duration") }}
+              </label>
+              <select
+                id="rule-duration"
+                v-model="newRule.slot_duration"
+                class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm appearance-none"
+              >
+                <option :value="30">30 min</option>
+                <option :value="60">1h</option>
+                <option :value="90">1h30</option>
+                <option :value="120">2h</option>
+              </select>
+            </div>
+            <div>
+              <label for="rule-start" class="text-sm text-gray-600 block mb-1">
+                {{ t("availability.start") }}
+              </label>
+              <input
+                id="rule-start"
+                v-model="newRule.start_time"
+                type="time"
+                required
+                class="avail-input w-full px-4 py-3 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm"
+              />
+            </div>
+            <div>
+              <label for="rule-end" class="text-sm text-gray-600 block mb-1">
+                {{ t("availability.end") }}
+              </label>
+              <input
+                id="rule-end"
+                v-model="newRule.end_time"
+                type="time"
+                required
+                class="avail-input w-full px-4 py-3 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm"
+              />
+            </div>
           </div>
-          <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.duration") }}
-            </label>
-            <select
-              v-model="newRule.slot_duration"
-              class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm appearance-none"
-            >
-              <option :value="30">30 min</option>
-              <option :value="60">1h</option>
-              <option :value="90">1h30</option>
-              <option :value="120">2h</option>
-            </select>
-          </div>
-          <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.start") }}
-            </label>
-            <input
-              v-model="newRule.start_time"
-              type="time"
-              class="avail-input w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
-            />
-          </div>
-          <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.end") }}
-            </label>
-            <input
-              v-model="newRule.end_time"
-              type="time"
-              class="avail-input w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
-            />
-          </div>
-        </div>
-        <div class="flex items-center gap-3 mt-4">
           <Button
+            type="submit"
+            variant="primary"
             icon="Check"
             :loading="savingRule"
-            @click="saveRule"
+            class="w-full justify-center"
           >
             {{ t("availability.save") }}
           </Button>
-          <ConfirmDeleteButton
-            v-if="editingRule"
-            position-class="self-center"
-            class="px-8 py-3 font-medium rounded-full border-2
-              border-transparent text-dark hover:bg-dark/5 transition-all"
-            @confirm="confirmDeleteRule"
-          >
-            {{ t("common.delete") }}
-          </ConfirmDeleteButton>
-          <Button
-            variant="ghost"
-            @click="closeForm"
-          >
-            {{ t("common.close") }}
-          </Button>
-        </div>
-      </div>
+          <!-- Supprimer en deux clics (« Supprimer ? » puis confirmer) -->
+          <div v-if="editingRule" class="flex justify-center">
+            <ConfirmDeleteButton
+              class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full
+                text-sm font-medium text-red-600 hover:bg-red-50
+                transition-all"
+              @confirm="confirmDeleteRule"
+            >
+              <IconLucid name="Trash2" size="xs" class="text-red-600" />
+              {{ t("common.delete") }}
+            </ConfirmDeleteButton>
+          </div>
+        </form>
+      </BaseModal>
     </div>
 
     <!-- Exceptions -->
@@ -161,13 +177,16 @@
             ({{ exceptions.length }})
           </span>
         </h2>
-        <button
+        <Button
+          type="button"
+          variant="primary"
+          icon="Plus"
+          aria-haspopup="dialog"
+          class="!px-4 !py-2 text-sm"
           @click="showAddException = true"
-          class="px-3 py-1.5 rounded-full bg-dark text-cream text-xs font-semibold transition-all hover:bg-dark/80 flex items-center gap-1.5"
         >
-          <IconLucid name="Plus" size="xs" />
           {{ t("availability.add_exception") }}
-        </button>
+        </Button>
       </div>
 
       <!-- Empty -->
@@ -232,34 +251,49 @@
         </div>
       </div>
 
-      <!-- Add exception form -->
-      <div
-        v-if="showAddException"
-        class="rounded-xl border-2 border-dark/5 bg-cream-light p-4 mt-3"
+      <!-- [EL-AVAILABILITY-EXCEPTION-MODAL] — Nouvelle exception
+           Fenêtre par-dessus la page Agenda. Se ferme avec Échap, en
+           cliquant à côté, avec « Fermer » ou après l'enregistrement.
+           Les champs gardent leur valeur si on ferme sans enregistrer. -->
+      <BaseModal
+        :is-open="showAddException"
+        :title="t('availability.new_exception')"
+        :close-button-text="t('common.close')"
+        compact
+        @close="showAddException = false"
       >
-        <h3
-          class="font-heading text-xs text-dark/60 uppercase tracking-wider mb-3"
-        >
-          {{ t("availability.new_exception") }}
-        </h3>
-        <div class="grid grid-cols-2 gap-3">
+        <form class="space-y-4" @submit.prevent="createException">
           <div>
-            <label class="text-xs text-dark/60 block mb-1">
+            <label
+              for="exception-date"
+              class="text-sm text-gray-600 block mb-1"
+            >
               {{ t("availability.date") }}
             </label>
             <input
+              id="exception-date"
               v-model="newException.exception_date"
               type="date"
-              class="avail-input w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
+              required
+              data-autofocus
+              class="avail-input w-full px-4 py-3 rounded-xl border-2
+                border-dark/5 bg-cream focus:outline-none
+                focus:border-dark/30 transition-all text-sm"
             />
           </div>
           <div>
-            <label class="text-xs text-dark/60 block mb-1">
+            <label
+              for="exception-type"
+              class="text-sm text-gray-600 block mb-1"
+            >
               {{ t("availability.type") }}
             </label>
             <select
+              id="exception-type"
               v-model="newException.exception_type"
-              class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm appearance-none"
+              class="avail-select w-full px-4 py-3 pr-10 rounded-xl border-2
+                border-dark/5 bg-cream focus:outline-none
+                focus:border-dark/30 transition-all text-sm appearance-none"
             >
               <option value="block">
                 {{ t("availability.block") }}
@@ -269,54 +303,68 @@
               </option>
             </select>
           </div>
-          <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.start") }}
-            </label>
-            <input
-              v-model="newException.start_time"
-              type="time"
-              class="avail-input w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
-            />
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label
+                for="exception-start"
+                class="text-sm text-gray-600 block mb-1"
+              >
+                {{ t("availability.start") }}
+              </label>
+              <input
+                id="exception-start"
+                v-model="newException.start_time"
+                type="time"
+                class="avail-input w-full px-4 py-3 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm"
+              />
+            </div>
+            <div>
+              <label
+                for="exception-end"
+                class="text-sm text-gray-600 block mb-1"
+              >
+                {{ t("availability.end") }}
+              </label>
+              <input
+                id="exception-end"
+                v-model="newException.end_time"
+                type="time"
+                class="avail-input w-full px-4 py-3 rounded-xl border-2
+                  border-dark/5 bg-cream focus:outline-none
+                  focus:border-dark/30 transition-all text-sm"
+              />
+            </div>
           </div>
           <div>
-            <label class="text-xs text-dark/60 block mb-1">
-              {{ t("availability.end") }}
+            <label
+              for="exception-reason"
+              class="text-sm text-gray-600 block mb-1"
+            >
+              {{ t("availability.reason") }}
             </label>
             <input
-              v-model="newException.end_time"
-              type="time"
-              class="avail-input w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
+              id="exception-reason"
+              v-model="newException.reason"
+              type="text"
+              :placeholder="t('availability.reason_placeholder')"
+              class="w-full px-4 py-3 rounded-xl border-2 border-dark/5
+                bg-cream focus:outline-none focus:border-dark/30
+                transition-all text-sm"
             />
           </div>
-        </div>
-        <div class="mt-3">
-          <label class="text-xs text-dark/60 block mb-1">
-            {{ t("availability.reason") }}
-          </label>
-          <input
-            v-model="newException.reason"
-            type="text"
-            :placeholder="t('availability.reason_placeholder')"
-            class="w-full px-4 py-3 rounded-xl border-2 border-dark/5 bg-cream focus:outline-none focus:border-dark/30 transition-all text-sm"
-          />
-        </div>
-        <div class="flex items-center gap-3 mt-4">
           <Button
+            type="submit"
+            variant="primary"
             icon="Check"
             :loading="creatingException"
-            @click="createException"
+            class="w-full justify-center"
           >
             {{ t("availability.save") }}
           </Button>
-          <Button
-            variant="ghost"
-            @click="showAddException = false"
-          >
-            {{ t("common.close") }}
-          </Button>
-        </div>
-      </div>
+        </form>
+      </BaseModal>
     </div>
   </div>
 </template>
@@ -454,9 +502,11 @@ const openEditForm = (rule: AvailabilityRuleRow) => {
   showForm.value = true;
 };
 
+// editingRule reste en place pendant la fermeture : le titre de la
+// fenêtre ne change pas pendant qu'elle disparaît. L'ouverture suivante
+// le remet à jour (openAddForm, openEditForm).
 const closeForm = () => {
   showForm.value = false;
-  editingRule.value = null;
 };
 
 // Fetch

@@ -15,12 +15,17 @@
         <span class="font-heading text-dark text-xl font-normal pr-8 group-hover:text-dark transition-colors duration-300">
           {{ item.question }}
         </span>
-        <IconLucid
-          :name="activeIndex === index ? 'Minus' : 'Plus'"
-          size="sm"
-          class="text-dark flex-shrink-0"
-          :strokeWidth="1.25"
-        />
+        <!-- « + » / « − » : déplie la réponse, aussi en mode modification
+             des textes (data-site-text-toggle : le clic n'ouvre pas la
+             fenêtre de modification) -->
+        <span data-site-text-toggle class="flex-shrink-0 p-3 -m-3">
+          <IconLucid
+            :name="activeIndex === index ? 'Minus' : 'Plus'"
+            size="sm"
+            class="text-dark"
+            :strokeWidth="1.25"
+          />
+        </span>
       </button>
       <div
         v-show="activeIndex === index"
