@@ -47,7 +47,7 @@
     "quote_author": "Ralph Waldo Emerson"
   },
   "intro": {
-    "tagline": "Who are we?",
+    "tagline": "Our approach",
     "title": "Floral art, a story of passion",
     "description": "Boticia is a floral design studio that brings your ideas to life through personalised floral scenography. Whether for a wedding, an artistic project or enhancing your hotel or restaurant, we create lasting floral compositions that elevate your events and reflect your vision, using only seasonal flowers.",
     "cta": "Discover our creations"
@@ -1885,8 +1885,8 @@
     "error": "Error sending feedback"
   },
   "portfolio": {
-    "tagline": "Portfolio",
-    "title": "Our creations"
+    "tagline": "Weddings & events",
+    "title": "Photo gallery"
   },
   "testimonials": {
     "tagline": "They trusted us",

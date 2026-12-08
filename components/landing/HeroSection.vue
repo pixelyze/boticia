@@ -63,14 +63,14 @@
   </section>
 
   <!-- Cadre : photo avec une marge crème autour (mêmes bords que
-       l'en-tête), titre et lieux à gauche dessous, ligne 1 à droite -->
+       l'en-tête), textes à gauche dessous -->
   <section
     v-else
     class="bg-cream-light -mt-[92px] md:-mt-32 pt-[108px] md:pt-[152px]
       px-4 md:px-10"
   >
     <div
-      class="relative overflow-hidden h-[60vh] md:h-[calc(100vh-20rem)]
+      class="relative overflow-hidden h-[60vh] md:h-[calc(100vh-21rem)]
         min-h-[340px] max-h-[720px]"
     >
       <img
@@ -83,7 +83,7 @@
       />
     </div>
     <div class="px-4 md:px-8 border-2 border-transparent py-8 md:py-10">
-      <HeroText tone="dark" size="sm" row />
+      <HeroText tone="dark" size="sm" />
     </div>
   </section>
 </template>
