@@ -375,7 +375,12 @@ const isHomepage = computed(() => {
   const path = route.path.replace(/^\/(fr|en|ja)/, '') || '/';
   return path === '/';
 });
-const isTransparent = computed(() => isHomepage.value && !scrolled.value);
+// Accueil : en-tête clair posé sur la photo, sauf pour la mise en page
+// « Cadre » sur fond crème, où il reste foncé
+const { isOverPhoto } = useHeroLayout();
+const isTransparent = computed(
+  () => isHomepage.value && !scrolled.value && isOverPhoto.value,
+);
 
 // Reset header to expanded state on route change
 watch(() => route.path, () => {

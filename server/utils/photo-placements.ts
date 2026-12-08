@@ -12,10 +12,12 @@ import { localizeAlt, type AltLocale } from "~/utils/photo-alt";
 
 // Pages du site et leurs zones. size = nombre de cases ; null = sans limite.
 export const PLACEMENT_PAGES = {
-  home: { grid: 9, viewer: null },
+  // intro : la grande photo du bloc « Qui sommes-nous ? »
+  home: { grid: 9, viewer: null, intro: 1 },
   wedding: { grid: 9, viewer: null },
-  // subscription : les 2 photos de la section « Abonnement floral »
-  events: { grid: 9, viewer: null, subscription: 2 },
+  // subscription : la grande photo de la section « Abonnement floral »
+  // (2 photos superposées avant déc. 2026 ; la 2e case est ignorée)
+  events: { grid: 9, viewer: null, subscription: 1 },
   workshops: { grid: 3 },
   creations: {
     opening: 1,

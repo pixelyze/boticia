@@ -54,35 +54,30 @@
     <!-- Abonnement floral (textes de Laëtitia, MODIF SITE nov. 2026).
          Ancre #abonnement pour y renvoyer depuis d'autres pages. -->
     <section id="abonnement" class="py-16 md:py-24 bg-white scroll-mt-32">
-      <div class="container mx-auto px-6">
-        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <!-- Images superposées -->
-          <div class="relative w-full aspect-square max-w-md mx-auto">
-            <div
-              class="absolute top-0 left-0 w-[65%] aspect-square
-                     overflow-hidden shadow-lg z-10"
-            >
+      <div class="px-5 sm:px-10">
+        <!-- Même gabarit que l'ouverture de la page Créations : une grande
+             photo sur 7 colonnes, le texte sur 4 (demande de Laëtitia,
+             déc. 2026). Sur téléphone, la photo va d'un bord à l'autre. -->
+        <div
+          class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-12 gap-10
+            md:gap-8 items-center"
+        >
+          <div class="md:col-span-7 -mx-5 sm:mx-0">
+            <div class="overflow-hidden aspect-[4/5] md:aspect-[5/6]">
               <img
-                :src="philosophyImage1.public_url"
-                :alt="philosophyImage1.alt || philosophyImage1.caption || $t('events.philosophy_title')"
-                loading="lazy"
-                class="w-full h-full object-cover"
-              />
-            </div>
-            <div
-              class="absolute bottom-0 right-0 w-[65%] aspect-square
-                     overflow-hidden shadow-lg"
-            >
-              <img
-                :src="philosophyImage2.public_url"
-                :alt="philosophyImage2.alt || philosophyImage2.caption || $t('events.philosophy_title')"
+                :src="philosophyImage.public_url"
+                :alt="
+                  philosophyImage.alt ||
+                  philosophyImage.caption ||
+                  $t('events.philosophy_title')
+                "
                 loading="lazy"
                 class="w-full h-full object-cover"
               />
             </div>
           </div>
           <!-- Text -->
-          <div>
+          <div class="md:col-span-4 md:col-start-9">
             <span class="section-tagline">
               {{ $t("events.philosophy_tagline") }}
             </span>
@@ -290,10 +285,9 @@ const defaultPhiloImage = {
 const { data: eventsPhotos } = await useFetch("/api/photos/events", {
   query: { locale },
 });
-const subscriptionPhoto = (i) =>
-  eventsPhotos.value?.data?.subscription?.[i] || defaultPhiloImage;
-const philosophyImage1 = computed(() => subscriptionPhoto(0));
-const philosophyImage2 = computed(() => subscriptionPhoto(1));
+const philosophyImage = computed(
+  () => eventsPhotos.value?.data?.subscription?.[0] || defaultPhiloImage,
+);
 
 // Placeholder images until gallery "events" is created in Supabase
 const placeholders = [

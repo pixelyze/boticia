@@ -76,9 +76,16 @@ export default defineNuxtConfig({
       ],
 
       script: [
+        // Statistiques : on ne compte pas les pages affichées dans un cadre
+        // (aperçus de l'accueil dans Tableau de bord → Personnalisation)
+        {
+          innerHTML:
+            "window.umamiBeforeSend=function(t,p){return window.self===window.top?p:false}",
+        },
         {
           src: "https://analytics.metaphorestudio.fr/script.js",
           "data-website-id": "8dea2e30-d340-4a71-a0b7-0a7cdc37650c",
+          "data-before-send": "umamiBeforeSend",
           defer: true,
         },
       ],
@@ -214,6 +221,12 @@ export default defineNuxtConfig({
         "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
       },
     },
+    // Accueil : peut s'afficher dans un cadre, mais seulement sur le site
+    // lui-même (aperçus des mises en page dans Personnalisation)
+    "/": { headers: { "X-Frame-Options": "SAMEORIGIN" } },
+    "/fr": { headers: { "X-Frame-Options": "SAMEORIGIN" } },
+    "/en": { headers: { "X-Frame-Options": "SAMEORIGIN" } },
+    "/ja": { headers: { "X-Frame-Options": "SAMEORIGIN" } },
     "/dashboard/**": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
     "/admin/**": { headers: { "X-Robots-Tag": "noindex, nofollow" } },
     "/mon-projet/**": { headers: { "X-Robots-Tag": "noindex, nofollow" } },

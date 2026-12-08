@@ -315,3 +315,18 @@
   transform: translateY(12px);
   animation: copilotReveal 0.4s ease-out 0.2s forwards;
 }
+
+/* Aperçu de l'accueil dans Personnalisation (useHeroLayout) : rien ne
+   bouge. Les animations sautent à leur état final, les transitions sont
+   coupées, les pétales cachés. */
+html.apercu-fige *,
+html.apercu-fige *::before,
+html.apercu-fige *::after {
+  animation-duration: 0s !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition: none !important;
+}
+html.apercu-fige .petal {
+  display: none !important;
+}

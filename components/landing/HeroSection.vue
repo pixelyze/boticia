@@ -1,19 +1,42 @@
 <template>
-  <section class="relative bg-dark overflow-hidden min-h-screen max-h-[900px] -mt-[92px] md:-mt-32">
-    <!-- Background image with parallax feel -->
+  <!-- [COMP-HERO] — Haut de l'accueil. 3 mises en page, choisies dans
+       Tableau de bord → Personnalisation (useHeroLayout) :
+       - editorial : photo pleine page, texte en bas à gauche ;
+       - centered  : photo pleine page, texte au milieu ;
+       - framed    : photo encadrée de crème, texte en dessous.
+       Mêmes textes partout (HeroText.vue). Pas de gros « BOTICIA » : le
+       nom est déjà dans le logo de l'en-tête (demande de Laëtitia,
+       déc. 2026). Les marges reprennent celles de l'en-tête (Header.vue :
+       px-4 md:px-10, puis px-4 md:px-8 + bordure 2 px). -->
+
+  <!-- Photo pleine page : Éditorial et Centré -->
+  <section
+    v-if="isOverPhoto"
+    class="relative bg-dark overflow-hidden min-h-screen max-h-[900px]
+      -mt-[92px] md:-mt-32"
+  >
     <div class="absolute inset-0">
       <img
         ref="heroImg"
         :src="imageUrl"
         alt="Boticia"
-        @error="imageFailed = true"
         fetchpriority="high"
         class="w-full h-full object-cover scale-110 hero-zoom"
+        @error="imageFailed = true"
       />
-      <div class="absolute inset-0 bg-dark/55" />
+      <!-- Éditorial : voile léger, plus sombre en bas à gauche, là où se
+           trouve le texte. Centré : voile égal partout. -->
+      <template v-if="layout === 'editorial'">
+        <div class="absolute inset-0 bg-dark/35" />
+        <div
+          class="absolute inset-0 bg-gradient-to-tr from-dark/75
+            via-dark/25 to-transparent"
+        />
+      </template>
+      <div v-else class="absolute inset-0 bg-dark/50" />
     </div>
 
-    <!-- Floating petals particles -->
+    <!-- Pétales qui tombent -->
     <div class="absolute inset-0 overflow-hidden pointer-events-none">
       <div class="petal petal-1" />
       <div class="petal petal-2" />
@@ -22,38 +45,52 @@
       <div class="petal petal-5" />
     </div>
 
-    <!-- Content -->
-    <div class="relative h-screen max-h-[900px] flex flex-col items-center justify-center px-6">
-      <!-- Brand name: visually the main statement, but not the H1 -->
-      <p class="text-center mb-6 overflow-hidden">
-        <span class="block font-heading text-4xl md:text-6xl lg:text-7xl font-medium text-cream leading-tight uppercase tracking-[0.15em] hero-slide hero-slide-1">
-          {{ $t('hero.title') }}
-        </span>
-      </p>
-
-      <!-- H1 (SEO): trade + places. On phones the places go on their own
-           line; the " · " stays in the text so the H1 reads the same. -->
-      <h1 class="text-cream [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] text-center text-base md:text-lg tracking-[0.25em] uppercase mb-4 hero-fade hero-fade-1">
-        {{ $t('hero.heading_trade') }}<span class="hidden md:inline">
-          · </span
-        ><br class="md:hidden" />{{ $t('hero.heading_places') }}
-      </h1>
-
-      <!-- Decorative line -->
-      <div class="w-12 h-[2px] bg-cream/30 mb-4 hero-fade hero-fade-2" />
-
-      <!-- Line 1. Pas de bouton sur la photo (demande de Laëtitia) : le
-           devis est dans l'en-tête et le menu, les créations plus bas. -->
-      <p class="text-cream [text-shadow:0_1px_12px_rgb(0_0_0/0.45)] text-center text-base md:text-lg tracking-[0.25em] uppercase hero-fade hero-fade-2">
-        {{ $t('hero.line_1') }}
-      </p>
+    <div
+      class="relative h-screen max-h-[900px] flex flex-col px-4 md:px-10"
+      :class="
+        layout === 'editorial'
+          ? 'justify-end pb-16 md:pb-24'
+          : 'justify-center items-center pt-16'
+      "
+    >
+      <div class="px-4 md:px-8 border-2 border-transparent max-w-4xl">
+        <HeroText
+          tone="light"
+          :align="layout === 'centered' ? 'center' : 'left'"
+        />
+      </div>
     </div>
+  </section>
 
+  <!-- Cadre : photo avec une marge crème autour (mêmes bords que
+       l'en-tête), titre et lieux à gauche dessous, ligne 1 à droite -->
+  <section
+    v-else
+    class="bg-cream-light -mt-[92px] md:-mt-32 pt-[108px] md:pt-[152px]
+      px-4 md:px-10"
+  >
+    <div
+      class="relative overflow-hidden h-[60vh] md:h-[calc(100vh-20rem)]
+        min-h-[340px] max-h-[720px]"
+    >
+      <img
+        ref="heroImg"
+        :src="imageUrl"
+        alt="Boticia"
+        fetchpriority="high"
+        class="absolute inset-0 w-full h-full object-cover hero-zoom"
+        @error="imageFailed = true"
+      />
+    </div>
+    <div class="px-4 md:px-8 border-2 border-transparent py-8 md:py-10">
+      <HeroText tone="dark" size="sm" row />
+    </div>
   </section>
 </template>
 
 <script setup>
 const heroImage = useHeroImage();
+const { layout, isOverPhoto } = useHeroLayout();
 // Si la photo choisie est introuvable (fichier supprimé), on retombe sur
 // la photo par défaut plutôt que sur un fond vide.
 const imageFailed = ref(false);
@@ -78,33 +115,7 @@ onMounted(() => {
   to { transform: scale(1.05); }
 }
 
-/* Fade in staggered */
-.hero-fade {
-  opacity: 0;
-  transform: translateY(15px);
-  animation: fadeUp 0.8s ease-out forwards;
-}
-.hero-fade-1 { animation-delay: 0.3s; }
-.hero-fade-2 { animation-delay: 0.5s; }
-.hero-fade-3 { animation-delay: 0.7s; }
-.hero-fade-4 { animation-delay: 0.9s; }
-.hero-fade-5 { animation-delay: 1.2s; }
-
-@keyframes fadeUp {
-  to { opacity: 1; transform: translateY(0); }
-}
-
-/* Title slide up */
-.hero-slide {
-  opacity: 0;
-  transform: translateY(100%);
-  animation: slideUp 1s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-.hero-slide-1 { animation-delay: 0.2s; }
-
-@keyframes slideUp {
-  to { opacity: 1; transform: translateY(0); }
-}
+/* Apparition des textes : dans HeroText.vue */
 
 /* Floating petals */
 .petal {

@@ -25,7 +25,6 @@
          ========================================== -->
     <!-- [COMP-HERO] — Section hero
          [EL-HERO-LOGO] — Logo Boticia centré | h-36 md:h-64 lg:h-72 | Source : useSiteLogo()
-         [EL-HERO-TITLE] — Nom Boticia en grand (pas le H1) | i18n : hero.title
          [EL-HERO-H1] — H1 métier + lieux | i18n : hero.heading_trade + hero.heading_places
          [EL-HERO-LINE-1] — Ligne 1 « Événements & corporate » | i18n : hero.line_1
          Responsive : Logo plus petit mobile, tailles texte adaptatives -->
@@ -56,7 +55,8 @@
     <!-- [COMP-INTRO] — Section intro
          [EL-INTRO-TAGLINE] — Tagline | .section-tagline | i18n : intro.tagline
          [EL-INTRO-TITLE] — Titre H2 | .section-title-lg | i18n : intro.title
-         [EL-INTRO-DESC] — Description | .feature-description | max-w-2xl centré | i18n : intro.description
+         [EL-INTRO-DESC] — Description | .feature-description | i18n : intro.description
+         [EL-INTRO-PHOTO] — Grande photo à droite (5/6) | zone home.intro, sinon ouverture de Créations
          [EL-INTRO-CTA] — Bouton ghost | Composant Button variant="ghost" rightIcon="MoveRight"
            Lien vers /pricing | i18n : intro.cta -->
     <IntroSection />

@@ -331,6 +331,25 @@
               </p>
             </div>
 
+            <!-- « Qui sommes-nous ? » (Accueil seulement) -->
+            <div v-if="activeTab === 'home'" class="mt-12 pt-8 border-t border-dark/10">
+              <h3 class="font-heading text-xl text-dark">
+                {{ t("dashboard.photos_intro_title") }}
+              </h3>
+              <p class="text-sm text-gray-500 mt-1 mb-5">
+                {{ t("dashboard.photos_intro_text") }}
+              </p>
+              <div class="max-w-xs">
+                <SlotTile
+                  style="aspect-ratio: 5 / 6"
+                  :photo="photoById(zones.home.intro[0])"
+                  :label="t('dashboard.photos_intro_title')"
+                  @pick="openPicker('home', 'intro', 0)"
+                  @clear="askRemove('home', 'intro', 0)"
+                />
+              </div>
+            </div>
+
             <!-- Abonnement floral (page Entreprises seulement) -->
             <div v-if="activeTab === 'events'" class="mt-12 pt-8 border-t border-dark/10">
               <h3 class="font-heading text-xl text-dark">
@@ -339,15 +358,14 @@
               <p class="text-sm text-gray-500 mt-1 mb-5">
                 {{ t("dashboard.photos_subscription_text") }}
               </p>
-              <div class="grid grid-cols-2 gap-4 max-w-md">
+              <!-- Une grande photo, au format du site (5 / 6) -->
+              <div class="max-w-xs">
                 <SlotTile
-                  v-for="n in [0, 1]"
-                  :key="n"
-                  style="aspect-ratio: 1 / 1"
-                  :photo="photoById(zones.events.subscription[n])"
-                  :label="t(n === 0 ? 'dashboard.photos_subscription_main' : 'dashboard.photos_subscription_second')"
-                  @pick="openPicker('events', 'subscription', n)"
-                  @clear="askRemove('events', 'subscription', n)"
+                  style="aspect-ratio: 5 / 6"
+                  :photo="photoById(zones.events.subscription[0])"
+                  :label="t('dashboard.photos_subscription_title')"
+                  @pick="openPicker('events', 'subscription', 0)"
+                  @clear="askRemove('events', 'subscription', 0)"
                 />
               </div>
             </div>
@@ -899,12 +917,16 @@ const TWO_COLS = {
 };
 
 const emptyZones = () => ({
-  home: { grid: Array(9).fill(null), viewer: [] as string[] },
+  home: {
+    grid: Array(9).fill(null),
+    viewer: [] as string[],
+    intro: [null],
+  },
   wedding: { grid: Array(9).fill(null), viewer: [] as string[] },
   events: {
     grid: Array(9).fill(null),
     viewer: [] as string[],
-    subscription: [null, null],
+    subscription: [null],
   },
   workshops: { grid: Array(3).fill(null) },
   creations: {
