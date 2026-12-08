@@ -3,7 +3,8 @@
        3 mises en page (HeroSection.vue) :
        - H1 (SEO) : métier en grand, puis lieux sur une 2e ligne. Le « · »
          reste dans le texte (lu par Google et les lecteurs d'écran) ;
-       - un filet, puis « Événements & corporate ».
+       - puis « Événements & corporate », séparé par un espace (sans
+         filet, demande de déc. 2026).
        Pas de bouton (demande de Laëtitia) : le devis est dans l'en-tête
        et le menu, les créations plus bas.
        tone : light = texte clair sur la photo ; dark = texte foncé sur
@@ -28,28 +29,25 @@
         >{{ $t("hero.heading_trade") }}</span
       ><span class="sr-only"> · </span>
       <span
-        class="block uppercase tracking-[0.35em] hero-fade hero-fade-1"
+        class="block hero-fade hero-fade-1"
         :class="[
-          size === 'sm' ? 'mt-3 text-xs md:text-sm' : 'mt-4 md:mt-6 text-sm md:text-base',
-          tone === 'dark' ? 'text-dark/70' : '',
+          SMALL_CAPS,
+          size === 'sm'
+            ? 'mt-3 text-sm md:text-base'
+            : 'mt-4 md:mt-6 text-base md:text-lg',
         ]"
         >{{ $t("hero.heading_places") }}</span
       >
     </h1>
 
-    <!-- Filet (pas dans les mises en page en ligne) -->
-    <div
-      v-if="!row"
-      class="w-16 h-px my-6 md:my-8 hero-fade hero-fade-2"
-      :class="tone === 'light' ? 'bg-cream/40' : 'bg-dark/20'"
-    />
-
     <p
-      class="text-xs md:text-sm uppercase tracking-[0.35em] hero-fade
-        hero-fade-2"
+      class="hero-fade hero-fade-2"
       :class="[
-        tone === 'light' ? 'text-cream/90' : 'text-dark/70',
-        row ? 'mt-5 md:mt-0 md:pb-1 md:flex-1 md:text-right' : '',
+        SMALL_CAPS,
+        size === 'sm' ? 'text-xs md:text-sm' : 'text-sm md:text-base',
+        row
+          ? 'mt-5 md:mt-0 md:pb-1 md:flex-1 md:text-right'
+          : 'mt-8 md:mt-10',
       ]"
     >
       {{ $t("hero.line_1") }}
@@ -58,7 +56,7 @@
 </template>
 
 <script setup lang="ts">
-withDefaults(
+const props = withDefaults(
   defineProps<{
     tone?: "light" | "dark";
     align?: "left" | "center";
@@ -67,6 +65,14 @@ withDefaults(
   }>(),
   { tone: "light", align: "left", size: "lg", row: false },
 );
+
+// Les 2 lignes en capitales (lieux, ligne 1) : même police, même couleur ;
+// les lieux un cran plus gros. Police des textes (font-body) : sans elle,
+// les lieux, placés dans le H1, prenaient la police des titres.
+const SMALL_CAPS = computed(() => [
+  "font-body font-normal uppercase tracking-[0.35em]",
+  props.tone === "light" ? "text-cream/90" : "text-dark/70",
+]);
 
 // Taille du métier selon la place disponible
 const TITLE_SIZES = {
