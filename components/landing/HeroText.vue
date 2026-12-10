@@ -19,7 +19,7 @@
   >
     <h1>
       <span
-        class="block font-heading font-normal leading-[1.05] tracking-tight
+        class="block font-heading font-normal leading-[1.05]
           [line-break:strict] [word-break:auto-phrase] hero-slide hero-slide-1"
         :class="TITLE_SIZES[size]"
         >{{ $t("hero.heading_trade") }}</span
