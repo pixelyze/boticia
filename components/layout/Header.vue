@@ -5,7 +5,14 @@
       <div class="px-4 md:px-10 transition-all duration-500" :class="scrolled ? 'pt-2 pb-2' : 'pt-4 pb-4'">
         <div
           class="rounded-full transition-all duration-500"
-          :class="isTransparent ? 'py-4 px-4 md:px-8 border-2 border-transparent' : 'py-2 px-5 md:px-12 bg-cream-light/90 backdrop-blur-md border-2 border-transparent'"
+          :class="[
+            isTransparent
+              ? 'py-4 px-4 md:px-8 border-2 border-transparent'
+              : 'py-2 px-5 md:px-12 border-2 border-transparent',
+            // Au défilement : blanc transparent et flou, pour que le menu
+            // reste lisible au-dessus des photos
+            scrolled ? 'bg-white/85 backdrop-blur-md shadow-sm' : '',
+          ]"
         >
         <!-- Main nav -->
         <nav class="flex items-center justify-between md:grid md:grid-cols-3">
