@@ -21,6 +21,7 @@
             <Button
               variant="cta"
               :to="localePath('devis')"
+              @click="trackEvent('devis-clic', { source: 'haut-de-page' })"
               class="mt-8"
             >
               {{ $t("events.cta") }}
@@ -87,7 +88,12 @@
             <p class="para-lead mt-6">
               {{ $t("events.philosophy_p1") }}
             </p>
-            <Button variant="cta" :to="localePath('devis')" class="mt-8">
+            <Button
+              variant="cta"
+              :to="localePath('devis')"
+              class="mt-8"
+              @click="trackEvent('devis-clic', { source: 'milieu-de-page' })"
+            >
               {{ $t("events.cta") }}
             </Button>
           </div>
@@ -147,7 +153,11 @@
         <p class="para-lead mb-8 max-w-xl mx-auto">
           {{ $t("events.cta_desc") }}
         </p>
-        <Button variant="cta" :to="localePath('devis')">
+        <Button
+          variant="cta"
+          :to="localePath('devis')"
+          @click="trackEvent('devis-clic', { source: 'bas-de-page' })"
+        >
           {{ $t("events.cta") }}
         </Button>
       </div>

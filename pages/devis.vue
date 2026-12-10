@@ -1531,8 +1531,34 @@ const nextStep = async () => {
   }
 
   if (currentStep.value <= 9) {
+    trackStep(currentStep.value);
     await addBotMessage(getStepMessage(currentStep.value));
   }
+};
+
+// ── Umami : étapes du formulaire, pour voir où l'on abandonne ──
+const STEP_NAMES = [
+  "",
+  "1-prestation",
+  "2-besoins",
+  "3-nom",
+  "4-contact",
+  "5-date-lieu",
+  "6-budget",
+  "7-inspirations",
+  "8-rendez-vous",
+  "9-recapitulatif",
+];
+
+const trackStep = (step: number) => {
+  // 1re réponse donnée : la personne a vraiment commencé sa demande
+  if (step === 2) {
+    trackEvent("devis-commence", { prestation: form.service_type });
+  }
+  trackEvent("devis-etape", {
+    etape: STEP_NAMES[step],
+    prestation: form.service_type || "non-choisie",
+  });
 };
 
 // ── Choix unique : on passe à la suite tout seul ────

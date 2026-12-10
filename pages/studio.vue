@@ -17,7 +17,12 @@
             <p class="para-lead mt-6">{{ t('about.intro') }}</p>
             <!-- Même taille que le paragraphe d'avant (demande de Laëtitia) -->
             <p class="para-lead mt-4">{{ t('about.approach') }}</p>
-            <Button variant="cta" :to="localePath('devis')" class="mt-8">
+            <Button
+              variant="cta"
+              :to="localePath('devis')"
+              class="mt-8"
+              @click="trackEvent('devis-clic', { source: 'haut-de-page' })"
+            >
               {{ t('nav.quote') }}
             </Button>
           </div>
@@ -115,7 +120,11 @@
         <h2 class="section-title-lg mb-8 max-w-2xl mx-auto">
           {{ t('about.cta_text') }}
         </h2>
-        <Button variant="cta" :to="localePath('devis')">
+        <Button
+          variant="cta"
+          :to="localePath('devis')"
+          @click="trackEvent('devis-clic', { source: 'bas-de-page' })"
+        >
           {{ t('nav.quote') }}
         </Button>
       </div>

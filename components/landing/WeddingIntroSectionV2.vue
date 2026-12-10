@@ -81,7 +81,11 @@
 
       <!-- [EL-WEDDING-INTRO-CTA] -->
       <div class="text-center mt-14 md:mt-16">
-        <Button variant="cta" :to="localePath('devis')">
+        <Button
+          variant="cta"
+          :to="localePath('devis')"
+          @click="trackEvent('devis-clic', { source: 'intro-mariage' })"
+        >
           {{ $t("weddings.cta") }}
         </Button>
       </div>

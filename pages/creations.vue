@@ -183,7 +183,11 @@
             class="mt-10 flex flex-col sm:flex-row items-center
                    justify-center gap-6 sm:gap-10"
           >
-            <Button variant="cta" :to="localePath('devis')">
+            <Button
+              variant="cta"
+              :to="localePath('devis')"
+              @click="trackEvent('devis-clic', { source: 'bas-de-page' })"
+            >
               {{ $t("creations.cta") }}
             </Button>
           </div>

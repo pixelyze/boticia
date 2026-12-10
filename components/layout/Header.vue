@@ -67,6 +67,7 @@
             <Button
               variant="link"
               :to="localePath('devis')"
+              @click="trackEvent('devis-clic', { source: 'en-tete' })"
               class="!text-xs !pb-1 [&_svg]:hidden"
               :class="isTransparent ? '!text-cream !border-cream hover:!border-cream/40' : 'hover:!border-dark/40'"
             >
@@ -255,7 +256,10 @@
                   variant="cta"
                   :to="localePath('devis')"
                   class="mt-5 w-full justify-center !bg-cream !text-dark hover:!bg-white"
-                  @click="closeMobileMenu"
+                  @click="
+                    trackEvent('devis-clic', { source: 'menu-mobile' });
+                    closeMobileMenu();
+                  "
                 >
                   {{ t("nav.quote") }}
                 </Button>
@@ -312,6 +316,12 @@
                 target="_blank"
                 rel="noopener"
                 :class="MENU_TEXT_LINK"
+                @click="
+                  trackEvent('reseau-social', {
+                    reseau: 'Instagram',
+                    source: 'menu-mobile',
+                  })
+                "
               >
                 Instagram
               </Button>
@@ -505,6 +515,9 @@ const availableLocales = [
 ];
 
 const switchLocale = (code) => {
+  if (code !== locale.value) {
+    trackEvent("langue", { de: locale.value, vers: code });
+  }
   router.push(switchLocalePath(code));
 };
 </script>

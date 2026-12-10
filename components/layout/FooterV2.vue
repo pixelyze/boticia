@@ -32,6 +32,10 @@
                 variant="ghost"
                 :to="localePath(link.to)"
                 :class="LINK_CLASS"
+                @click="
+                  link.to === 'devis' &&
+                    trackEvent('devis-clic', { source: 'pied-de-page' })
+                "
               >
                 {{ $t(link.label) }}
               </Button>
@@ -50,6 +54,12 @@
                 target="_blank"
                 rel="noopener noreferrer"
                 :class="LINK_CLASS"
+                @click="
+                  trackEvent('reseau-social', {
+                    reseau: link.label,
+                    source: 'pied-de-page',
+                  })
+                "
               >
                 {{ link.label }}
               </Button>

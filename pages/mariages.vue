@@ -59,7 +59,11 @@
         <p class="para-lead mb-8 max-w-xl mx-auto">
           {{ $t("weddings.cta_desc") }}
         </p>
-        <Button variant="cta" :to="localePath('devis')">
+        <Button
+          variant="cta"
+          :to="localePath('devis')"
+          @click="trackEvent('devis-clic', { source: 'bas-de-page' })"
+        >
           {{ $t("weddings.cta") }}
         </Button>
       </div>

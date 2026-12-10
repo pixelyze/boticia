@@ -21,6 +21,7 @@
             <Button
               variant="cta"
               :to="localePath('devis')"
+              @click="trackEvent('devis-clic', { source: 'haut-de-page' })"
               class="mt-8"
             >
               {{ $t("faq.cta_button") }}
@@ -63,7 +64,11 @@
         <p class="para-lead mb-8 max-w-xl mx-auto">
           {{ $t("faq.cta_desc") }}
         </p>
-        <Button variant="cta" :to="localePath('devis')">
+        <Button
+          variant="cta"
+          :to="localePath('devis')"
+          @click="trackEvent('devis-clic', { source: 'bas-de-page' })"
+        >
           {{ $t("faq.cta_button") }}
         </Button>
       </div>
