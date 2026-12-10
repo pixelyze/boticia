@@ -391,6 +391,70 @@
               </div>
             </section>
 
+            <!-- [EL-PERSO-FONT] — Polices du site : une case par duo
+                 (titres et textes), écrite dans ses polices. Un clic
+                 l'applique au site, comme les couleurs. -->
+            <section :class="CARD" aria-labelledby="perso-font">
+              <h2 id="perso-font" :class="CARD_TITLE">
+                {{ t("dashboard.font_title") }}
+              </h2>
+              <p class="text-sm text-gray-600 mt-1">
+                {{ t("dashboard.font_desc") }}
+              </p>
+              <div
+                class="grid grid-cols-[repeat(auto-fit,minmax(10rem,1fr))]
+                  gap-2 mt-5"
+                role="group"
+                :aria-label="t('dashboard.font_title')"
+              >
+                <Button
+                  v-for="font in headingFonts"
+                  :key="font.key"
+                  type="button"
+                  :aria-pressed="String(selectedFont.key === font.key)"
+                  class="!flex-col !items-start !gap-1 !px-4 !py-4
+                    !rounded-2xl !shadow-none text-left"
+                  :class="
+                    selectedFont.key === font.key
+                      ? '!border-dark !border-2 !bg-white'
+                      : '!border-dark/15 !bg-white hover:!border-dark/40'
+                  "
+                  @click="selectHeadingFont(font)"
+                >
+                  <span
+                    class="text-2xl leading-tight text-dark normal-case
+                      tracking-normal"
+                    :style="{
+                      fontFamily: font.family,
+                      fontWeight: 400,
+                    }"
+                  >
+                    {{ t("dashboard.font_sample") }}
+                  </span>
+                  <span
+                    class="flex items-center gap-1.5 text-xs text-dark
+                      font-semibold normal-case tracking-normal"
+                  >
+                    <IconLucid
+                      v-if="selectedFont.key === font.key"
+                      name="Check"
+                      size="sm"
+                      class="text-dark"
+                    />
+                    {{ font.name }}
+                  </span>
+                  <!-- Description écrite dans la police des textes du duo -->
+                  <span
+                    class="text-sm text-gray-600 font-normal normal-case
+                      tracking-normal"
+                    :style="{ fontFamily: font.body }"
+                  >
+                    {{ font.description }}
+                  </span>
+                </Button>
+              </div>
+            </section>
+
           </div>
         </div>
       </div>
@@ -400,7 +464,7 @@
 
 <script setup lang="ts">
 
-import type { ThemeColor } from "~/composables/useSiteTheme";
+import type { HeadingFont, ThemeColor } from "~/composables/useSiteTheme";
 import { HERO_LAYOUTS, type HeroLayout } from "~/composables/useHeroLayout";
 
 definePageMeta({
@@ -452,6 +516,30 @@ async function selectAccentColor(color: ThemeColor) {
     refreshPreviews();
   } catch (err) {
     console.error("Error saving accent color:", err);
+  }
+}
+
+// Police des titres : enregistrée tout de suite, comme les couleurs
+const {
+  headingFont: selectedFont,
+  headingFonts,
+  setHeadingFont,
+} = useSiteTheme();
+
+async function selectHeadingFont(font: HeadingFont) {
+  setHeadingFont(font);
+  try {
+    await $fetch("/api/cms/config", {
+      method: "POST",
+      body: {
+        key: "site_heading_font",
+        category: "branding",
+        value: { key: font.key },
+      },
+    });
+    refreshPreviews();
+  } catch (err) {
+    console.error("Error saving heading font:", err);
   }
 }
 

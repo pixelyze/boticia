@@ -34,9 +34,10 @@ export default {
       },
       fontFamily: {
         sans: ["Source Sans 3", "sans-serif"],
-        heading: ["Playfair Display", "serif"],
-        // Paragraphs of the public pages (harmonised type scale)
-        body: ['"Source Serif 4"', "Georgia", "serif"],
+        // Titres et paragraphes des pages publiques : duo choisi dans
+        // Personnalisation (variables dans assets/css/main.css)
+        heading: ["var(--font-heading)", "serif"],
+        body: ["var(--font-body)", "Georgia", "serif"],
       },
     },
   },

@@ -7,6 +7,15 @@
     --color-cream: 232 228 221;
     --color-cream-light: 244 242 238;
     --color-accent: 249 115 22;
+    /* Polices du site : titres et textes. Le duo est choisi dans
+       Personnalisation (useSiteTheme, attribut data-fonts de <html>). */
+    --font-heading: "Playfair Display";
+    --font-body: "Source Serif 4";
+  }
+
+  html[data-fonts="jost"] {
+    --font-heading: "Jost";
+    --font-body: "DM Sans";
   }
 
   html {
@@ -18,7 +27,7 @@
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: "Playfair Display", serif;
+    font-family: var(--font-heading), serif;
   }
 
   /* Remplissage automatique du navigateur : Chrome teinte le champ en bleu.
@@ -49,6 +58,8 @@
    Mention  : 14px, gris                 .para-small
 
    Paragraphes en Source Serif 4 (font-body), titres en Playfair Display.
+   Avec le duo « Jost » (Personnalisation) : titres en Jost, paragraphes en
+   DM Sans.
    COULEUR : encre pleine (text-dark), pas de gris délavé (text-dark/60, /70)
    ======================================== */
 

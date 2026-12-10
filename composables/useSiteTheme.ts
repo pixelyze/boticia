@@ -33,6 +33,41 @@ export const ACCENT_COLORS: ThemeColor[] = [
 
 const DEFAULT_ACCENT = ACCENT_COLORS[0];
 
+export interface HeadingFont {
+  key: string;
+  name: string;
+  family: string;
+  body: string;
+  description: string;
+}
+
+/**
+ * Polices du site : chaque choix est un duo, police des titres et police
+ * des paragraphes. Le duo s'applique par l'attribut data-fonts de <html> ;
+ * les polices elles-mêmes sont dans assets/css/main.css. « family » et
+ * « body » servent seulement aux exemples de la carte (Personnalisation).
+ * Toutes sont chargées par Google Fonts (nuxt.config.ts), mais le navigateur
+ * ne télécharge que celles qui s'affichent.
+ */
+export const HEADING_FONTS: HeadingFont[] = [
+  {
+    key: "playfair",
+    name: "Playfair Display",
+    family: '"Playfair Display", serif',
+    body: '"Source Serif 4", serif',
+    description: "Classique : titres et textes à empattements",
+  },
+  {
+    key: "jost",
+    name: "Jost",
+    family: "Jost, sans-serif",
+    body: '"DM Sans", sans-serif',
+    description: "Moderne : titres et textes sans empattements",
+  },
+];
+
+const DEFAULT_FONT = HEADING_FONTS[0];
+
 function hexToRgb(hex: string): string {
   const r = parseInt(hex.slice(1, 3), 16);
   const g = parseInt(hex.slice(3, 5), 16);
@@ -53,6 +88,9 @@ const findColor = (key?: string | null) =>
 const findAccent = (key?: string | null) =>
   ACCENT_COLORS.find((c) => c.key === key);
 
+const findFont = (key?: string | null) =>
+  HEADING_FONTS.find((f) => f.key === key);
+
 interface BrandingConfig {
   key: string;
   value?: { key?: string };
@@ -69,6 +107,7 @@ export const useSiteTheme = () => {
     "site-accent-chosen",
     () => null,
   );
+  const chosenFont = useState<string | null>("site-font-chosen", () => null);
 
   // Toute la catégorie « branding » en une seule lecture. Une couleur jamais
   // choisie est simplement absente de la liste : pas d'erreur, donc la page
@@ -95,9 +134,17 @@ export const useSiteTheme = () => {
       DEFAULT_ACCENT,
   );
 
+  const headingFont = computed(
+    () =>
+      findFont(chosenFont.value) ??
+      findFont(savedKey("site_heading_font")) ??
+      DEFAULT_FONT,
+  );
+
   // Inject CSS variable via useHead — works on both SSR and client
   useHead({
     htmlAttrs: {
+      "data-fonts": computed(() => headingFont.value.key),
       style: computed(
         () =>
           `--color-cream: ${hexToRgb(theme.value.hex)}; --color-cream-light: ${hexToLightRgb(theme.value.hex)}; --color-accent: ${hexToRgb(accent.value.hex)};`
@@ -113,6 +160,10 @@ export const useSiteTheme = () => {
     chosenAccent.value = color.key;
   };
 
+  const setHeadingFont = (font: HeadingFont) => {
+    chosenFont.value = font.key;
+  };
+
   return {
     theme,
     colors: THEME_COLORS,
@@ -120,5 +171,8 @@ export const useSiteTheme = () => {
     accent,
     accentColors: ACCENT_COLORS,
     setAccent,
+    headingFont,
+    headingFonts: HEADING_FONTS,
+    setHeadingFont,
   };
 };
