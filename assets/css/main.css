@@ -13,6 +13,10 @@
     --font-body: "Source Serif 4";
   }
 
+  html[data-fonts="mixte"] {
+    --font-body: "DM Sans";
+  }
+
   html[data-fonts="jost"] {
     --font-heading: "Jost";
     --font-body: "DM Sans";
@@ -58,8 +62,8 @@
    Mention  : 14px, gris                 .para-small
 
    Paragraphes en Source Serif 4 (font-body), titres en Playfair Display.
-   Avec le duo « Jost » (Personnalisation) : titres en Jost, paragraphes en
-   DM Sans.
+   Autres duos (Personnalisation) : « Mixte », paragraphes en DM Sans ;
+   « Moderne », titres en Jost et paragraphes en DM Sans.
    COULEUR : encre pleine (text-dark), pas de gris délavé (text-dark/60, /70)
    ======================================== */
 

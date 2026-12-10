@@ -52,17 +52,24 @@ export interface HeadingFont {
 export const HEADING_FONTS: HeadingFont[] = [
   {
     key: "playfair",
-    name: "Playfair Display",
+    name: "Classique",
     family: '"Playfair Display", serif',
     body: '"Source Serif 4", serif',
-    description: "Classique : titres et textes à empattements",
+    description: "Playfair Display et Source Serif 4",
+  },
+  {
+    key: "mixte",
+    name: "Mixte",
+    family: '"Playfair Display", serif',
+    body: '"DM Sans", sans-serif',
+    description: "Playfair Display et DM Sans",
   },
   {
     key: "jost",
-    name: "Jost",
+    name: "Moderne",
     family: "Jost, sans-serif",
     body: '"DM Sans", sans-serif',
-    description: "Moderne : titres et textes sans empattements",
+    description: "Jost et DM Sans",
   },
 ];
 

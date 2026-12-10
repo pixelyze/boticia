@@ -150,10 +150,10 @@ export default defineNuxtConfig({
   googleFonts: {
     families: {
       "Playfair Display": [400, 500, 600, 700, 800, 900],
-      // Duo « Jost », au choix dans Personnalisation
+      // Duo « Moderne », au choix dans Personnalisation
       // (useSiteTheme). Le navigateur ne télécharge que celle affichée.
       Jost: { wght: [300, 400, 500, 600, 700], ital: [300, 400] },
-      // Textes du duo « Jost » (mêmes graisses que Source Serif 4)
+      // Textes des duos « Mixte » et « Moderne » (graisses de Source Serif 4)
       "DM Sans": { wght: [400, 600], ital: [400] },
       "Source Sans 3": [300, 400, 500, 600, 700],
       "Source Serif 4": { wght: [400, 600], ital: [400] },
