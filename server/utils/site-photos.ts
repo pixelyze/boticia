@@ -9,6 +9,7 @@
 
 import { getConfigByKey } from "~/server/utils/cms";
 import { getSupabase } from "~/server/utils/supabase";
+import { isVariantPath } from "~/utils/image-variants";
 
 export const SITE_PHOTO_CONFIG_KEYS = [
   "hero_image",
@@ -52,8 +53,12 @@ export async function listLogoFiles() {
   }
 
   const sitePhotos = await getSitePhotoPaths();
+  // Les copies réduites d'une photo (« …-w640.webp ») ne sont pas des logos.
   return (data || []).filter(
     (f) =>
-      !f.name.startsWith(".") && f.id !== null && !sitePhotos.has(f.name)
+      !f.name.startsWith(".") &&
+      f.id !== null &&
+      !sitePhotos.has(f.name) &&
+      !isVariantPath(f.name)
   );
 }

@@ -5,7 +5,11 @@
 
 import { getSupabase } from "~/server/utils/supabase";
 import { requireAdminSession } from "~/server/utils/serverAuth";
-import { compressImage, rasterizeLogo } from "~/server/utils/image-compress";
+import {
+  compressImage,
+  rasterizeLogo,
+  uploadImageVariants,
+} from "~/server/utils/image-compress";
 import { listLogoFiles } from "~/server/utils/site-photos";
 
 // Mêmes règles que pages/dashboard/personalisation.vue
@@ -102,6 +106,9 @@ export default defineEventHandler(async (event) => {
       message: "Failed to upload logo: " + error.message,
     });
   }
+
+  // Photo du site : copies réduites pour les téléphones (hero…).
+  if (isPhoto) await uploadImageVariants("logos", data.path, body);
 
   const { data: urlData } = supabase.storage
     .from("logos")

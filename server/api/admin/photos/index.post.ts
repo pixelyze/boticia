@@ -7,7 +7,10 @@
 import { requireAdmin } from "~/server/utils/serverAuth";
 import { createGalleryImage } from "~/server/utils/galleries";
 import { getSupabase, toProxyUrl } from "~/server/utils/supabase";
-import { compressImage } from "~/server/utils/image-compress";
+import {
+  compressImage,
+  uploadImageVariants,
+} from "~/server/utils/image-compress";
 import {
   cleanCollection,
   isPhotoType,
@@ -49,6 +52,8 @@ export default defineEventHandler(async (event) => {
       console.error("Upload error:", uploadError.message);
       throw createError({ statusCode: 500, message: "Failed to upload file" });
     }
+
+    await uploadImageVariants("galleries", filename, compressed.data);
 
     const {
       data: { publicUrl },

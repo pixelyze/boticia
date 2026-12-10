@@ -10,7 +10,10 @@ import {
   createGalleryImage,
 } from "~/server/utils/galleries";
 import { getSupabase } from "~/server/utils/supabase";
-import { compressImage } from "~/server/utils/image-compress";
+import {
+  compressImage,
+  uploadImageVariants,
+} from "~/server/utils/image-compress";
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event);
@@ -84,6 +87,8 @@ export default defineEventHandler(async (event) => {
         message: "Failed to upload file",
       });
     }
+
+    await uploadImageVariants("galleries", filename, compressed.data);
 
     const {
       data: { publicUrl },

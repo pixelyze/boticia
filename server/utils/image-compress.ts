@@ -4,6 +4,11 @@
  */
 
 import sharp from "sharp";
+import { getSupabase } from "~/server/utils/supabase";
+import {
+  IMAGE_VARIANT_WIDTHS,
+  variantPath,
+} from "~/utils/image-variants";
 
 interface CompressResult {
   data: Buffer;
@@ -65,4 +70,35 @@ export async function compressImage(
     mimeType: "image/webp",
     ext: "webp",
   };
+}
+
+/**
+ * Range à côté d'une photo ses copies réduites (voir
+ * utils/image-variants.ts). Une copie qui échoue n'empêche pas l'envoi :
+ * le proxy /api/storage sert alors la photo d'origine à sa place.
+ */
+export async function uploadImageVariants(
+  bucket: string,
+  path: string,
+  input: Buffer
+): Promise<void> {
+  await Promise.all(
+    IMAGE_VARIANT_WIDTHS.map(async (width) => {
+      try {
+        const data = await sharp(input)
+          .resize({ width, withoutEnlargement: true })
+          .webp({ quality: 75 })
+          .toBuffer();
+        const { error } = await getSupabase()
+          .storage.from(bucket)
+          .upload(variantPath(path, width), data, {
+            contentType: "image/webp",
+            upsert: true,
+          });
+        if (error) throw new Error(error.message);
+      } catch (err: any) {
+        console.error(`Variant ${width}px failed for ${path}:`, err?.message);
+      }
+    })
+  );
 }

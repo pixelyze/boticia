@@ -131,7 +131,13 @@
           :aria-current="i === currentIndex ? 'true' : undefined"
           @click="goTo(i)"
         >
-          <img :src="img.public_url" alt="" class="w-full h-full object-cover" />
+          <img
+            :src="img.public_url"
+            :srcset="imageSrcset(img.public_url)"
+            sizes="56px"
+            alt=""
+            class="w-full h-full object-cover"
+          />
         </button>
       </div>
     </div>

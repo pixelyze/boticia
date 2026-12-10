@@ -6,6 +6,7 @@
 import { getSupabase } from "~/server/utils/supabase";
 import { requireAdminSession } from "~/server/utils/serverAuth";
 import { getSitePhotoPaths } from "~/server/utils/site-photos";
+import { variantPathsOf } from "~/utils/image-variants";
 
 export default defineEventHandler(async (event) => {
   await requireAdminSession(event);
@@ -31,7 +32,7 @@ export default defineEventHandler(async (event) => {
 
   const { error } = await supabase.storage
     .from("logos")
-    .remove([path]);
+    .remove([path, ...variantPathsOf(path)]);
 
   if (error) {
     console.error("Error deleting logo:", error.message);

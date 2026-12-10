@@ -154,14 +154,8 @@ useHead({
       content: t('seo.home_description'),
     },
   ],
-  link: [
-    {
-      rel: 'preload',
-      as: 'image',
-      href: '/bouquet_mariee_boticia._1.webp',
-      fetchpriority: 'high',
-    },
-  ],
+  // Pas de préchargement de photo : le hero affiche la photo choisie dans
+  // le tableau de bord, déjà dans le HTML avec fetchpriority="high".
   script: [
     {
       // Nom du site, pour Google (affiché au-dessus du lien dans les résultats)

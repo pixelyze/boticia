@@ -19,6 +19,8 @@
       <img
         ref="heroImg"
         :src="imageUrl"
+        :srcset="imageSrcset(imageUrl)"
+        sizes="100vw"
         alt="Boticia"
         fetchpriority="high"
         class="w-full h-full object-cover scale-110 hero-zoom"
@@ -76,6 +78,8 @@
       <img
         ref="heroImg"
         :src="imageUrl"
+        :srcset="imageSrcset(imageUrl)"
+        sizes="100vw"
         alt="Boticia"
         fetchpriority="high"
         class="absolute inset-0 w-full h-full object-cover hero-zoom"

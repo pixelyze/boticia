@@ -23,6 +23,8 @@
                 <img
                   v-if="mainImages[0] && !mainImages[0].isPlaceholder"
                   :src="mainImages[0].public_url"
+                  :srcset="imageSrcset(mainImages[0].public_url)"
+                  sizes="(min-width: 640px) 576px, 66vw"
                   :alt="altOf(mainImages[0])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -40,6 +42,8 @@
                 <img
                   v-if="mainImages[1] && !mainImages[1].isPlaceholder"
                   :src="mainImages[1].public_url"
+                  :srcset="imageSrcset(mainImages[1].public_url)"
+                  sizes="(min-width: 640px) 288px, 33vw"
                   :alt="altOf(mainImages[1])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -61,6 +65,8 @@
                 <img
                   v-if="mainImages[2] && !mainImages[2].isPlaceholder"
                   :src="mainImages[2].public_url"
+                  :srcset="imageSrcset(mainImages[2].public_url)"
+                  sizes="(min-width: 640px) 288px, 33vw"
                   :alt="altOf(mainImages[2])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -78,6 +84,8 @@
                 <img
                   v-if="mainImages[3] && !mainImages[3].isPlaceholder"
                   :src="mainImages[3].public_url"
+                  :srcset="imageSrcset(mainImages[3].public_url)"
+                  sizes="(min-width: 640px) 576px, 66vw"
                   :alt="altOf(mainImages[3])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -99,6 +107,8 @@
                 <img
                   v-if="mainImages[4] && !mainImages[4].isPlaceholder"
                   :src="mainImages[4].public_url"
+                  :srcset="imageSrcset(mainImages[4].public_url)"
+                  sizes="(min-width: 640px) 576px, 66vw"
                   :alt="altOf(mainImages[4])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -116,6 +126,8 @@
                 <img
                   v-if="mainImages[5] && !mainImages[5].isPlaceholder"
                   :src="mainImages[5].public_url"
+                  :srcset="imageSrcset(mainImages[5].public_url)"
+                  sizes="(min-width: 640px) 288px, 33vw"
                   :alt="altOf(mainImages[5])"
                   loading="lazy"
                   class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"
@@ -142,6 +154,8 @@
               <img
                 v-if="!img.isPlaceholder"
                 :src="img.public_url"
+                :srcset="imageSrcset(img.public_url)"
+                sizes="(min-width: 640px) 288px, 33vw"
                 :alt="altOf(img)"
                 loading="lazy"
                 class="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-700 ease-out"

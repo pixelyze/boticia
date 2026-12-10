@@ -28,6 +28,8 @@
           <div class="overflow-hidden aspect-[4/5] md:aspect-[5/6]">
             <img
               :src="photo.public_url"
+              :srcset="imageSrcset(photo.public_url)"
+              sizes="(min-width: 768px) 58vw, 100vw"
               :alt="photo.alt || $t('intro.title')"
               loading="lazy"
               class="w-full h-full object-cover"

@@ -9,6 +9,7 @@ import {
   deleteGalleryImage,
 } from "~/server/utils/galleries";
 import { getSupabase } from "~/server/utils/supabase";
+import { variantPathsOf } from "~/utils/image-variants";
 
 export default defineEventHandler(async (event) => {
   await requireAdmin(event);
@@ -34,7 +35,7 @@ export default defineEventHandler(async (event) => {
     if (image.storage_path) {
       await getSupabase()
         .storage.from("galleries")
-        .remove([image.storage_path]);
+        .remove([image.storage_path, ...variantPathsOf(image.storage_path)]);
     }
 
     const deleted = await deleteGalleryImage(imageId);
